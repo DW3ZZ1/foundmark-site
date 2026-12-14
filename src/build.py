@@ -5,10 +5,11 @@ import html, json, pathlib, re, shutil, subprocess
 SRC = pathlib.Path(__file__).parent
 OUT = SRC.parent / "docs"
 BASE = "https://foundmark.be"
-TODAY = "2026-12-14"
+TODAY = "2026-12-15"
 EMAIL = "contact@foundmark.be"
 TEL_HREF = "+32478034514"
 TEL = "+32 478 03 45 14"
+LINKEDIN = "https://www.linkedin.com/in/louis-van-holm-/"
 
 ORG = {
     "@type": "ProfessionalService",
@@ -20,7 +21,8 @@ ORG = {
     "email": EMAIL,
     "telephone": TEL_HREF,
     "description": "Référencement Google et IA (SEO + GEO) pour PME : contenus, fiche Google, corrections du site et mesure mensuelle.",
-    "founder": {"@type": "Person", "@id": f"{BASE}/#louis", "name": "Louis Van Holm"},
+    "founder": {"@type": "Person", "@id": f"{BASE}/#louis", "name": "Louis Van Holm", "sameAs": [LINKEDIN]},
+    "sameAs": [LINKEDIN],
     "areaServed": [
         {"@type": "AdministrativeArea", "name": "Wallonie"},
         {"@type": "AdministrativeArea", "name": "Région de Bruxelles-Capitale"},
@@ -133,10 +135,20 @@ FOOTER = f"""<footer>
       </ul>
     </div>
     <div>
+      <h2>Zones</h2>
+      <ul>
+        <li><a href="/referencement-liege/">Référencement à Liège</a></li>
+        <li><a href="/referencement-wallonie/">Référencement en Wallonie</a></li>
+        <li><a href="/referencement-bruxelles/">Référencement à Bruxelles</a></li>
+        <li><a href="/referencement-luxembourg/">Référencement au Luxembourg</a></li>
+      </ul>
+    </div>
+    <div>
       <h2>Contact</h2>
       <ul>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li><a href="tel:{TEL_HREF}">{TEL}</a></li>
+        <li><a href="{LINKEDIN}" rel="me noopener">Louis Van Holm sur LinkedIn</a></li>
         <li>© 2026 Foundmark</li>
       </ul>
     </div>
@@ -376,23 +388,23 @@ def home_page():
           {"@type": "WebSite", "@id": f"{BASE}/#site", "url": f"{BASE}/", "name": "Foundmark", "inLanguage": "fr",
            "publisher": {"@id": f"{BASE}/#org"}},
           {"@type": "Person", "@id": f"{BASE}/#louis", "name": "Louis Van Holm", "jobTitle": "Fondateur",
-           "worksFor": {"@id": f"{BASE}/#org"}},
+           "worksFor": {"@id": f"{BASE}/#org"}, "sameAs": [LINKEDIN]},
           {"@type": "FAQPage", "@id": f"{BASE}/#faq", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in FAQ]}]
     faq_html = "\n".join(f"<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>" for q, r in FAQ)
-    page = head("Référencement Google et IA pour PME | Foundmark", desc, path, ld) + f"""<header class="hero">
+    page = head("Référencement Google et IA pour PME à Liège et Bruxelles | Foundmark", desc, path, ld) + f"""<header class="hero">
   <div class="in">
     {NAV}
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Référencement Google et IA · SEO + GEO pour PME</p>
+        <p class="eyebrow">Référencement Google et IA pour PME · Liège, Bruxelles, Luxembourg</p>
         <h1 class="h1-grad">Être trouvé sur Google <em>et par les IA</em>.</h1>
         <p class="lead">Vos clients cherchent sur Google, et de plus en plus sur ChatGPT ou Perplexity. Foundmark rend votre entreprise visible dans les deux : des contenus qui répondent à leurs questions, une fiche Google soignée, un site corrigé, et une mesure honnête chaque mois.</p>
         <div class="cta">
           <a class="btn primary" href="/mini-audit/">Recevoir un mini-audit gratuit</a>
           <a class="btn line" href="/exemples/">Lire un exemple</a>
         </div>
-        <ul class="cities" aria-label="Zones couvertes"><li>Wallonie</li><li>Bruxelles</li><li>Luxembourg</li></ul>
+        <ul class="cities" aria-label="Zones couvertes"><li><a href="/referencement-liege/">Liège</a></li><li><a href="/referencement-wallonie/">Wallonie</a></li><li><a href="/referencement-bruxelles/">Bruxelles</a></li><li><a href="/referencement-luxembourg/">Luxembourg</a></li></ul>
       </div>
       <div class="demo" aria-hidden="true">
         <div class="glow g1"></div><div class="glow g2"></div>
@@ -621,9 +633,209 @@ def home_page():
           <div><span class="label">Contact</span><span>Louis Van Holm</span></div>
           <div><span class="label">Email</span><a href="mailto:{EMAIL}">{EMAIL}</a></div>
           <div><span class="label">Téléphone</span><a href="tel:{TEL_HREF}">{TEL}</a></div>
-          <div><span class="label">Zones</span><span>Wallonie, Bruxelles, Luxembourg</span></div>
+          <div><span class="label">Zones</span><span><a href="/referencement-liege/">Liège</a>, <a href="/referencement-wallonie/">Wallonie</a>, <a href="/referencement-bruxelles/">Bruxelles</a>, <a href="/referencement-luxembourg/">Luxembourg</a></span></div>
+          <div><span class="label">LinkedIn</span><a href="{LINKEDIN}" rel="me noopener">Louis Van Holm</a></div>
         </div>
       </div>
+    </div>
+  </section>
+</main>
+""" + FOOTER
+    write(path, page)
+
+
+# ---------- Pages par zone ----------
+ZONES = [
+    {
+        "slug": "referencement-liege",
+        "name": "Liège",
+        "nav": "Liège",
+        "area": {"@type": "City", "name": "Liège"},
+        "title": "Référencement à Liège pour PME et artisans | Foundmark",
+        "desc": "Référencement Google et IA à Liège : être trouvé quand vos clients cherchent votre métier à Liège, sur Google, Maps et ChatGPT. Mini-audit gratuit.",
+        "eyebrow": "Référencement à Liège · SEO + GEO",
+        "h1": "Référencement à Liège : être trouvé <em>par vos clients liégeois</em>.",
+        "lead": "Quand un Liégeois cherche un couvreur, un comptable ou une agence immobilière, il tape son besoin et « Liège » sur Google, ou il pose la question à ChatGPT. Foundmark aide les PME et artisans de Liège et de sa région à apparaître dans ces réponses.",
+        "searches": ["couvreur liège", "prime toiture liège 2027", "comptable indépendant liège", "agence immobilière liège estimation", "menuisier châssis liège", "avocat droit du travail liège"],
+        "communes": "Liège, Seraing, Herstal, Ans, Saint-Nicolas, Flémalle, Chaudfontaine, Esneux, Visé, Waremme, Huy, Verviers",
+        "points": [
+            ("Les annuaires occupent la première page", "Sur les recherches de services à Liège, les comparateurs et annuaires d'entreprises prennent souvent les premières places. Une PME passe devant avec une page dédiée à son métier à Liège et des articles qui répondent à une question précise."),
+            ("Google Maps décide de beaucoup d'appels", "Pour « métier + Liège », les trois entreprises mises en avant sur la carte récoltent une grande partie des clics. Leur fiche Google est complète, active et riche en avis."),
+            ("ChatGPT s'appuie sur ces mêmes fiches", "Quand on demande à ChatGPT une entreprise à Liège, il répond avec une liste tirée des fiches Google (adresse, note, nombre d'avis) et des pages qui expliquent clairement ce que fait l'entreprise. C'est ce que j'ai constaté en testant ces questions en décembre 2026."),
+        ],
+        "faq": [
+            ("Travaillez-vous avec des entreprises de toute la province de Liège ?",
+             "Oui : Liège et ses communes voisines, mais aussi Verviers, Huy, Waremme ou Visé. Le travail se fait à distance, par email et par téléphone, avec un rendez-vous si vous le souhaitez."),
+            ("Combien coûte le référencement d'une PME à Liège avec Foundmark ?",
+             "Le mini-audit est gratuit. L'audit complet Google + IA coûte 290 € HTVA, déduit du premier mois si vous continuez. Le suivi coûte 190 € HTVA par mois (Essentiel) ou 390 € HTVA par mois (Complet), sans engagement."),
+            ("Faut-il une page par commune ?",
+             "Pas forcément. Une page solide sur votre métier à Liège, puis des pages pour les communes où vous avez vraiment des chantiers ou des clients, valent mieux qu'une longue liste de pages copiées. Je vous propose les communes à cibler après le mini-audit."),
+        ],
+    },
+    {
+        "slug": "referencement-wallonie",
+        "name": "Wallonie",
+        "nav": "Wallonie",
+        "area": {"@type": "AdministrativeArea", "name": "Wallonie"},
+        "title": "Référencement Google et IA pour PME en Wallonie | Foundmark",
+        "desc": "SEO + GEO pour les PME wallonnes : Namur, Charleroi, Mons, Verviers, Brabant wallon. Contenus, fiche Google et suivi dans ChatGPT. Dès 190 € HTVA par mois.",
+        "eyebrow": "Référencement en Wallonie · SEO + GEO",
+        "h1": "Référencement pour les PME <em>de Wallonie</em>.",
+        "lead": "Namur, Charleroi, Mons, Verviers, Nivelles ou Arlon : vos clients cherchent un professionnel près de chez eux. Foundmark rend votre entreprise visible sur Google, dans Google Maps et dans les assistants IA, pour les villes où vous travaillez vraiment.",
+        "searches": ["couvreur namur", "rénovation toiture charleroi rénopack", "fiduciaire mons", "géomètre bornage brabant wallon", "paysagiste verviers", "châssis tva 6 % wallonie"],
+        "communes": "Namur, Charleroi, Mons, La Louvière, Tournai, Verviers, Nivelles, Wavre, Ottignies-Louvain-la-Neuve, Arlon, Marche-en-Famenne, Dinant",
+        "points": [
+            ("Les règles wallonnes changent vos sujets", "Fin des primes poste par poste, Rénopack, Rénoprêt, TVA à 6 % : vos clients se posent des questions propres à la Wallonie. Un article à jour sur leur situation les fait venir sur votre site plutôt que sur un portail généraliste."),
+            ("Une ville principale, puis vos vraies zones", "Une page par ville où vous intervenez réellement, avec vos chantiers et vos délais, aide Google à vous proposer aux bons clients. Des pages copiées-collées font l'inverse."),
+            ("Les IA lisent votre fiche Google et vos annuaires", "ChatGPT et les aperçus IA de Google citent des entreprises dont les coordonnées sont cohérentes partout et dont le site répond clairement aux questions. On travaille ces deux sources ensemble."),
+        ],
+        "faq": [
+            ("Vous déplacez-vous en Wallonie ?",
+             "Le travail se fait surtout à distance : un échange de 30 minutes au départ, puis des textes que vous relisez. Un rendez-vous chez vous reste possible si vous le préférez."),
+            ("Mon entreprise travaille dans plusieurs provinces. Comment faire ?",
+             "On part de la ville qui vous apporte le plus de clients, puis on ajoute des pages pour les autres zones, une à une, avec du contenu propre à chacune."),
+            ("Que coûte le suivi ?",
+             "190 € HTVA par mois pour 1 contenu et le suivi de votre fiche Google, ou 390 € HTVA par mois pour 2 contenus, les corrections du site et les annuaires. Sans engagement, préavis d'un mois."),
+        ],
+    },
+    {
+        "slug": "referencement-bruxelles",
+        "name": "Bruxelles",
+        "nav": "Bruxelles",
+        "area": {"@type": "AdministrativeArea", "name": "Région de Bruxelles-Capitale"},
+        "title": "Référencement à Bruxelles pour PME | Foundmark",
+        "desc": "Référencement Google et IA à Bruxelles : apparaître quand vos clients cherchent votre métier dans leur commune, sur Google et ChatGPT. Mini-audit gratuit.",
+        "eyebrow": "Référencement à Bruxelles · SEO + GEO",
+        "h1": "Référencement à Bruxelles, <em>commune par commune</em>.",
+        "lead": "À Bruxelles, vos clients cherchent souvent avec le nom de leur commune : « agence immobilière Schaerbeek », « plombier Ixelles », « comptable Uccle ». Foundmark aide les PME bruxelloises à apparaître sur ces recherches, dans Google Maps et dans les réponses des IA.",
+        "searches": ["agence immobilière schaerbeek", "estimation appartement ixelles", "gestion locative uccle", "documents vente maison bruxelles", "comptable indépendant bruxelles", "avocat bail bruxelles"],
+        "communes": "Bruxelles-Ville, Schaerbeek, Ixelles, Uccle, Etterbeek, Anderlecht, Molenbeek-Saint-Jean, Saint-Gilles, Forest, Woluwe-Saint-Lambert, Woluwe-Saint-Pierre, Auderghem, Jette",
+        "points": [
+            ("La commune compte autant que la ville", "Dans les recherches bruxelloises, ce sont souvent les entreprises qui ont une vraie page pour la commune visée qui passent devant. J'ai observé ce schéma en décembre 2026 sur des recherches immobilières à Schaerbeek."),
+            ("Les questions des clients font la différence", "Prix au m², documents pour vendre, gestion locative, abattement : sur les recherches d'information, ce sont des articles complets qui sortent en premier, pas les pages d'accueil."),
+            ("Une concurrence dense, donc des avis et une fiche soignée", "À Bruxelles, Google Maps affiche beaucoup d'entreprises pour le même besoin. Une fiche complète, des avis réguliers et un site qui répond aux questions vous font remonter, sur Google comme dans ChatGPT."),
+        ],
+        "faq": [
+            ("Écrivez-vous en néerlandais ?",
+             "Non, Foundmark rédige en français. Pour une version néerlandaise, je peux préparer des textes prêts à confier à un traducteur."),
+            ("Combien coûte le référencement d'une PME à Bruxelles avec Foundmark ?",
+             "Mini-audit gratuit, audit Google + IA à 290 € HTVA, puis 190 € ou 390 € HTVA par mois selon la formule, sans engagement."),
+            ("Faut-il une page pour chacune des 19 communes ?",
+             "Non. On cible d'abord les communes où vous avez réellement des clients ou des biens, avec du contenu propre à chacune. Des pages identiques pour 19 communes n'aident pas."),
+        ],
+    },
+    {
+        "slug": "referencement-luxembourg",
+        "name": "Luxembourg",
+        "nav": "Luxembourg",
+        "area": {"@type": "Country", "name": "Luxembourg"},
+        "title": "Référencement au Luxembourg pour PME | Foundmark",
+        "desc": "Référencement Google et IA en français pour les PME du Luxembourg : contenus sur vos sujets locaux, fiche Google et suivi dans ChatGPT. Mini-audit gratuit.",
+        "eyebrow": "Référencement au Luxembourg · SEO + GEO",
+        "h1": "Référencement au Luxembourg, <em>en français</em>.",
+        "lead": "Au Luxembourg, vos clients cherchent en français, en allemand ou en anglais, sur Google et de plus en plus dans ChatGPT. Foundmark prend en charge la partie francophone : des contenus précis sur les règles luxembourgeoises, votre fiche Google et la mesure de votre visibilité.",
+        "searches": ["klimabonus fenêtres luxembourg", "fiduciaire luxembourg tva 2027", "nettoyage fin de bail luxembourg", "avocat bail habitation luxembourg", "menuisier esch-sur-alzette", "rénovation énergétique luxembourg aides"],
+        "communes": "Luxembourg-Ville, Esch-sur-Alzette, Differdange, Dudelange, Bertrange, Strassen, Mamer, Hesperange, Ettelbruck, Diekirch, Mersch, Junglinster",
+        "points": [
+            ("Des sujets purement luxembourgeois", "Klimabonus, TVA, bail d'habitation : les règles diffèrent de la Belgique et de la France. Un article exact sur la situation luxembourgeoise répond à une question que les sites voisins traitent mal."),
+            ("Les frontaliers cherchent aussi", "Une partie de vos clients vit en Belgique, en France ou en Allemagne. Des pages claires sur votre zone d'intervention et vos conditions évitent les demandes hors zone et rassurent les autres."),
+            ("Une fiche Google cohérente partout", "Adresse, horaires et services identiques sur votre fiche Google, votre site et les annuaires : c'est ce que lisent Google Maps et les assistants IA pour vous recommander."),
+        ],
+        "faq": [
+            ("Écrivez-vous en allemand ou en anglais ?",
+             "Non, Foundmark rédige en français. Si votre clientèle est surtout germanophone ou anglophone, je vous le dirai honnêtement dès le mini-audit."),
+            ("Les tarifs sont-ils les mêmes qu'en Belgique ?",
+             "Oui : mini-audit gratuit, audit Google + IA à 290 € HTVA, puis 190 € ou 390 € HTVA par mois, sans engagement. La TVA applicable dépend de votre situation."),
+            ("Vous connaissez les règles luxembourgeoises ?",
+             "Chaque article s'appuie sur des sources officielles luxembourgeoises citées en bas de page, et vous relisez chaque texte avant publication. Un exemple : l'article sur le Klimabonus."),
+        ],
+    },
+]
+
+
+def zone_links(current=None):
+    return "".join(f'<li><a href="/{z["slug"]}/">{esc(z["nav"])}</a></li>' for z in ZONES if z["slug"] != current)
+
+
+def zone_page(z):
+    path = f"/{z['slug']}/"
+    ld = [ORG,
+          {"@type": "Service", "@id": BASE + path + "#service", "name": f"Référencement Google et IA à {z['name']}" if z["name"] != "Wallonie" else "Référencement Google et IA en Wallonie",
+           "serviceType": "Référencement naturel (SEO) et référencement IA (GEO)", "provider": {"@id": f"{BASE}/#org"},
+           "areaServed": z["area"], "description": z["desc"],
+           "offers": [{"@type": "Offer", "name": n, "price": p, "priceCurrency": "EUR"} for n, p in
+                      (("Mini-audit gratuit", "0"), ("Audit Google + IA", "290"), ("Essentiel (par mois)", "190"), ("Complet (par mois)", "390"))]},
+          {"@type": "FAQPage", "@id": BASE + path + "#faq", "mainEntity": [
+              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in z["faq"]]},
+          crumbs_ld([("Accueil", "/"), (z["nav"], path)])]
+    searches = "".join(f"<li>{esc(s)}</li>" for s in z["searches"])
+    points = "\n".join(f'<li><strong>{esc(t)}</strong><span>{esc(d)}</span></li>' for t, d in z["points"])
+    faq_html = "\n".join(f"<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>" for q, r in z["faq"])
+    page = head(z["title"], z["desc"], path, ld) + f"""<header class="hero">
+  <div class="in">
+    {NAV}
+    <div class="page-hero narrow">
+      <ol class="crumbs"><li><a href="/">Accueil</a></li><li aria-current="page">{esc(z['nav'])}</li></ol>
+      <p class="eyebrow" style="margin-top:28px">{esc(z['eyebrow'])}</p>
+      <h1>{z['h1']}</h1>
+      <p class="lead">{esc(z['lead'])}</p>
+      <div class="cta"><a class="btn primary" href="/mini-audit/">Recevoir un mini-audit gratuit</a><a class="btn line" href="/#offre">Voir les formules</a></div>
+    </div>
+  </div>
+</header>
+<main id="contenu">
+  <section>
+    <div class="in">
+      <div class="why-grid">
+        <div>
+          <div class="head reveal" style="margin-bottom:28px">
+            <p class="eyebrow">Ce qui compte à {esc(z['name'])}</p>
+            <h2>Trois constats <em>sur le terrain</em>.</h2>
+          </div>
+          <ul class="checks">
+{points}
+          </ul>
+        </div>
+        <div class="sector reveal c1">
+          <div><p class="trade">Exemples de recherches</p><p class="city">{esc(z['name'])}</p></div>
+          <ul>{searches}</ul>
+          <p class="small">Exemples de recherches que tapent les clients d'une PME. Le mini-audit vérifie les vôtres, avec votre position actuelle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="paper">
+    <div class="in">
+      <div class="head reveal">
+        <p class="eyebrow">Ce que je fais pour vous</p>
+        <h2>Google, Maps et IA, <em>ensemble</em>.</h2>
+        <p class="sub">Les mêmes formules partout, adaptées à votre ville et à votre métier.</p>
+      </div>
+      <ul class="checks">
+        <li><strong>Des contenus sur les questions de vos clients</strong><span>Pages et articles qui visent une recherche précise, avec {esc(z['name'])} ou votre commune quand c'est pertinent, et des sources officielles citées.</span></li>
+        <li><strong>Votre fiche Google suivie</strong><span>Informations complètes, publications régulières, réponse aux avis : c'est elle qui décroche l'appel dans Google Maps.</span></li>
+        <li><strong>Un site que Google et les IA comprennent</strong><span>Titres, descriptions, données structurées et liens internes corrigés au fil des mois.</span></li>
+        <li><strong>Une mesure honnête chaque mois</strong><span>Vos positions sur les mêmes recherches et les mêmes questions posées à ChatGPT, sans promesse de première place.</span></li>
+      </ul>
+      <p class="small" style="margin-top:24px">Communes et villes où je peux cibler vos pages : {esc(z['communes'])}, et les autres selon vos chantiers et vos clients.</p>
+      <div class="cta" style="margin-top:20px"><a class="btn ink" href="/#offre">Formules : 290 € l'audit, 190 € ou 390 € HTVA par mois</a></div>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="in narrow">
+      <div class="head reveal">
+        <p class="eyebrow">Questions fréquentes</p>
+        <h2>Référencement à {esc(z['name'])} : <em>vos questions</em>.</h2>
+      </div>
+      <div class="faq">
+{faq_html}
+      </div>
+      <div class="endcta">
+        <strong style="font-size:1.15rem">Où en est votre entreprise à {esc(z['name'])} ?</strong>
+        <p>Envoyez l'adresse de votre site : je vous dis gratuitement où vous apparaissez sur Google et dans ChatGPT pour votre métier, qui passe devant vous et ce qui vous freine.</p>
+        <a class="btn primary" href="/mini-audit/">Demander mon mini-audit gratuit</a>
+      </div>
+      <p class="small" style="margin-top:28px">Autres zones : <span class="zone-links">{" · ".join(f'<a href="/{o["slug"]}/">{esc(o["nav"])}</a>' for o in ZONES if o is not z)}</span></p>
     </div>
   </section>
 </main>
@@ -648,7 +860,7 @@ def notfound_page():
 
 
 def extras():
-    pages = ["/", "/mini-audit/", "/exemples/"] + [f"/exemples/{a['slug']}/" for a in ARTICLES]
+    pages = ["/"] + [f"/{z['slug']}/" for z in ZONES] + ["/mini-audit/", "/exemples/"] + [f"/exemples/{a['slug']}/" for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in pages]
     sm.append("</urlset>")
@@ -670,6 +882,8 @@ def extras():
 - [Accueil, offre et questions fréquentes]({BASE}/): présentation, formules et tarifs, déroulé, FAQ
 - [Mini-audit gratuit]({BASE}/mini-audit/): ce que contient le mini-audit et comment le demander
 - [Exemples d'articles]({BASE}/exemples/): trois articles d'exemple rédigés par Foundmark
+""" + "\n".join(f"- [{z['title'].split(' | ')[0]}]({BASE}/{z['slug']}/): {z['desc']}" for z in ZONES) + """
+- [Profil LinkedIn du fondateur]({LINKEDIN})
 
 ## Exemples d'articles
 
@@ -689,6 +903,8 @@ if __name__ == "__main__":
         article_page(a)
     examples_page()
     audit_page()
+    for z in ZONES:
+        zone_page(z)
     home_page()
     notfound_page()
     extras()
