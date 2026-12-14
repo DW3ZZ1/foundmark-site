@@ -1,0 +1,646 @@
+#!/usr/bin/env python3
+"""Génère le site statique foundmark.be dans ../site à partir des gabarits ci-dessous."""
+import html, json, pathlib, re, shutil, subprocess
+
+SRC = pathlib.Path(__file__).parent
+OUT = SRC.parent / "docs"
+BASE = "https://foundmark.be"
+TODAY = "2026-12-14"
+EMAIL = "contact@foundmark.be"
+TEL_HREF = "+32478034514"
+TEL = "+32 478 03 45 14"
+
+ORG = {
+    "@type": "ProfessionalService",
+    "@id": f"{BASE}/#org",
+    "name": "Foundmark",
+    "url": f"{BASE}/",
+    "logo": f"{BASE}/favicon.svg",
+    "image": f"{BASE}/og.png",
+    "email": EMAIL,
+    "telephone": TEL_HREF,
+    "description": "Référencement Google et IA (SEO + GEO) pour PME : contenus, fiche Google, corrections du site et mesure mensuelle.",
+    "founder": {"@type": "Person", "@id": f"{BASE}/#louis", "name": "Louis Van Holm"},
+    "areaServed": [
+        {"@type": "AdministrativeArea", "name": "Wallonie"},
+        {"@type": "AdministrativeArea", "name": "Région de Bruxelles-Capitale"},
+        {"@type": "Country", "name": "Luxembourg"},
+    ],
+    "availableLanguage": "fr",
+    "priceRange": "190 € à 390 € HTVA par mois",
+    "knowsAbout": ["Référencement naturel (SEO)", "Référencement local", "Generative Engine Optimization (GEO)",
+                   "Fiche Google Business Profile", "Rédaction web"],
+}
+
+ARTICLES = [
+    {
+        "slug": "toiture-wallonie-renopack-2027",
+        "sector": "Couvreur · Wallonie",
+        "for": "une entreprise de toiture en Wallonie",
+        "short": "Rénover sa toiture en Wallonie en 2027 : la fin des primes",
+        "seo": "Toiture en Wallonie 2027 : Rénopack, Rénoprêt, fin des primes",
+        "query": "prime toiture wallonie 2027",
+        "teaser": "Depuis le 1er octobre 2026, les primes à la rénovation poste par poste ont pris fin. Rénopack, Rénoprêt, audit logement, TVA à 6 % : ce qui change pour refaire un toit.",
+    },
+    {
+        "slug": "vendre-bruxelles-documents",
+        "src": "immobilier-bxl-vendre-documents",
+        "sector": "Agence immobilière · Bruxelles",
+        "for": "une agence immobilière bruxelloise",
+        "short": "Vendre à Bruxelles : les documents à préparer",
+        "seo": "Vendre à Bruxelles en 2027 : les documents à préparer",
+        "query": "documents vente maison bruxelles",
+        "teaser": "PEB, attestation du sol, contrôle électrique, urbanisme, copropriété : la check-list du vendeur, et l'abattement qui intéresse l'acheteur.",
+    },
+    {
+        "slug": "klimabonus-luxembourg-isolation-fenetres",
+        "src": "renovation-menuiserie-lu-klimabonus",
+        "sector": "Menuiserie et rénovation · Luxembourg",
+        "for": "une entreprise de menuiserie et de rénovation au Luxembourg",
+        "short": "Klimabonus 2026-2030 : ce que l'État rembourse",
+        "seo": "Klimabonus 2026 : isolation et fenêtres au Luxembourg",
+        "query": "klimabonus fenêtres luxembourg",
+        "teaser": "Montants par m², conditions techniques, accord de principe avant travaux et, dès 2027, l'aide déduite de la facture.",
+    },
+]
+
+FONTS_PRELOAD = ('<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>\n'
+                 '<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>')
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def head(title, desc, path, jsonld, og_type="website"):
+    url = BASE + path
+    ld = json.dumps({"@context": "https://schema.org", "@graph": jsonld}, ensure_ascii=False, indent=1)
+    return f"""<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="Foundmark">
+<meta property="og:locale" content="fr_BE">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e2230">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{FONTS_PRELOAD}
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{ld}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+"""
+
+
+NAV = f"""<div class="nav">
+  <a class="logo" href="/" aria-label="Foundmark, accueil">Found<em>mark</em></a>
+  <nav aria-label="Navigation principale">
+    <a href="/#offre">Offre</a>
+    <a href="/exemples/">Exemples d'articles</a>
+    <a href="/#faq">Questions</a>
+    <a class="pill" href="/mini-audit/">Mini-audit gratuit</a>
+  </nav>
+</div>"""
+
+FOOTER = f"""<footer>
+  <div class="in">
+    <div>
+      <a class="logo" href="/">Found<em style="color:var(--brass-hi)">mark</em></a>
+      <p>Référencement Google et IA pour PME en Wallonie, à Bruxelles et au Luxembourg. Fondé par Louis Van Holm.</p>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="/#offre">Offre et tarifs</a></li>
+        <li><a href="/exemples/">Exemples d'articles</a></li>
+        <li><a href="/mini-audit/">Mini-audit gratuit</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+        <li><a href="tel:{TEL_HREF}">{TEL}</a></li>
+        <li>© 2026 Foundmark</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def crumbs_ld(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + p} for i, (n, p) in enumerate(items)]}
+
+
+def typo(s):
+    """Espaces insécables avant : ? ! ; (typographie française), hors balises."""
+    return re.sub(r"(>[^<]*)", lambda m: re.sub(r" ([:?!;»€%])", "\u00a0\\1", m.group(1)).replace("« ", "«\u00a0"), s)
+
+
+def write(path, content):
+    f = OUT / path.lstrip("/")
+    if path.endswith("/"):
+        f = f / "index.html"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(typo(content))
+
+
+# ---------- Articles ----------
+def parse_article(a):
+    md = (SRC / f"{a.get('src', a['slug'])}.md").read_text()
+    md = re.split(r"\n---\s*\n\s*### Notes pour Louis", md)[0]
+    title = re.search(r"^# (.+)$", md, re.M).group(1).strip()
+    meta = re.search(r"Méta-description proposée[^:]*:\*\*\s*(.+)", md).group(1).strip()
+    md = re.sub(r"^# .+\n", "", md, count=1, flags=re.M)
+    md = re.sub(r"^\*Article d'exemple[^\n]*\*\n", "", md, flags=re.M)
+    md = re.sub(r"^> \*\*Méta-description[^\n]*\n", "", md, flags=re.M)
+    md = re.sub(r"^\*\[Appel à l.action[^\n]*\]\*\n", "", md, flags=re.M)
+    body, _, sources = md.partition("### Sources")
+    body = re.sub(r"^---\s*$", "", body, flags=re.M)
+    sources = "### Sources" + sources
+    sources = re.sub(r"^---\s*$", "", sources, flags=re.M)
+    conv = lambda t: subprocess.run(["pandoc", "-f", "markdown-auto_identifiers+autolink_bare_uris", "-t", "html5", "--wrap=none"], input=t,
+                                     capture_output=True, text=True, check=True).stdout
+    bh = conv(body)
+    bh = re.sub(r"<table>", '<div class="tbl"><table>', bh).replace("</table>", "</table></div>")
+    bh = re.sub(r'<colgroup>.*?</colgroup>', "", bh, flags=re.S)
+    sh = conv(sources).replace("<h3", "<h2").replace("</h3>", "</h2>")
+    # liens en clair -> liens cliquables courts
+    sh = re.sub(r'<a href="([^"]+)"[^>]*>[^<]+</a>',
+                lambda m: f'<a href="{m.group(1)}" rel="noopener">{m.group(1).split("/")[2].removeprefix("www.")}</a>', sh)
+    words = len(re.sub(r"<[^>]+>", " ", bh).split())
+    return title, meta, bh, sh, words
+
+
+def article_page(a):
+    title, meta, bh, sh, words = parse_article(a)
+    a["title"] = title
+    path = f"/exemples/{a['slug']}/"
+    ld = [ORG, {"@type": "Article", "@id": BASE + path + "#article", "headline": title, "description": meta,
+                "inLanguage": "fr", "datePublished": TODAY, "dateModified": TODAY, "wordCount": words,
+                "author": {"@type": "Person", "@id": f"{BASE}/#louis", "name": "Louis Van Holm", "worksFor": {"@id": f"{BASE}/#org"}},
+                "publisher": {"@id": f"{BASE}/#org"}, "mainEntityOfPage": BASE + path, "image": f"{BASE}/og.png"},
+          crumbs_ld([("Accueil", "/"), ("Exemples d'articles", "/exemples/"), (a["short"], path)])]
+    page = head(f"{a['seo']} | Foundmark", meta, path, ld, "article") + f"""<header class="hero">
+  <div class="in">
+    {NAV}
+    <div class="page-hero narrow">
+      <ol class="crumbs"><li><a href="/">Accueil</a></li><li><a href="/exemples/">Exemples d'articles</a></li><li aria-current="page">{esc(a['sector'])}</li></ol>
+      <p class="eyebrow" style="margin-top:28px">Exemple d'article · {esc(a['sector'])}</p>
+      <h1>{esc(title)}</h1>
+      <p class="byline">Par Louis Van Holm, Foundmark · Informations vérifiées le 3 décembre 2026 · Environ {round(words, -2):,} mots</p>
+    </div>
+  </div>
+</header>
+<main id="contenu">
+  <div class="in narrow" style="padding-bottom:96px">
+    <article class="article">
+      <p class="callout"><strong>Exemple de travail.</strong> J'ai rédigé cet article pour montrer ce que j'écris pour {esc(a['for'])}. Il n'a été publié chez aucun client. Recherche Google visée : <strong>{esc(a['query'])}</strong>. Il s'agit d'une information générale, à jour à la date indiquée : vérifiez votre situation auprès des sources officielles citées en bas de page.</p>
+{bh}
+      <div class="sources">
+{sh}
+      </div>
+      <div class="endcta">
+        <strong style="font-size:1.15rem">Le même travail pour votre entreprise ?</strong>
+        <p>Envoyez l'adresse de votre site : je vous dis gratuitement où vous apparaissez sur Google et dans ChatGPT pour votre métier et votre ville, et quels sujets vous feraient gagner des visites.</p>
+        <a class="btn primary" href="/mini-audit/">Demander mon mini-audit gratuit</a>
+      </div>
+    </article>
+  </div>
+</main>
+""" + FOOTER
+    write(path, page)
+
+
+# ---------- Liste des exemples ----------
+def excerpt_cards(level="h3"):
+    out = []
+    for a in ARTICLES:
+        out.append(f"""<a class="excerpt" href="/exemples/{a['slug']}/">
+          <p class="pt">{esc(a['sector'])}</p>
+          <{level}>{esc(a['title'])}</{level}>
+          <p>{esc(a['teaser'])}</p>
+          <p class="pt" style="color:var(--muted);font-weight:400;letter-spacing:.04em;text-transform:none;font-size:.82rem">Recherche visée : <b>{esc(a['query'])}</b></p>
+          <span class="more">Lire l'article →</span>
+        </a>""")
+    return "\n".join(out)
+
+
+def examples_page():
+    path = "/exemples/"
+    desc = "Trois articles d'exemple rédigés par Foundmark pour des PME : toiture en Wallonie, agence immobilière à Bruxelles, rénovation au Luxembourg."
+    ld = [ORG, {"@type": "CollectionPage", "@id": BASE + path, "name": "Exemples d'articles", "description": desc,
+                "isPartOf": {"@id": f"{BASE}/#site"},
+                "hasPart": [{"@id": f"{BASE}/exemples/{a['slug']}/#article"} for a in ARTICLES]},
+          crumbs_ld([("Accueil", "/"), ("Exemples d'articles", path)])]
+    page = head("Exemples d'articles pour PME | Foundmark", desc, path, ld) + f"""<header class="hero">
+  <div class="in">
+    {NAV}
+    <div class="page-hero narrow">
+      <p class="eyebrow">Exemples d'articles</p>
+      <h1>Ce que vous <em>recevriez</em>.</h1>
+      <p class="lead">Trois articles écrits pour montrer le ton et la méthode, un par type d'entreprise. Chacun vise une recherche précise que tapent vos clients, répond à leur question avec des sources officielles, et se termine par un appel à l'action vers l'entreprise.</p>
+    </div>
+  </div>
+</header>
+<main id="contenu">
+  <section>
+    <div class="in">
+      <div class="cards">
+{excerpt_cards("h2")}
+      </div>
+      <p class="small" style="margin-top:32px">Ces articles n'ont été publiés chez aucun client. Ils sont à jour au 3 décembre 2026 ; les règles qu'ils décrivent peuvent évoluer.</p>
+    </div>
+  </section>
+</main>
+""" + FOOTER
+    write(path, page)
+
+
+# ---------- Mini-audit ----------
+def audit_page():
+    path = "/mini-audit/"
+    desc = "Mini-audit gratuit : où votre entreprise apparaît sur Google et dans ChatGPT pour votre métier et votre ville, qui passe devant vous et ce qui vous freine."
+    subject = "Mini-audit gratuit"
+    body = "Bonjour,\n\nJe souhaite recevoir un mini-audit gratuit.\n\nSite internet : \nMétier : \nVille ou zone : \nTéléphone (facultatif) : \n\nMerci,\n"
+    from urllib.parse import quote
+    mailto = f"mailto:{EMAIL}?subject={quote(subject)}&body={quote(body)}"
+    ld = [ORG, {"@type": "Service", "@id": BASE + path + "#service", "name": "Mini-audit gratuit Google + IA",
+                "provider": {"@id": f"{BASE}/#org"}, "description": desc, "areaServed": ORG["areaServed"],
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}},
+          crumbs_ld([("Accueil", "/"), ("Mini-audit gratuit", path)])]
+    page = head("Mini-audit gratuit Google et IA | Foundmark", desc, path, ld) + f"""<header class="hero">
+  <div class="in">
+    {NAV}
+    <div class="page-hero narrow">
+      <p class="eyebrow">Gratuit, sans engagement</p>
+      <h1>Votre mini-audit <em>Google + IA</em>.</h1>
+      <p class="lead">Envoyez l'adresse de votre site, votre métier et votre ville. Je regarde comment vos clients vous trouvent, ou ne vous trouvent pas, et je vous réponds personnellement par email.</p>
+      <div class="cta"><a class="btn primary" href="{esc(mailto)}">Demander par email</a><a class="btn line" href="tel:{TEL_HREF}">Appeler le {TEL}</a></div>
+    </div>
+  </div>
+</header>
+<main id="contenu">
+  <section>
+    <div class="in">
+      <div class="why-grid">
+        <div>
+          <div class="head" style="margin-bottom:28px">
+            <p class="eyebrow">Ce que vous recevez</p>
+            <h2>Quatre réponses <em>concrètes</em>.</h2>
+          </div>
+          <ul class="checks">
+            <li><strong>Où vous apparaissez sur Google</strong><span>Votre position sur les recherches « métier + ville » que tapent vos clients, sur le site et dans Google Maps.</span></li>
+            <li><strong>Si les IA vous citent</strong><span>Quelques questions de vos clients posées à ChatGPT et aux assistants IA : êtes-vous cité, et qui l'est à votre place ?</span></li>
+            <li><strong>Qui passe devant vous</strong><span>Les concurrents les mieux placés, et ce qu'ils ont que votre site n'a pas encore.</span></li>
+            <li><strong>Ce qui vous freine</strong><span>Les points de votre site et de votre fiche Google qui pèsent sur votre visibilité, classés par importance.</span></li>
+          </ul>
+        </div>
+        <div class="mailbox">
+          <p class="eyebrow">Comment demander</p>
+          <p>Le plus simple : un email à <a href="{esc(mailto)}"><strong>{EMAIL}</strong></a> avec ces informations.</p>
+          <pre>Site internet :
+Métier :
+Ville ou zone :
+Téléphone (facultatif) :</pre>
+          <p>Vous préférez en parler ? Appelez-moi au <a href="tel:{TEL_HREF}"><strong>{TEL}</strong></a>.</p>
+          <p class="small">Vos coordonnées servent uniquement à vous répondre. Elles ne sont ni revendues ni ajoutées à une liste d'envoi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="paper">
+    <div class="in narrow">
+      <div class="head">
+        <p class="eyebrow">Et ensuite ?</p>
+        <h2>Rien d'obligatoire.</h2>
+        <p class="sub">Le mini-audit est à vous, que vous alliez plus loin ou non. Si vous voulez continuer, l'audit complet Google + IA coûte 290 € HTVA, déduit du premier mois si vous prenez un suivi mensuel. Et pour juger sur pièce, le premier article est offert.</p>
+      </div>
+      <a class="btn ink" href="/#offre">Voir les formules</a>
+    </div>
+  </section>
+</main>
+""" + FOOTER
+    write(path, page)
+
+
+# ---------- Accueil ----------
+FAQ = [
+    ("Qu'est-ce que le GEO ?",
+     "Le GEO (Generative Engine Optimization) consiste à rendre votre entreprise compréhensible et citable par les assistants IA comme ChatGPT, Perplexity, Gemini ou les aperçus IA de Google. Concrètement : des pages qui répondent clairement aux questions de vos clients, des données structurées sur votre site, et des informations cohérentes sur votre fiche Google et dans les annuaires que ces outils consultent."),
+    ("Combien coûte un accompagnement Foundmark ?",
+     "L'audit Google + IA coûte 290 € HTVA, une fois, et il est déduit du premier mois si vous continuez. Le suivi mensuel coûte 190 € HTVA par mois (Essentiel) ou 390 € HTVA par mois (Complet). Sans engagement, avec un préavis d'un mois. Le mini-audit est gratuit."),
+    ("Garantissez-vous la première place sur Google ou une citation par ChatGPT ?",
+     "Non. Personne ne contrôle ces résultats, et méfiez-vous de qui le promet. Je m'engage sur des livrables datés et sur une mesure honnête, chaque mois, sur les mêmes recherches et les mêmes questions posées aux IA."),
+    ("Dans quelles régions travaillez-vous ?",
+     "En Wallonie (Liège et toute la région), à Bruxelles et au Luxembourg, pour des PME, artisans, indépendants et professions libérales. Le travail se fait à distance, par email et par téléphone."),
+    ("Qui rédige les articles, et qui les publie ?",
+     "Foundmark prépare chaque texte à partir de vos réponses et de sources officielles, citées en bas d'article. Vous relisez et validez chaque texte avant publication, et vous en restez propriétaire. La mise en ligne se fait par vous ou par moi, selon votre site."),
+    ("Que contient le mini-audit gratuit ?",
+     "Votre position sur Google et dans Google Maps pour votre métier et votre ville, un test de quelques questions de vos clients posées aux assistants IA, les concurrents qui passent devant vous et les points de votre site qui vous freinent. Il suffit d'envoyer l'adresse de votre site à contact@foundmark.be."),
+]
+
+
+def home_page():
+    path = "/"
+    desc = "Foundmark aide les PME de Wallonie, de Bruxelles et du Luxembourg à être trouvées sur Google et citées par les IA. Mini-audit gratuit, suivi dès 190 € HTVA."
+    offers = [("Audit Google + IA", "290", "Paiement unique, déduit du premier mois si vous continuez"),
+              ("Essentiel", "190", "Par mois, sans engagement"),
+              ("Complet", "390", "Par mois, sans engagement")]
+    org = dict(ORG)
+    org["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Formules Foundmark", "itemListElement": [
+        {"@type": "Offer", "name": n, "description": d, "price": p, "priceCurrency": "EUR",
+         "priceSpecification": {"@type": "PriceSpecification", "price": p, "priceCurrency": "EUR", "valueAddedTaxIncluded": False}}
+        for n, p, d in offers]}
+    ld = [org,
+          {"@type": "WebSite", "@id": f"{BASE}/#site", "url": f"{BASE}/", "name": "Foundmark", "inLanguage": "fr",
+           "publisher": {"@id": f"{BASE}/#org"}},
+          {"@type": "Person", "@id": f"{BASE}/#louis", "name": "Louis Van Holm", "jobTitle": "Fondateur",
+           "worksFor": {"@id": f"{BASE}/#org"}},
+          {"@type": "FAQPage", "@id": f"{BASE}/#faq", "mainEntity": [
+              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in FAQ]}]
+    faq_html = "\n".join(f"<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>" for q, r in FAQ)
+    page = head("Référencement Google et IA pour PME | Foundmark", desc, path, ld) + f"""<header class="hero">
+  <div class="in">
+    {NAV}
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Référencement Google et IA · SEO + GEO pour PME</p>
+        <h1>Être trouvé sur Google <em>et par les IA</em>.</h1>
+        <p class="lead">Vos clients cherchent sur Google, et de plus en plus sur ChatGPT ou Perplexity. Foundmark rend votre entreprise visible dans les deux : des contenus qui répondent à leurs questions, une fiche Google soignée, un site corrigé, et une mesure honnête chaque mois.</p>
+        <div class="cta">
+          <a class="btn primary" href="/mini-audit/">Recevoir un mini-audit gratuit</a>
+          <a class="btn line" href="/exemples/">Lire un exemple</a>
+        </div>
+        <ul class="cities" aria-label="Zones couvertes"><li>Wallonie</li><li>Bruxelles</li><li>Luxembourg</li></ul>
+      </div>
+      <div class="specimen" aria-hidden="true">
+        <div class="sheet-mini">
+          <div class="k">Plan éditorial · exemple de mois</div>
+          <p class="t">Un article, une question de vos clients</p>
+          <ol class="plan">
+            <li><span class="pt">Couvreur · Liège</span><span>Rénover sa toiture en 2027 : <mark>Rénopack ou Rénoprêt ?</mark></span></li>
+            <li><span class="pt">Agence immobilière · Bruxelles</span><span>Vendre à Bruxelles : les <mark>documents à préparer</mark></span></li>
+            <li><span class="pt">Menuisier · Luxembourg</span><span>Changer ses fenêtres : ce que rembourse le <mark>Klimabonus</mark></span></li>
+          </ol>
+        </div>
+        <div class="note n1"><b>Recherche visée</b>prime toiture wallonie 2027</div>
+        <div class="note n2"><b>Validé avec vous</b>chaque sujet avant rédaction</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+  <section id="pourquoi">
+    <div class="in">
+      <div class="why-grid">
+        <div>
+          <div class="head" style="margin-bottom:36px">
+            <p class="eyebrow">Pourquoi ça marche</p>
+            <h2>Google et les IA citent ceux qui <em>ont quelque chose</em> à dire.</h2>
+            <p class="sub">Un site de cinq pages, même soigné, donne peu de texte à Google. Chaque article répond à une vraie question de vos clients et ouvre une nouvelle porte vers votre entreprise.</p>
+          </div>
+          <div>
+            <div class="pillar"><h3>Plus de recherches couvertes</h3><p>Vos pages ciblent les expressions que vos clients tapent, au-delà du nom de votre entreprise.</p></div>
+            <div class="pillar"><h3>Une fiche Google qui travaille</h3><p>Publications, réponses aux avis, informations complètes : c'est souvent elle qui décroche l'appel dans Google Maps.</p></div>
+            <div class="pillar"><h3>Une expertise visible</h3><p>Un prospect qui lit une explication claire de son problème appelle plus volontiers celui qui l'a écrite.</p></div>
+            <div class="pillar"><h3>Cité dans les réponses des IA</h3><p>ChatGPT, Perplexity et les aperçus IA de Google reprennent les pages qui répondent clairement à une question, et s'appuient sur les fiches Google et les annuaires. On travaille ces sources, puis on vérifie chaque mois si vous êtes cité.</p></div>
+          </div>
+        </div>
+        <div class="compare">
+          <p class="cap">Pages que Google peut proposer</p>
+          <div class="row">
+            <div class="lbl"><span>Site vitrine classique</span><strong>5</strong></div>
+            <div class="track"><i class="a"></i></div>
+          </div>
+          <div class="row">
+            <div class="lbl"><span>Le même site après 12 mois de formule Complet</span><strong>29</strong></div>
+            <div class="track"><i class="b"></i></div>
+          </div>
+          <p class="foot">Calcul simple : 5 pages de départ, plus 2 pages ou articles par mois pendant un an. Chaque page est une porte de plus vers votre entreprise dans les résultats.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" id="secteurs">
+    <div class="in">
+      <div class="head">
+        <p class="eyebrow">Pour qui</p>
+        <h2>Des sujets qui parlent <em>à vos clients</em>.</h2>
+        <p class="sub">Artisans, agences immobilières, professions libérales : vos clients se posent des questions précises avant de vous appeler. Chaque contenu répond à l'une d'elles, pour votre région.</p>
+      </div>
+      <div class="cards">
+        <div class="sector">
+          <div><p class="trade">Toiture, châssis, rénovation</p><p class="city">Wallonie</p></div>
+          <ul><li>Rénover sa toiture en 2027 : Rénopack ou Rénoprêt ?</li><li>Remplacer ses châssis : TVA à 6 % et conditions</li><li>L'audit logement, étape par étape</li></ul>
+        </div>
+        <div class="sector">
+          <div><p class="trade">Agences immobilières</p><p class="city">Bruxelles</p></div>
+          <ul><li>Vendre à Bruxelles : les documents à préparer</li><li>Abattement : ce que l'acheteur économise</li><li>Estimer un appartement : les critères qui comptent</li></ul>
+        </div>
+        <div class="sector">
+          <div><p class="trade">Menuiserie, rénovation</p><p class="city">Luxembourg</p></div>
+          <ul><li>Klimabonus : ce que l'État rembourse</li><li>Fenêtres : les conditions pour toucher l'aide</li><li>2027 : l'aide déduite directement de la facture</li></ul>
+        </div>
+      </div>
+      <p class="small" style="margin-top:24px">Aussi pour les fiduciaires, avocats, géomètres, paysagistes et autres PME de services.</p>
+    </div>
+  </section>
+
+  <section id="offre">
+    <div class="in">
+      <div class="head" style="margin-bottom:36px">
+        <p class="eyebrow">L'offre</p>
+        <h2>Trois formules, <em>sans engagement</em>.</h2>
+        <p class="sub">Un audit pour savoir où vous en êtes, puis un suivi mensuel au rythme qui vous convient. Préavis d'un mois, vous validez chaque texte avant publication et vous en restez propriétaire. Pour commencer, le premier article est offert.</p>
+      </div>
+      <div class="cards">
+        <div class="price-card alt">
+          <h3 class="tag">Audit Google + IA</h3>
+          <div class="price"><strong>290 €</strong><span>HTVA, une fois</span></div>
+          <ul>
+            <li>Ce qui vous amène déjà des visites, et les recherches les plus faciles à gagner</li>
+            <li>Mots-clés et questions de vos clients, avec leur volume</li>
+            <li>Erreurs du site, vitesse sur mobile, données structurées</li>
+            <li>Analyse de votre fiche Google face aux 3 premiers</li>
+            <li>Test IA : 20 questions de vos clients posées à ChatGPT, Perplexity et Gemini</li>
+            <li>Plan d'actions classé par impact, et un appel de 30 minutes</li>
+          </ul>
+          <p class="fine">Livré en 5 jours ouvrés. Déduit du premier mois si vous continuez.</p>
+        </div>
+        <div class="price-card alt">
+          <h3 class="tag">Essentiel</h3>
+          <div class="price"><strong>190 €</strong><span>HTVA par mois</span></div>
+          <ul>
+            <li>1 page ou article par mois (800 à 1 200 mots), construit sur une vraie question de vos clients</li>
+            <li>Suivi de votre fiche Google : 4 publications, réponse aux avis sous 48 h</li>
+            <li>Test IA mensuel sur 10 questions</li>
+            <li>Rapport d'une page chaque mois</li>
+          </ul>
+          <p class="fine">Pour démarrer sans gros budget.</p>
+        </div>
+        <div class="price-card">
+          <p class="gift"><strong>Premier article offert.</strong> Vous jugez sur pièce, sans engagement.</p>
+          <h3 class="tag">Complet</h3>
+          <div class="price"><strong>390 €</strong><span>HTVA par mois</span></div>
+          <ul>
+            <li>2 pages ou articles par mois</li>
+            <li>Corrections sur votre site chaque mois : titres, descriptions, données structurées, liens internes</li>
+            <li>Suivi de votre fiche Google</li>
+            <li>Mêmes coordonnées partout dans les annuaires que lisent Google et les IA</li>
+            <li>Test IA sur 20 questions et suivi de vos positions Google</li>
+            <li>Rapport et appel de 15 minutes chaque mois</li>
+          </ul>
+          <p class="fine">Le plus complet pour gagner des places dans votre ville.</p>
+        </div>
+      </div>
+      <div class="offer-notes">
+        <p><strong>Tarif fondateur :</strong> -30 % pendant 3 mois pour mes 3 premiers clients, en échange d'un avis et du droit de présenter les résultats.</p>
+        <p><strong>Ce que je ne promets pas :</strong> une première place sur Google ou une citation par ChatGPT. Personne ne contrôle ces résultats. Je promets des livrables datés et une mesure honnête, sur les mêmes recherches, chaque mois.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="deroule" style="padding-top:0">
+    <div class="in">
+      <div class="head">
+        <p class="eyebrow">Comment ça se passe</p>
+        <h2>Quatre étapes, puis <em>un rythme</em>.</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Un échange de 30 minutes</h3><p>Vous présentez votre activité, vos clients et les questions qu'ils vous posent le plus souvent.</p></li>
+        <li><h3>Le plan du mois</h3><p>Je propose une liste de sujets, chacun avec la recherche Google qu'il vise. Vous validez ou ajustez.</p></li>
+        <li><h3>Rédaction et relecture</h3><p>Vous relisez chaque texte et gardez le dernier mot sur le fond, en particulier sur les points techniques.</p></li>
+        <li><h3>Publication et mesure</h3><p>Les pages sont mises en ligne, par vous ou par moi. Chaque mois, on mesure et on repart avec de nouveaux sujets.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="dark" id="exemples">
+    <div class="in">
+      <div class="head">
+        <p class="eyebrow">Exemples d'articles</p>
+        <h2>Ce que vous <em>recevriez</em>.</h2>
+        <p class="sub">Trois exemples écrits pour montrer le ton et la méthode, un par type d'entreprise. Ils n'ont été publiés chez aucun client.</p>
+      </div>
+      <div class="cards">
+{excerpt_cards()}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="in narrow">
+      <div class="head">
+        <p class="eyebrow">Questions fréquentes</p>
+        <h2>Ce qu'on me <em>demande</em> souvent.</h2>
+      </div>
+      <div class="faq">
+{faq_html}
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" id="contact">
+    <div class="in">
+      <div class="contact-card">
+        <div class="head" style="margin-bottom:0">
+          <p class="eyebrow">Contact</p>
+          <h2>Envoyez l'adresse de votre site. <em>Je vous réponds avec un mini-audit gratuit.</em></h2>
+          <p class="sub">Où vous apparaissez sur Google pour votre métier et votre ville, si ChatGPT vous cite, qui passe devant vous, et ce qui vous freine. Gratuit et sans engagement.</p>
+          <div class="cta" style="margin-top:12px"><a class="btn ink" href="/mini-audit/">Demander mon mini-audit</a></div>
+        </div>
+        <div class="contact-list">
+          <div><span class="label">Contact</span><span>Louis Van Holm</span></div>
+          <div><span class="label">Email</span><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+          <div><span class="label">Téléphone</span><a href="tel:{TEL_HREF}">{TEL}</a></div>
+          <div><span class="label">Zones</span><span>Wallonie, Bruxelles, Luxembourg</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+""" + FOOTER
+    write(path, page)
+
+
+def notfound_page():
+    page = head("Page introuvable | Foundmark", "Cette page n'existe pas ou plus.", "/404.html", [ORG]).replace(
+        '<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex">') + f"""<header class="hero">
+  <div class="in">
+    {NAV}
+    <div class="page-hero narrow">
+      <p class="eyebrow">Erreur 404</p>
+      <h1>Cette page <em>n'existe pas</em>.</h1>
+      <div class="cta"><a class="btn primary" href="/">Retour à l'accueil</a><a class="btn line" href="/mini-audit/">Mini-audit gratuit</a></div>
+    </div>
+  </div>
+</header>
+""" + FOOTER
+    (OUT / "404.html").write_text(typo(page))
+
+
+def extras():
+    pages = ["/", "/mini-audit/", "/exemples/"] + [f"/exemples/{a['slug']}/" for a in ARTICLES]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f"  <url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in pages]
+    sm.append("</urlset>")
+    (OUT / "sitemap.xml").write_text("\n".join(sm) + "\n")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    (OUT / "CNAME").write_text("foundmark.be\n")
+    (OUT / ".nojekyll").write_text("")
+    llms = f"""# Foundmark
+
+> Foundmark est un service de référencement Google et IA (SEO + GEO) pour PME en Wallonie, à Bruxelles et au Luxembourg, fondé par Louis Van Holm. Contenus qui répondent aux questions des clients, suivi de la fiche Google, corrections du site et mesure mensuelle des positions Google et des citations par les assistants IA.
+
+- Contact : {EMAIL}, {TEL}
+- Zones : Wallonie, Région de Bruxelles-Capitale, Luxembourg. Travail à distance, en français.
+- Tarifs (HTVA) : audit Google + IA 290 € une fois (déduit du premier mois en cas de suivi) ; formule Essentiel 190 €/mois ; formule Complet 390 €/mois ; sans engagement, préavis d'un mois. Mini-audit gratuit.
+- Foundmark ne garantit ni une première place sur Google ni une citation par une IA.
+
+## Pages
+
+- [Accueil, offre et questions fréquentes]({BASE}/): présentation, formules et tarifs, déroulé, FAQ
+- [Mini-audit gratuit]({BASE}/mini-audit/): ce que contient le mini-audit et comment le demander
+- [Exemples d'articles]({BASE}/exemples/): trois articles d'exemple rédigés par Foundmark
+
+## Exemples d'articles
+
+""" + "\n".join(f"- [{a['title']}]({BASE}/exemples/{a['slug']}/): {a['teaser']}" for a in ARTICLES) + "\n"
+    (OUT / "llms.txt").write_text(llms)
+    (OUT / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e2230"/><text x="32" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="40" font-style="italic" fill="#c9974a">F</text></svg>\n')
+
+
+if __name__ == "__main__":
+    for p in OUT.iterdir() if OUT.exists() else []:
+        if p.name not in ("fonts", "og.png", ".git"):
+            shutil.rmtree(p) if p.is_dir() else p.unlink()
+    OUT.mkdir(exist_ok=True)
+    shutil.copy(SRC / "style.css", OUT / "style.css")
+    for a in ARTICLES:
+        article_page(a)
+    examples_page()
+    audit_page()
+    home_page()
+    notfound_page()
+    extras()
+    print("ok")
