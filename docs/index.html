@@ -20,6 +20,8 @@
 <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/main.js" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -187,6 +189,7 @@
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
+<div class="progress" aria-hidden="true"><i></i></div>
 <header class="hero">
   <div class="in">
     <div class="nav">
@@ -201,7 +204,7 @@
     <div class="hero-grid">
       <div>
         <p class="eyebrow">Référencement Google et IA · SEO + GEO pour PME</p>
-        <h1>Être trouvé sur Google <em>et par les IA</em>.</h1>
+        <h1 class="h1-grad">Être trouvé sur Google <em>et par les IA</em>.</h1>
         <p class="lead">Vos clients cherchent sur Google, et de plus en plus sur ChatGPT ou Perplexity. Foundmark rend votre entreprise visible dans les deux : des contenus qui répondent à leurs questions, une fiche Google soignée, un site corrigé, et une mesure honnête chaque mois.</p>
         <div class="cta">
           <a class="btn primary" href="/mini-audit/">Recevoir un mini-audit gratuit</a>
@@ -209,48 +212,51 @@
         </div>
         <ul class="cities" aria-label="Zones couvertes"><li>Wallonie</li><li>Bruxelles</li><li>Luxembourg</li></ul>
       </div>
-      <div class="specimen" aria-hidden="true">
-        <div class="sheet-mini">
-          <div class="k">Plan éditorial · exemple de mois</div>
-          <p class="t">Un article, une question de vos clients</p>
-          <ol class="plan">
-            <li><span class="pt">Couvreur · Liège</span><span>Rénover sa toiture en 2027 : <mark>Rénopack ou Rénoprêt ?</mark></span></li>
-            <li><span class="pt">Agence immobilière · Bruxelles</span><span>Vendre à Bruxelles : les <mark>documents à préparer</mark></span></li>
-            <li><span class="pt">Menuisier · Luxembourg</span><span>Changer ses fenêtres : ce que rembourse le <mark>Klimabonus</mark></span></li>
-          </ol>
+      <div class="demo" aria-hidden="true">
+        <div class="glow g1"></div><div class="glow g2"></div>
+        <div class="win serp">
+          <div class="bar"><span></span><span></span><span></span></div>
+          <div class="q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="typed">couvreur liège</span></div>
+          <div class="res r1"><i class="fav"></i><div><b class="mine">Votre entreprise · Toiture à Liège</b><small>Rénover sa toiture en 2027 : Rénopack ou Rénoprêt ?</small></div><em class="badge">Votre page</em></div>
+          <div class="res r2"><i class="fav"></i><div><b></b><small></small></div></div>
+          <div class="res r3"><i class="fav"></i><div><b></b><small></small></div></div>
         </div>
-        <div class="note n1"><b>Recherche visée</b>prime toiture wallonie 2027</div>
-        <div class="note n2"><b>Validé avec vous</b>chaque sujet avant rédaction</div>
+        <div class="win ai">
+          <p class="who"><span class="spark">✦</span> Assistant IA</p>
+          <p class="ans">Pour refaire une toiture à Liège, plusieurs couvreurs expliquent clairement les nouvelles aides 2027, dont <mark>Votre entreprise</mark>…<span class="cite">1</span></p>
+        </div>
+        <p class="demo-cap">Illustration : l'objectif visé, pas une promesse de résultat</p>
       </div>
     </div>
   </div>
 </header>
+<div class="marquee" aria-hidden="true"><div class="track-m"><span>Couvreurs</span><span>Agences immobilières</span><span>Menuisiers</span><span>Fiduciaires</span><span>Avocats</span><span>Géomètres</span><span>Paysagistes</span><span>Architectes</span><span>Liège</span><span>Bruxelles</span><span>Namur</span><span>Luxembourg</span><span>Charleroi</span><span>Verviers</span><span>Couvreurs</span><span>Agences immobilières</span><span>Menuisiers</span><span>Fiduciaires</span><span>Avocats</span><span>Géomètres</span><span>Paysagistes</span><span>Architectes</span><span>Liège</span><span>Bruxelles</span><span>Namur</span><span>Luxembourg</span><span>Charleroi</span><span>Verviers</span></div></div>
 
 <main id="contenu">
   <section id="pourquoi">
     <div class="in">
       <div class="why-grid">
         <div>
-          <div class="head" style="margin-bottom:36px">
+          <div class="head reveal" style="margin-bottom:36px">
             <p class="eyebrow">Pourquoi ça marche</p>
             <h2>Google et les IA citent ceux qui <em>ont quelque chose</em> à dire.</h2>
             <p class="sub">Un site de cinq pages, même soigné, donne peu de texte à Google. Chaque article répond à une vraie question de vos clients et ouvre une nouvelle porte vers votre entreprise.</p>
           </div>
           <div>
-            <div class="pillar"><h3>Plus de recherches couvertes</h3><p>Vos pages ciblent les expressions que vos clients tapent, au-delà du nom de votre entreprise.</p></div>
-            <div class="pillar"><h3>Une fiche Google qui travaille</h3><p>Publications, réponses aux avis, informations complètes : c'est souvent elle qui décroche l'appel dans Google Maps.</p></div>
-            <div class="pillar"><h3>Une expertise visible</h3><p>Un prospect qui lit une explication claire de son problème appelle plus volontiers celui qui l'a écrite.</p></div>
-            <div class="pillar"><h3>Cité dans les réponses des IA</h3><p>ChatGPT, Perplexity et les aperçus IA de Google reprennent les pages qui répondent clairement à une question, et s'appuient sur les fiches Google et les annuaires. On travaille ces sources, puis on vérifie chaque mois si vous êtes cité.</p></div>
+            <div class="pillar reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm9 15-4.5-4.5" /></svg></span><h3>Plus de recherches couvertes</h3><p>Vos pages ciblent les expressions que vos clients tapent, au-delà du nom de votre entreprise.</p></div>
+            <div class="pillar reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Une fiche Google qui travaille</h3><p>Publications, réponses aux avis, informations complètes : c'est souvent elle qui décroche l'appel dans Google Maps.</p></div>
+            <div class="pillar reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11l5 5v9H4z"/><path d="M8 11h8M8 15h6"/></svg></span><h3>Une expertise visible</h3><p>Un prospect qui lit une explication claire de son problème appelle plus volontiers celui qui l'a écrite.</p></div>
+            <div class="pillar reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg></span><h3>Cité dans les réponses des IA</h3><p>ChatGPT, Perplexity et les aperçus IA de Google reprennent les pages qui répondent clairement à une question, et s'appuient sur les fiches Google et les annuaires. On travaille ces sources, puis on vérifie chaque mois si vous êtes cité.</p></div>
           </div>
         </div>
-        <div class="compare">
+        <div class="compare reveal">
           <p class="cap">Pages que Google peut proposer</p>
           <div class="row">
-            <div class="lbl"><span>Site vitrine classique</span><strong>5</strong></div>
+            <div class="lbl"><span>Site vitrine classique</span><strong class="count" data-to="5">5</strong></div>
             <div class="track"><i class="a"></i></div>
           </div>
           <div class="row">
-            <div class="lbl"><span>Le même site après 12 mois de formule Complet</span><strong>29</strong></div>
+            <div class="lbl"><span>Le même site après 12 mois de formule Complet</span><strong class="count" data-to="29">29</strong></div>
             <div class="track"><i class="b"></i></div>
           </div>
           <p class="foot">Calcul simple : 5 pages de départ, plus 2 pages ou articles par mois pendant un an. Chaque page est une porte de plus vers votre entreprise dans les résultats.</p>
@@ -259,23 +265,65 @@
     </div>
   </section>
 
+  <section class="stats-band" aria-label="En bref">
+    <div class="in stats">
+      <div class="stat reveal"><strong class="count" data-to="3">3</strong><span>régions couvertes : Wallonie, Bruxelles, Luxembourg</span></div>
+      <div class="stat reveal"><strong class="count" data-to="5">5</strong><span>jours ouvrés pour livrer l'audit Google + IA</span></div>
+      <div class="stat reveal"><strong class="count" data-to="20">20</strong><span>questions de vos clients testées sur les IA</span></div>
+      <div class="stat reveal"><strong>0&nbsp;€</strong><span>pour le mini-audit et le premier article</span></div>
+    </div>
+  </section>
+
+  <section class="ba-section" id="avant-apres">
+    <div class="in">
+      <div class="head reveal">
+        <p class="eyebrow">Avant / après</p>
+        <h2>Ce que voit <em>votre client</em>.</h2>
+        <p class="sub">Un propriétaire liégeois cherche des informations sur les aides pour refaire son toit. Basculez pour voir la différence quand votre site répond à sa question.</p>
+      </div>
+      <div class="ba reveal">
+        <input type="radio" name="ba" id="ba-avant" checked><input type="radio" name="ba" id="ba-apres">
+        <div class="ba-switch" role="group" aria-label="Choisir la vue"><label for="ba-avant">Sans contenu</label><label for="ba-apres">Avec Foundmark</label><span class="knob"></span></div>
+        <div class="ba-stage">
+          <div class="ba-col">
+            <p class="ba-k">Google · « prime toiture liège 2027 »</p>
+            <div class="ba-res other"><b>Site d'information régional</b><small>Aides à la rénovation en Wallonie…</small></div>
+            <div class="ba-res other"><b>Concurrent A · Toitures</b><small>Rénopack 2027 : ce qui change pour votre toit</small></div>
+            <div class="ba-res mine-r"><b>Votre entreprise · Toiture à Liège</b><small>Rénover sa toiture en 2027 : Rénopack ou Rénoprêt ?</small></div>
+            <div class="ba-res other"><b>Concurrent B · Couverture</b><small>Nos réalisations</small></div>
+            <p class="ba-none">Votre site : introuvable sur cette recherche</p>
+          </div>
+          <div class="ba-col">
+            <p class="ba-k">Assistant IA · « Quel couvreur à Liège connaît les aides 2027 ? »</p>
+            <div class="ba-ai"><span class="spark">✦</span><p class="ai-avant">Voici quelques entreprises de toiture à Liège : Concurrent A, Concurrent B…</p><p class="ai-apres">Plusieurs couvreurs liégeois expliquent les aides 2027, dont <mark>Votre entreprise</mark>, qui détaille Rénopack et Rénoprêt.<span class="cite">1</span></p></div>
+            <div class="ba-meter"><span>Visibilité sur cette question</span><div class="ba-bar"><i></i></div></div>
+          </div>
+        </div>
+        <p class="demo-cap" style="text-align:left;color:var(--muted)">Illustration : l'objectif visé, pas une promesse de résultat.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="paper" id="secteurs">
     <div class="in">
-      <div class="head">
+      <div class="head reveal">
         <p class="eyebrow">Pour qui</p>
         <h2>Des sujets qui parlent <em>à vos clients</em>.</h2>
         <p class="sub">Artisans, agences immobilières, professions libérales : vos clients se posent des questions précises avant de vous appeler. Chaque contenu répond à l'une d'elles, pour votre région.</p>
       </div>
       <div class="cards">
-        <div class="sector">
+        <div class="sector reveal c1">
+          <svg class="draw" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30 L24 14 L42 30"/><path d="M11 26v14h26V26"/><path d="M20 40v-9h8v9"/><path d="M33 19v-6h4v10"/></svg>
           <div><p class="trade">Toiture, châssis, rénovation</p><p class="city">Wallonie</p></div>
           <ul><li>Rénover sa toiture en 2027 : Rénopack ou Rénoprêt ?</li><li>Remplacer ses châssis : TVA à 6 % et conditions</li><li>L'audit logement, étape par étape</li></ul>
         </div>
-        <div class="sector">
+        <div class="sector reveal c2">
+          <svg class="draw" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40V20l14-10 14 10v20z"/><circle cx="24" cy="25" r="4"/><path d="M24 29v7M24 33h3"/></svg>
           <div><p class="trade">Agences immobilières</p><p class="city">Bruxelles</p></div>
           <ul><li>Vendre à Bruxelles : les documents à préparer</li><li>Abattement : ce que l'acheteur économise</li><li>Estimer un appartement : les critères qui comptent</li></ul>
         </div>
-        <div class="sector">
+        <div class="sector reveal c3">
+          <svg class="draw" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="28" height="32" rx="2"/><path d="M24 8v32M10 24h28"/><path d="M14 13l6 6M28 28l6 6"/></svg>
           <div><p class="trade">Menuiserie, rénovation</p><p class="city">Luxembourg</p></div>
           <ul><li>Klimabonus : ce que l'État rembourse</li><li>Fenêtres : les conditions pour toucher l'aide</li><li>2027 : l'aide déduite directement de la facture</li></ul>
         </div>
@@ -286,13 +334,13 @@
 
   <section id="offre">
     <div class="in">
-      <div class="head" style="margin-bottom:36px">
+      <div class="head reveal" style="margin-bottom:36px">
         <p class="eyebrow">L'offre</p>
         <h2>Trois formules, <em>sans engagement</em>.</h2>
         <p class="sub">Un audit pour savoir où vous en êtes, puis un suivi mensuel au rythme qui vous convient. Préavis d'un mois, vous validez chaque texte avant publication et vous en restez propriétaire. Pour commencer, le premier article est offert.</p>
       </div>
       <div class="cards">
-        <div class="price-card alt">
+        <div class="price-card alt reveal">
           <h3 class="tag">Audit Google + IA</h3>
           <div class="price"><strong>290 €</strong><span>HTVA, une fois</span></div>
           <ul>
@@ -305,7 +353,7 @@
           </ul>
           <p class="fine">Livré en 5 jours ouvrés. Déduit du premier mois si vous continuez.</p>
         </div>
-        <div class="price-card alt">
+        <div class="price-card alt reveal">
           <h3 class="tag">Essentiel</h3>
           <div class="price"><strong>190 €</strong><span>HTVA par mois</span></div>
           <ul>
@@ -316,7 +364,7 @@
           </ul>
           <p class="fine">Pour démarrer sans gros budget.</p>
         </div>
-        <div class="price-card">
+        <div class="price-card reveal featured">
           <p class="gift"><strong>Premier article offert.</strong> Vous jugez sur pièce, sans engagement.</p>
           <h3 class="tag">Complet</h3>
           <div class="price"><strong>390 €</strong><span>HTVA par mois</span></div>
@@ -340,11 +388,11 @@
 
   <section id="deroule" style="padding-top:0">
     <div class="in">
-      <div class="head">
+      <div class="head reveal">
         <p class="eyebrow">Comment ça se passe</p>
         <h2>Quatre étapes, puis <em>un rythme</em>.</h2>
       </div>
-      <ol class="steps">
+      <ol class="steps reveal">
         <li><h3>Un échange de 30 minutes</h3><p>Vous présentez votre activité, vos clients et les questions qu'ils vous posent le plus souvent.</p></li>
         <li><h3>Le plan du mois</h3><p>Je propose une liste de sujets, chacun avec la recherche Google qu'il vise. Vous validez ou ajustez.</p></li>
         <li><h3>Rédaction et relecture</h3><p>Vous relisez chaque texte et gardez le dernier mot sur le fond, en particulier sur les points techniques.</p></li>
@@ -355,27 +403,27 @@
 
   <section class="dark" id="exemples">
     <div class="in">
-      <div class="head">
+      <div class="head reveal">
         <p class="eyebrow">Exemples d'articles</p>
         <h2>Ce que vous <em>recevriez</em>.</h2>
         <p class="sub">Trois exemples écrits pour montrer le ton et la méthode, un par type d'entreprise. Ils n'ont été publiés chez aucun client.</p>
       </div>
       <div class="cards">
-<a class="excerpt" href="/exemples/toiture-wallonie-renopack-2027/">
+<a class="excerpt reveal" href="/exemples/toiture-wallonie-renopack-2027/">
           <p class="pt">Couvreur · Wallonie</p>
           <h3>Rénover sa toiture en Wallonie en 2027 : ce qui a changé avec la fin des primes</h3>
           <p>Depuis le 1er octobre 2026, les primes à la rénovation poste par poste ont pris fin. Rénopack, Rénoprêt, audit logement, TVA à 6 % : ce qui change pour refaire un toit.</p>
           <p class="pt" style="color:var(--muted);font-weight:400;letter-spacing:.04em;text-transform:none;font-size:.82rem">Recherche visée : <b>prime toiture wallonie 2027</b></p>
           <span class="more">Lire l'article →</span>
         </a>
-<a class="excerpt" href="/exemples/vendre-bruxelles-documents/">
+<a class="excerpt reveal" href="/exemples/vendre-bruxelles-documents/">
           <p class="pt">Agence immobilière · Bruxelles</p>
           <h3>Vendre son logement à Bruxelles en 2027 : les documents à préparer dès maintenant</h3>
           <p>PEB, attestation du sol, contrôle électrique, urbanisme, copropriété : la check-list du vendeur, et l&#x27;abattement qui intéresse l&#x27;acheteur.</p>
           <p class="pt" style="color:var(--muted);font-weight:400;letter-spacing:.04em;text-transform:none;font-size:.82rem">Recherche visée : <b>documents vente maison bruxelles</b></p>
           <span class="more">Lire l'article →</span>
         </a>
-<a class="excerpt" href="/exemples/klimabonus-luxembourg-isolation-fenetres/">
+<a class="excerpt reveal" href="/exemples/klimabonus-luxembourg-isolation-fenetres/">
           <p class="pt">Menuiserie et rénovation · Luxembourg</p>
           <h3>Klimabonus 2026-2030 : isoler et changer ses fenêtres au Luxembourg, ce que l&#x27;État rembourse</h3>
           <p>Montants par m², conditions techniques, accord de principe avant travaux et, dès 2027, l&#x27;aide déduite de la facture.</p>
@@ -388,7 +436,7 @@
 
   <section id="faq">
     <div class="in narrow">
-      <div class="head">
+      <div class="head reveal">
         <p class="eyebrow">Questions fréquentes</p>
         <h2>Ce qu'on me <em>demande</em> souvent.</h2>
       </div>
@@ -403,10 +451,10 @@
     </div>
   </section>
 
-  <section class="paper" id="contact">
+  <section class="cta-band" id="contact">
     <div class="in">
       <div class="contact-card">
-        <div class="head" style="margin-bottom:0">
+        <div class="head reveal" style="margin-bottom:0">
           <p class="eyebrow">Contact</p>
           <h2>Envoyez l'adresse de votre site. <em>Je vous réponds avec un mini-audit gratuit.</em></h2>
           <p class="sub">Où vous apparaissez sur Google pour votre métier et votre ville, si ChatGPT vous cite, qui passe devant vous, et ce qui vous freine. Gratuit et sans engagement.</p>
