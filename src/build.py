@@ -154,6 +154,7 @@ FOOTER = f"""<footer>
     </div>
   </div>
 </footer>
+<div class="sticky-cta" aria-label="Contact rapide"><a class="btn line" href="tel:{TEL_HREF}">Appeler</a><a class="btn primary" href="/mini-audit/">Mini-audit gratuit</a></div>
 </body>
 </html>
 """
@@ -307,7 +308,7 @@ def audit_page():
     <div class="page-hero narrow">
       <p class="eyebrow">Gratuit, sans engagement</p>
       <h1>Votre mini-audit <em>Google + IA</em>.</h1>
-      <p class="lead">Envoyez l'adresse de votre site, votre métier et votre ville. Je regarde comment vos clients vous trouvent, ou ne vous trouvent pas, et je vous réponds personnellement par email.</p>
+      <p class="lead">Envoyez votre site, votre métier et votre ville. Je vous réponds personnellement avec ce qui vous fait perdre des clients sur Google et ChatGPT.</p>
       <div class="cta"><a class="btn primary" href="{esc(mailto)}">Demander par email</a><a class="btn line" href="tel:{TEL_HREF}">Appeler le {TEL}</a></div>
     </div>
   </div>
@@ -346,9 +347,9 @@ Téléphone (facultatif) :</pre>
       <div class="head reveal">
         <p class="eyebrow">Et ensuite ?</p>
         <h2>Rien d'obligatoire.</h2>
-        <p class="sub">Le mini-audit est à vous, que vous alliez plus loin ou non. Si vous voulez continuer, l'audit complet Google + IA coûte 290 € HTVA, déduit du premier mois si vous prenez un suivi mensuel. Et pour juger sur pièce, le premier article est offert.</p>
+        <p class="sub">Le mini-audit est à vous. Pour aller plus loin : audit complet à 290 € HTVA (déduit du 1er mois de suivi), et premier article offert.</p>
       </div>
-      <a class="btn ink" href="/#offre">Voir les formules</a>
+      <div class="cta" style="margin-top:0"><a class="btn ink" href="/#offre">Voir les formules</a><a class="btn ink" href="{esc(mailto)}">Demander mon mini-audit</a></div>
     </div>
   </section>
 </main>
@@ -359,18 +360,24 @@ Téléphone (facultatif) :</pre>
 # ---------- Accueil ----------
 FAQ = [
     ("Qu'est-ce que le GEO ?",
-     "Le GEO (Generative Engine Optimization) consiste à rendre votre entreprise compréhensible et citable par les assistants IA comme ChatGPT, Perplexity, Gemini ou les aperçus IA de Google. Concrètement : des pages qui répondent clairement aux questions de vos clients, des données structurées sur votre site, et des informations cohérentes sur votre fiche Google et dans les annuaires que ces outils consultent."),
+     "C'est le référencement dans les assistants IA (ChatGPT, Perplexity, Gemini, aperçus IA de Google). Il repose sur des pages qui répondent clairement aux questions de vos clients, des données structurées, et des informations cohérentes sur votre fiche Google et dans les annuaires que ces outils lisent."),
     ("Combien coûte un accompagnement Foundmark ?",
-     "L'audit Google + IA coûte 290 € HTVA, une fois, et il est déduit du premier mois si vous continuez. Le suivi mensuel coûte 190 € HTVA par mois (Essentiel) ou 390 € HTVA par mois (Complet). Sans engagement, avec un préavis d'un mois. Le mini-audit est gratuit."),
+     "Mini-audit : gratuit. Audit Google + IA : 290 € HTVA une fois, déduit du premier mois si vous continuez. Suivi : 190 € HTVA/mois (Essentiel) ou 390 € HTVA/mois (Complet), sans engagement, préavis d'un mois."),
     ("Garantissez-vous la première place sur Google ou une citation par ChatGPT ?",
-     "Non. Personne ne contrôle ces résultats, et méfiez-vous de qui le promet. Je m'engage sur des livrables datés et sur une mesure honnête, chaque mois, sur les mêmes recherches et les mêmes questions posées aux IA."),
+     "Non, personne ne contrôle ces résultats. Je m'engage sur des livrables datés et une mesure chaque mois, sur les mêmes recherches et les mêmes questions."),
     ("Dans quelles régions travaillez-vous ?",
-     "En Wallonie (Liège et toute la région), à Bruxelles et au Luxembourg, pour des PME, artisans, indépendants et professions libérales. Le travail se fait à distance, par email et par téléphone."),
+     "Wallonie, Bruxelles et Luxembourg, pour PME, artisans, indépendants et professions libérales. Tout se fait à distance, par email et téléphone."),
     ("Qui rédige les articles, et qui les publie ?",
-     "Foundmark prépare chaque texte à partir de vos réponses et de sources officielles, citées en bas d'article. Vous relisez et validez chaque texte avant publication, et vous en restez propriétaire. La mise en ligne se fait par vous ou par moi, selon votre site."),
+     "Je prépare chaque texte à partir de vos réponses et de sources officielles citées. Vous validez avant publication et vous restez propriétaire. Je peux le mettre en ligne pour vous."),
     ("Que contient le mini-audit gratuit ?",
-     "Votre position sur Google et dans Google Maps pour votre métier et votre ville, un test de quelques questions de vos clients posées aux assistants IA, les concurrents qui passent devant vous et les points de votre site qui vous freinent. Il suffit d'envoyer l'adresse de votre site à contact@foundmark.be."),
+     "Votre position sur Google et Maps pour votre métier et votre ville, quelques questions testées sur les IA, les concurrents devant vous et ce qui vous freine. Envoyez simplement l'adresse de votre site à contact@foundmark.be."),
 ]
+
+
+def order_link(formule):
+    from urllib.parse import quote
+    body = f"Bonjour Louis,\n\nLa formule {formule} m'intéresse.\n\nSite internet : \nMétier : \nVille : \nTéléphone : \n\nMerci,\n"
+    return f"mailto:{EMAIL}?subject={quote('Foundmark : ' + formule)}&body={quote(body)}"
 
 
 def home_page():
@@ -398,12 +405,13 @@ def home_page():
     <div class="hero-grid">
       <div>
         <p class="eyebrow">Référencement Google et IA pour PME · Liège, Bruxelles, Luxembourg</p>
-        <h1 class="h1-grad">Être trouvé sur Google <em>et par les IA</em>.</h1>
-        <p class="lead">Vos clients cherchent sur Google, et de plus en plus sur ChatGPT ou Perplexity. Foundmark rend votre entreprise visible dans les deux : des contenus qui répondent à leurs questions, une fiche Google soignée, un site corrigé, et une mesure honnête chaque mois.</p>
+        <h1 class="h1-grad">Vos clients vous cherchent. <em>Qu'ils vous trouvent.</em></h1>
+        <p class="lead">Quand on tape « votre métier + votre ville » sur Google ou qu'on pose la question à ChatGPT, ce sont souvent vos concurrents qui sortent. Je m'en occupe, et je vous montre chaque mois où vous en êtes.</p>
         <div class="cta">
-          <a class="btn primary" href="/mini-audit/">Recevoir un mini-audit gratuit</a>
-          <a class="btn line" href="/exemples/">Lire un exemple</a>
+          <a class="btn primary" href="/mini-audit/">Mon mini-audit gratuit</a>
+          <a class="btn line" href="tel:{TEL_HREF}">Appeler Louis</a>
         </div>
+        <ul class="trust"><li>Gratuit</li><li>Sans engagement</li><li>Réponse personnelle</li></ul>
         <ul class="cities" aria-label="Zones couvertes"><li><a href="/referencement-liege/">Liège</a></li><li><a href="/referencement-wallonie/">Wallonie</a></li><li><a href="/referencement-bruxelles/">Bruxelles</a></li><li><a href="/referencement-luxembourg/">Luxembourg</a></li></ul>
       </div>
       <div class="demo" aria-hidden="true">
@@ -427,35 +435,31 @@ def home_page():
 <div class="marquee" aria-hidden="true"><div class="track-m"><span>Couvreurs</span><span>Agences immobilières</span><span>Menuisiers</span><span>Fiduciaires</span><span>Avocats</span><span>Géomètres</span><span>Paysagistes</span><span>Architectes</span><span>Liège</span><span>Bruxelles</span><span>Namur</span><span>Luxembourg</span><span>Charleroi</span><span>Verviers</span><span>Couvreurs</span><span>Agences immobilières</span><span>Menuisiers</span><span>Fiduciaires</span><span>Avocats</span><span>Géomètres</span><span>Paysagistes</span><span>Architectes</span><span>Liège</span><span>Bruxelles</span><span>Namur</span><span>Luxembourg</span><span>Charleroi</span><span>Verviers</span></div></div>
 
 <main id="contenu">
-  <section id="pourquoi">
+  <section id="apport">
     <div class="in">
-      <div class="why-grid">
-        <div>
-          <div class="head reveal" style="margin-bottom:36px">
-            <p class="eyebrow">Pourquoi ça marche</p>
-            <h2>Google et les IA citent ceux qui <em>ont quelque chose</em> à dire.</h2>
-            <p class="sub">Un site de cinq pages, même soigné, donne peu de texte à Google. Chaque article répond à une vraie question de vos clients et ouvre une nouvelle porte vers votre entreprise.</p>
-          </div>
-          <div>
-            <div class="pillar reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm9 15-4.5-4.5" /></svg></span><h3>Plus de recherches couvertes</h3><p>Vos pages ciblent les expressions que vos clients tapent, au-delà du nom de votre entreprise.</p></div>
-            <div class="pillar reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Une fiche Google qui travaille</h3><p>Publications, réponses aux avis, informations complètes : c'est souvent elle qui décroche l'appel dans Google Maps.</p></div>
-            <div class="pillar reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11l5 5v9H4z"/><path d="M8 11h8M8 15h6"/></svg></span><h3>Une expertise visible</h3><p>Un prospect qui lit une explication claire de son problème appelle plus volontiers celui qui l'a écrite.</p></div>
-            <div class="pillar reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg></span><h3>Cité dans les réponses des IA</h3><p>ChatGPT, Perplexity et les aperçus IA de Google reprennent les pages qui répondent clairement à une question, et s'appuient sur les fiches Google et les annuaires. On travaille ces sources, puis on vérifie chaque mois si vous êtes cité.</p></div>
-          </div>
-        </div>
-        <div class="compare reveal">
-          <p class="cap">Pages que Google peut proposer</p>
-          <div class="row">
-            <div class="lbl"><span>Site vitrine classique</span><strong class="count" data-to="5">5</strong></div>
-            <div class="track"><i class="a"></i></div>
-          </div>
-          <div class="row">
-            <div class="lbl"><span>Le même site après 12 mois de formule Complet</span><strong class="count" data-to="29">29</strong></div>
-            <div class="track"><i class="b"></i></div>
-          </div>
-          <p class="foot">Calcul simple : 5 pages de départ, plus 2 pages ou articles par mois pendant un an. Chaque page est une porte de plus vers votre entreprise dans les résultats.</p>
-        </div>
+      <div class="head reveal">
+        <p class="eyebrow">Ce que je vous apporte</p>
+        <h2>Quatre leviers, <em>un seul interlocuteur</em>.</h2>
       </div>
+      <div class="gains">
+        <div class="gain reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm9 15-4.5-4.5" /></svg></span><h3>Sortir sur « métier + ville »</h3><p>1 à 2 pages par mois, chacune sur une recherche que vos clients tapent vraiment.</p></div>
+        <div class="gain reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Décrocher l'appel sur Maps</h3><p>Fiche Google complète, 4 publications par mois, avis répondus sous 48 h.</p></div>
+        <div class="gain reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg></span><h3>Être cité par ChatGPT</h3><p>Je travaille les sources que lisent les IA et je teste jusqu'à 20 questions par mois.</p></div>
+        <div class="gain reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11l5 5v9H4z"/><path d="M8 11h8M8 15h6"/></svg></span><h3>Un site sans freins</h3><p>Titres, descriptions, vitesse mobile, données structurées : corrigés.</p></div>
+      </div>
+      <div class="compare reveal">
+        <p class="cap">Pages que Google peut proposer pour vous</p>
+        <div class="row">
+          <div class="lbl"><span>Site vitrine classique</span><strong class="count" data-to="5">5</strong></div>
+          <div class="track"><i class="a"></i></div>
+        </div>
+        <div class="row">
+          <div class="lbl"><span>Après 12 mois de formule Complet</span><strong class="count" data-to="29">29</strong></div>
+          <div class="track"><i class="b"></i></div>
+        </div>
+        <p class="foot">5 pages de départ + 2 par mois pendant un an.</p>
+      </div>
+      <div class="cta-inline reveal"><p>Où en êtes-vous aujourd'hui ?</p><a class="btn ink" href="/mini-audit/">Le savoir gratuitement</a></div>
     </div>
   </section>
 
@@ -473,7 +477,7 @@ def home_page():
       <div class="head reveal">
         <p class="eyebrow">Avant / après</p>
         <h2>Ce que voit <em>votre client</em>.</h2>
-        <p class="sub">Un propriétaire liégeois cherche des informations sur les aides pour refaire son toit. Basculez pour voir la différence quand votre site répond à sa question.</p>
+        <p class="sub">Un Liégeois cherche les aides pour refaire son toit. Basculez pour comparer.</p>
       </div>
       <div class="ba reveal">
         <input type="radio" name="ba" id="ba-avant" checked><input type="radio" name="ba" id="ba-apres">
@@ -495,6 +499,7 @@ def home_page():
         </div>
         <p class="demo-cap" style="text-align:left;color:var(--muted)">Illustration : l'objectif visé, pas une promesse de résultat.</p>
       </div>
+      <div class="cta-inline reveal"><p>Et sur votre métier, qui sort ?</p><a class="btn ink" href="/mini-audit/">Vérifier pour mon entreprise</a></div>
     </div>
   </section>
 
@@ -503,7 +508,7 @@ def home_page():
       <div class="head reveal">
         <p class="eyebrow">Pour qui</p>
         <h2>Des sujets qui parlent <em>à vos clients</em>.</h2>
-        <p class="sub">Artisans, agences immobilières, professions libérales : vos clients se posent des questions précises avant de vous appeler. Chaque contenu répond à l'une d'elles, pour votre région.</p>
+        <p class="sub">Vos clients se posent des questions précises avant d'appeler. Chaque page répond à l'une d'elles.</p>
       </div>
       <div class="cards">
         <div class="sector reveal c1">
@@ -522,60 +527,60 @@ def home_page():
           <ul><li>Klimabonus : ce que l'État rembourse</li><li>Fenêtres : les conditions pour toucher l'aide</li><li>2027 : l'aide déduite directement de la facture</li></ul>
         </div>
       </div>
-      <p class="small" style="margin-top:24px">Aussi pour les fiduciaires, avocats, géomètres, paysagistes et autres PME de services.</p>
+      <div class="cta-inline reveal"><p>Fiduciaire, avocat, géomètre, paysagiste… votre secteur aussi.</p><a class="btn ink" href="/exemples/">Lire un exemple complet</a></div>
     </div>
   </section>
 
   <section id="offre">
     <div class="in">
       <div class="head reveal" style="margin-bottom:36px">
-        <p class="eyebrow">L'offre</p>
+        <p class="eyebrow">Tarifs</p>
         <h2>Trois formules, <em>sans engagement</em>.</h2>
-        <p class="sub">Un audit pour savoir où vous en êtes, puis un suivi mensuel au rythme qui vous convient. Préavis d'un mois, vous validez chaque texte avant publication et vous en restez propriétaire. Pour commencer, le premier article est offert.</p>
+        <p class="sub">Préavis d'un mois. Vous validez chaque texte et vous en restez propriétaire.</p>
       </div>
       <div class="cards">
         <div class="price-card alt reveal">
           <h3 class="tag">Audit Google + IA</h3>
           <div class="price"><strong>290 €</strong><span>HTVA, une fois</span></div>
           <ul>
-            <li>Ce qui vous amène déjà des visites, et les recherches les plus faciles à gagner</li>
-            <li>Mots-clés et questions de vos clients, avec leur volume</li>
-            <li>Erreurs du site, vitesse sur mobile, données structurées</li>
-            <li>Analyse de votre fiche Google face aux 3 premiers</li>
-            <li>Test IA : 20 questions de vos clients posées à ChatGPT, Perplexity et Gemini</li>
-            <li>Plan d'actions classé par impact, et un appel de 30 minutes</li>
+            <li>Vos positions et les recherches faciles à gagner</li>
+            <li>Votre fiche Google face aux 3 premiers</li>
+            <li>20 questions de vos clients testées sur ChatGPT, Perplexity, Gemini</li>
+            <li>Plan d'actions classé par impact + appel de 30 min</li>
           </ul>
-          <p class="fine">Livré en 5 jours ouvrés. Déduit du premier mois si vous continuez.</p>
+          <p class="fine">Livré en 5 jours ouvrés. Déduit du 1er mois si vous continuez.</p>
+          <a class="btn ink" href="{esc(order_link('Audit Google + IA'))}">Commander l'audit</a>
         </div>
         <div class="price-card alt reveal">
           <h3 class="tag">Essentiel</h3>
           <div class="price"><strong>190 €</strong><span>HTVA par mois</span></div>
           <ul>
-            <li>1 page ou article par mois (800 à 1 200 mots), construit sur une vraie question de vos clients</li>
-            <li>Suivi de votre fiche Google : 4 publications, réponse aux avis sous 48 h</li>
-            <li>Test IA mensuel sur 10 questions</li>
-            <li>Rapport d'une page chaque mois</li>
+            <li>1 page ou article par mois</li>
+            <li>Fiche Google : 4 publications, avis répondus sous 48 h</li>
+            <li>Test IA sur 10 questions</li>
+            <li>Rapport d'une page</li>
           </ul>
           <p class="fine">Pour démarrer sans gros budget.</p>
+          <a class="btn ink" href="{esc(order_link('Essentiel'))}">Choisir Essentiel</a>
         </div>
         <div class="price-card reveal featured">
-          <p class="gift"><strong>Premier article offert.</strong> Vous jugez sur pièce, sans engagement.</p>
+          <p class="gift"><strong>1er article offert</strong> pour juger sur pièce.</p>
           <h3 class="tag">Complet</h3>
           <div class="price"><strong>390 €</strong><span>HTVA par mois</span></div>
           <ul>
             <li>2 pages ou articles par mois</li>
-            <li>Corrections sur votre site chaque mois : titres, descriptions, données structurées, liens internes</li>
-            <li>Suivi de votre fiche Google</li>
-            <li>Mêmes coordonnées partout dans les annuaires que lisent Google et les IA</li>
-            <li>Test IA sur 20 questions et suivi de vos positions Google</li>
-            <li>Rapport et appel de 15 minutes chaque mois</li>
+            <li>Corrections du site chaque mois</li>
+            <li>Fiche Google suivie + annuaires mis en cohérence</li>
+            <li>Test IA sur 20 questions + suivi des positions</li>
+            <li>Rapport + appel de 15 min chaque mois</li>
           </ul>
-          <p class="fine">Le plus complet pour gagner des places dans votre ville.</p>
+          <p class="fine">Pour gagner des places dans votre ville.</p>
+          <a class="btn primary" href="{esc(order_link('Complet'))}">Commencer avec l'article offert</a>
         </div>
       </div>
       <div class="offer-notes">
-        <p><strong>Tarif fondateur :</strong> -30 % pendant 3 mois pour mes 3 premiers clients, en échange d'un avis et du droit de présenter les résultats.</p>
-        <p><strong>Ce que je ne promets pas :</strong> une première place sur Google ou une citation par ChatGPT. Personne ne contrôle ces résultats. Je promets des livrables datés et une mesure honnête, sur les mêmes recherches, chaque mois.</p>
+        <p><strong>Tarif fondateur :</strong> -30 % pendant 3 mois pour mes 3 premiers clients, contre un avis et le droit de montrer les résultats.</p>
+        <p><strong>Pas de fausse promesse :</strong> personne ne garantit la 1re place sur Google ni une citation par ChatGPT. Je garantis des livrables datés et une mesure honnête chaque mois.</p>
       </div>
     </div>
   </section>
@@ -587,10 +592,10 @@ def home_page():
         <h2>Quatre étapes, puis <em>un rythme</em>.</h2>
       </div>
       <ol class="steps reveal">
-        <li><h3>Un échange de 30 minutes</h3><p>Vous présentez votre activité, vos clients et les questions qu'ils vous posent le plus souvent.</p></li>
-        <li><h3>Le plan du mois</h3><p>Je propose une liste de sujets, chacun avec la recherche Google qu'il vise. Vous validez ou ajustez.</p></li>
-        <li><h3>Rédaction et relecture</h3><p>Vous relisez chaque texte et gardez le dernier mot sur le fond, en particulier sur les points techniques.</p></li>
-        <li><h3>Publication et mesure</h3><p>Les pages sont mises en ligne, par vous ou par moi. Chaque mois, on mesure et on repart avec de nouveaux sujets.</p></li>
+        <li><h3>Appel de 30 min</h3><p>Votre activité, vos clients, leurs questions.</p></li>
+        <li><h3>Plan du mois</h3><p>Des sujets, chacun lié à une recherche Google. Vous validez.</p></li>
+        <li><h3>Rédaction</h3><p>Vous relisez et gardez le dernier mot.</p></li>
+        <li><h3>Publication et mesure</h3><p>En ligne, puis mesuré. Et on recommence.</p></li>
       </ol>
     </div>
   </section>
@@ -600,7 +605,7 @@ def home_page():
       <div class="head reveal">
         <p class="eyebrow">Exemples d'articles</p>
         <h2>Ce que vous <em>recevriez</em>.</h2>
-        <p class="sub">Trois exemples écrits pour montrer le ton et la méthode, un par type d'entreprise. Ils n'ont été publiés chez aucun client.</p>
+        <p class="sub">Trois exemples pour juger le ton et la méthode (non publiés chez des clients).</p>
       </div>
       <div class="cards">
 {excerpt_cards()}
@@ -617,6 +622,7 @@ def home_page():
       <div class="faq">
 {faq_html}
       </div>
+      <div class="cta-inline reveal"><p>Une autre question ?</p><a class="btn ink" href="tel:{TEL_HREF}">Appeler le {TEL}</a></div>
     </div>
   </section>
 
@@ -626,8 +632,8 @@ def home_page():
         <div class="head reveal" style="margin-bottom:0">
           <p class="eyebrow">Contact</p>
           <h2>Envoyez l'adresse de votre site. <em>Je vous réponds avec un mini-audit gratuit.</em></h2>
-          <p class="sub">Où vous apparaissez sur Google pour votre métier et votre ville, si ChatGPT vous cite, qui passe devant vous, et ce qui vous freine. Gratuit et sans engagement.</p>
-          <div class="cta" style="margin-top:12px"><a class="btn ink" href="/mini-audit/">Demander mon mini-audit</a></div>
+          <p class="sub">Votre position sur Google, si ChatGPT vous cite, qui passe devant vous. Gratuit.</p>
+          <div class="cta" style="margin-top:12px"><a class="btn ink" href="/mini-audit/">Demander mon mini-audit</a><a class="btn ink" href="tel:{TEL_HREF}">Appeler</a></div>
         </div>
         <div class="contact-list">
           <div><span class="label">Contact</span><span>Louis Van Holm</span></div>
