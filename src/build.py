@@ -246,9 +246,16 @@ def article_page(a):
 
 
 # ---------- Liste des exemples ----------
-def excerpt_cards(level="h3"):
+def excerpt_cards(level="h3", short=False):
     out = []
     for a in ARTICLES:
+        if short:
+            out.append(f"""<a class="excerpt reveal" href="/exemples/{a['slug']}/">
+          <p class="pt">{esc(a['sector'])}</p>
+          <{level}>{esc(a['title'])}</{level}>
+          <span class="more">Lire →</span>
+        </a>""")
+            continue
         out.append(f"""<a class="excerpt reveal" href="/exemples/{a['slug']}/">
           <p class="pt">{esc(a['sector'])}</p>
           <{level}>{esc(a['title'])}</{level}>
@@ -365,10 +372,6 @@ FAQ = [
      "Mini-audit : gratuit. Audit Google + IA : 290 € HTVA une fois, déduit du premier mois si vous continuez. Suivi : 190 € HTVA/mois (Essentiel) ou 390 € HTVA/mois (Complet), sans engagement, préavis d'un mois."),
     ("Garantissez-vous la première place sur Google ou une citation par ChatGPT ?",
      "Non, personne ne contrôle ces résultats. Je m'engage sur des livrables datés et une mesure chaque mois, sur les mêmes recherches et les mêmes questions."),
-    ("Dans quelles régions travaillez-vous ?",
-     "Wallonie, Bruxelles et Luxembourg, pour PME, artisans, indépendants et professions libérales. Tout se fait à distance, par email et téléphone."),
-    ("Qui rédige les articles, et qui les publie ?",
-     "Je prépare chaque texte à partir de vos réponses et de sources officielles citées. Vous validez avant publication et vous restez propriétaire. Je peux le mettre en ligne pour vous."),
     ("Que contient le mini-audit gratuit ?",
      "Votre position sur Google et Maps pour votre métier et votre ville, quelques questions testées sur les IA, les concurrents devant vous et ce qui vous freine. Envoyez simplement l'adresse de votre site à contact@foundmark.be."),
 ]
@@ -406,7 +409,7 @@ def home_page():
       <div>
         <p class="eyebrow">Référencement Google et IA pour PME · Liège, Bruxelles, Luxembourg</p>
         <h1 class="h1-grad">Vos clients vous cherchent. <em>Qu'ils vous trouvent.</em></h1>
-        <p class="lead">Quand on tape « votre métier + votre ville » sur Google ou qu'on pose la question à ChatGPT, ce sont souvent vos concurrents qui sortent. Je m'en occupe, et je vous montre chaque mois où vous en êtes.</p>
+        <p class="lead">Ils tapent « votre métier + votre ville » sur Google ou ChatGPT. Aujourd'hui, ils tombent souvent sur vos concurrents.</p>
         <div class="cta">
           <a class="btn primary" href="/mini-audit/">Mon mini-audit gratuit</a>
           <a class="btn line" href="tel:{TEL_HREF}">Appeler Louis</a>
@@ -438,26 +441,44 @@ def home_page():
   <section id="apport">
     <div class="in">
       <div class="head reveal">
-        <p class="eyebrow">Ce que je vous apporte</p>
-        <h2>Quatre leviers, <em>un seul interlocuteur</em>.</h2>
+        <p class="eyebrow">Ce que je fais pour vous</p>
+        <h2>Quatre choses, <em>concrètement</em>.</h2>
       </div>
-      <div class="gains">
-        <div class="gain reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm9 15-4.5-4.5" /></svg></span><h3>Sortir sur « métier + ville »</h3><p>1 à 2 pages par mois, chacune sur une recherche que vos clients tapent vraiment.</p></div>
-        <div class="gain reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Décrocher l'appel sur Maps</h3><p>Fiche Google complète, 4 publications par mois, avis répondus sous 48 h.</p></div>
-        <div class="gain reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg></span><h3>Être cité par ChatGPT</h3><p>Je travaille les sources que lisent les IA et je teste jusqu'à 20 questions par mois.</p></div>
-        <div class="gain reveal"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11l5 5v9H4z"/><path d="M8 11h8M8 15h6"/></svg></span><h3>Un site sans freins</h3><p>Titres, descriptions, vitesse mobile, données structurées : corrigés.</p></div>
-      </div>
-      <div class="compare reveal">
-        <p class="cap">Pages que Google peut proposer pour vous</p>
-        <div class="row">
-          <div class="lbl"><span>Site vitrine classique</span><strong class="count" data-to="5">5</strong></div>
-          <div class="track"><i class="a"></i></div>
+      <div class="visuals">
+        <div class="vcard reveal">
+          <div class="vis vis-google" aria-hidden="true">
+            <div class="vq"><i></i>couvreur liège</div>
+            <div class="vr"><b></b><s></s></div>
+            <div class="vr me"><b>Votre entreprise</b><s></s></div>
+            <div class="vr"><b></b><s></s></div>
+          </div>
+          <h3>Vous faire sortir sur Google</h3>
+          <p>Des pages sur ce que vos clients cherchent.</p>
         </div>
-        <div class="row">
-          <div class="lbl"><span>Après 12 mois de formule Complet</span><strong class="count" data-to="29">29</strong></div>
-          <div class="track"><i class="b"></i></div>
+        <div class="vcard reveal">
+          <div class="vis vis-maps" aria-hidden="true">
+            <span class="pin"></span><span class="pin p2"></span><span class="pin me"></span>
+            <div class="mcard"><b>Votre entreprise</b><span class="stars">★★★★★</span><small>Ouvert · Appeler</small></div>
+          </div>
+          <h3>Une fiche Google qui fait appeler</h3>
+          <p>Photos, posts, avis répondus.</p>
         </div>
-        <p class="foot">5 pages de départ + 2 par mois pendant un an.</p>
+        <div class="vcard reveal">
+          <div class="vis vis-ai" aria-hidden="true">
+            <p class="bq">Un bon couvreur à Liège ?</p>
+            <p class="ba"><span class="spark">✦</span> Je vous conseille <mark>Votre entreprise</mark>…</p>
+          </div>
+          <h3>Être cité par ChatGPT</h3>
+          <p>Testé chaque mois, preuves à l'appui.</p>
+        </div>
+        <div class="vcard reveal">
+          <div class="vis vis-speed" aria-hidden="true">
+            <div class="gauge"><svg viewBox="0 0 120 70"><path d="M10 64a50 50 0 0 1 100 0" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="10" stroke-linecap="round"/><path class="arc" d="M10 64a50 50 0 0 1 100 0" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#e0785f"/><stop offset="1" stop-color="#2f9e95"/></linearGradient></defs></svg><strong>98</strong></div>
+            <small>Vitesse mobile</small>
+          </div>
+          <h3>Un site sans erreurs</h3>
+          <p>Rapide, propre, lisible par Google.</p>
+        </div>
       </div>
       <div class="cta-inline reveal"><p>Où en êtes-vous aujourd'hui ?</p><a class="btn ink" href="/mini-audit/">Le savoir gratuitement</a></div>
     </div>
@@ -477,7 +498,7 @@ def home_page():
       <div class="head reveal">
         <p class="eyebrow">Avant / après</p>
         <h2>Ce que voit <em>votre client</em>.</h2>
-        <p class="sub">Un Liégeois cherche les aides pour refaire son toit. Basculez pour comparer.</p>
+        <p class="sub">Cliquez pour comparer.</p>
       </div>
       <div class="ba reveal">
         <input type="radio" name="ba" id="ba-avant" checked><input type="radio" name="ba" id="ba-apres">
@@ -507,27 +528,19 @@ def home_page():
     <div class="in">
       <div class="head reveal">
         <p class="eyebrow">Pour qui</p>
-        <h2>Des sujets qui parlent <em>à vos clients</em>.</h2>
-        <p class="sub">Vos clients se posent des questions précises avant d'appeler. Chaque page répond à l'une d'elles.</p>
+        <h2>Artisans, agences, <em>indépendants</em>.</h2>
       </div>
-      <div class="cards">
-        <div class="sector reveal c1">
-          <svg class="draw" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30 L24 14 L42 30"/><path d="M11 26v14h26V26"/><path d="M20 40v-9h8v9"/><path d="M33 19v-6h4v10"/></svg>
-          <div><p class="trade">Toiture, châssis, rénovation</p><p class="city">Wallonie</p></div>
-          <ul><li>Rénover sa toiture en 2027 : Rénopack ou Rénoprêt ?</li><li>Remplacer ses châssis : TVA à 6 % et conditions</li><li>L'audit logement, étape par étape</li></ul>
-        </div>
-        <div class="sector reveal c2">
-          <svg class="draw" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40V20l14-10 14 10v20z"/><circle cx="24" cy="25" r="4"/><path d="M24 29v7M24 33h3"/></svg>
-          <div><p class="trade">Agences immobilières</p><p class="city">Bruxelles</p></div>
-          <ul><li>Vendre à Bruxelles : les documents à préparer</li><li>Abattement : ce que l'acheteur économise</li><li>Estimer un appartement : les critères qui comptent</li></ul>
-        </div>
-        <div class="sector reveal c3">
-          <svg class="draw" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="28" height="32" rx="2"/><path d="M24 8v32M10 24h28"/><path d="M14 13l6 6M28 28l6 6"/></svg>
-          <div><p class="trade">Menuiserie, rénovation</p><p class="city">Luxembourg</p></div>
-          <ul><li>Klimabonus : ce que l'État rembourse</li><li>Fenêtres : les conditions pour toucher l'aide</li><li>2027 : l'aide déduite directement de la facture</li></ul>
-        </div>
+      <div class="trades">
+        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30 L24 14 L42 30"/><path d="M11 26v14h26V26"/><path d="M20 40v-9h8v9"/></svg><span>Toiture</span></div>
+        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="28" height="32" rx="2"/><path d="M24 8v32M10 24h28"/></svg><span>Châssis</span></div>
+        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40V20l14-10 14 10v20z"/><circle cx="24" cy="25" r="4"/></svg><span>Immobilier</span></div>
+        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 14h16M16 22h16M16 30h10"/></svg><span>Fiduciaire</span></div>
+        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8v32M12 14h24M12 14l-6 12h12zM36 14l-6 12h12z"/></svg><span>Avocat</span></div>
+        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V22"/><path d="M24 22c-8 0-12-6-12-12 8 0 12 6 12 12zM24 28c6 0 10-5 10-10-6 0-10 5-10 10z"/></svg><span>Paysagiste</span></div>
+        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40h32M14 40V18l10-8 10 8v22"/><path d="M20 26h8v14h-8z"/></svg><span>Architecte</span></div>
+        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="20" r="8"/><path d="M24 28v14M18 36h12"/></svg><span>Géomètre</span></div>
       </div>
-      <div class="cta-inline reveal"><p>Fiduciaire, avocat, géomètre, paysagiste… votre secteur aussi.</p><a class="btn ink" href="/exemples/">Lire un exemple complet</a></div>
+      <p class="zones-line reveal">À <a href="/referencement-liege/">Liège</a>, en <a href="/referencement-wallonie/">Wallonie</a>, à <a href="/referencement-bruxelles/">Bruxelles</a> et au <a href="/referencement-luxembourg/">Luxembourg</a>.</p>
     </div>
   </section>
 
@@ -535,8 +548,7 @@ def home_page():
     <div class="in">
       <div class="head reveal" style="margin-bottom:36px">
         <p class="eyebrow">Tarifs</p>
-        <h2>Trois formules, <em>sans engagement</em>.</h2>
-        <p class="sub">Préavis d'un mois. Vous validez chaque texte et vous en restez propriétaire.</p>
+        <h2>Des prix clairs, <em>sans engagement</em>.</h2>
       </div>
       <div class="cards">
         <div class="price-card alt reveal">
@@ -579,8 +591,8 @@ def home_page():
         </div>
       </div>
       <div class="offer-notes">
-        <p><strong>Tarif fondateur :</strong> -30 % pendant 3 mois pour mes 3 premiers clients, contre un avis et le droit de montrer les résultats.</p>
-        <p><strong>Pas de fausse promesse :</strong> personne ne garantit la 1re place sur Google ni une citation par ChatGPT. Je garantis des livrables datés et une mesure honnête chaque mois.</p>
+        <p><strong>-30 % pendant 3 mois</strong> pour mes 3 premiers clients, contre un avis.</p>
+        <p><strong>Je ne promets pas la 1re place.</strong> Personne ne peut. Je promets du travail livré et mesuré chaque mois.</p>
       </div>
     </div>
   </section>
@@ -588,15 +600,28 @@ def home_page():
   <section id="deroule" style="padding-top:0">
     <div class="in">
       <div class="head reveal">
-        <p class="eyebrow">Comment ça se passe</p>
-        <h2>Quatre étapes, puis <em>un rythme</em>.</h2>
+        <p class="eyebrow">Comment on travaille</p>
+        <h2>Simple, <em>chaque mois</em>.</h2>
       </div>
       <ol class="steps reveal">
-        <li><h3>Appel de 30 min</h3><p>Votre activité, vos clients, leurs questions.</p></li>
-        <li><h3>Plan du mois</h3><p>Des sujets, chacun lié à une recherche Google. Vous validez.</p></li>
-        <li><h3>Rédaction</h3><p>Vous relisez et gardez le dernier mot.</p></li>
-        <li><h3>Publication et mesure</h3><p>En ligne, puis mesuré. Et on recommence.</p></li>
+        <li><h3>On s'appelle</h3><p>30 minutes sur votre métier.</p></li>
+        <li><h3>Je propose les sujets</h3><p>Vous dites oui ou non.</p></li>
+        <li><h3>Vous relisez</h3><p>Vous gardez le dernier mot.</p></li>
+        <li><h3>On mesure</h3><p>Rapport d'une page.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="me-section">
+    <div class="in">
+      <div class="me-card reveal">
+        <div class="avatar" aria-hidden="true">LV</div>
+        <div>
+          <p class="eyebrow">Qui est derrière Foundmark</p>
+          <p class="me-quote">« Je m'appelle Louis. Je travaille seul : c'est moi qui fais votre audit, qui écris vos pages et qui décroche quand vous appelez. »</p>
+          <div class="cta" style="margin-top:18px"><a class="btn ink" href="tel:{TEL_HREF}">Appeler Louis</a><a class="btn ghost" href="{LINKEDIN}" rel="me noopener">Mon LinkedIn</a></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -604,12 +629,12 @@ def home_page():
     <div class="in">
       <div class="head reveal">
         <p class="eyebrow">Exemples d'articles</p>
-        <h2>Ce que vous <em>recevriez</em>.</h2>
-        <p class="sub">Trois exemples pour juger le ton et la méthode (non publiés chez des clients).</p>
+        <h2>Jugez <em>sur pièce</em>.</h2>
       </div>
       <div class="cards">
-{excerpt_cards()}
+{excerpt_cards(short=True)}
       </div>
+      <p class="small" style="margin-top:18px;color:var(--band-muted)">Exemples rédigés pour montrer la méthode, pas des articles de clients.</p>
     </div>
   </section>
 
@@ -617,7 +642,7 @@ def home_page():
     <div class="in narrow">
       <div class="head reveal">
         <p class="eyebrow">Questions fréquentes</p>
-        <h2>Ce qu'on me <em>demande</em> souvent.</h2>
+        <h2>Vos <em>questions</em>.</h2>
       </div>
       <div class="faq">
 {faq_html}
@@ -631,8 +656,8 @@ def home_page():
       <div class="contact-card">
         <div class="head reveal" style="margin-bottom:0">
           <p class="eyebrow">Contact</p>
-          <h2>Envoyez l'adresse de votre site. <em>Je vous réponds avec un mini-audit gratuit.</em></h2>
-          <p class="sub">Votre position sur Google, si ChatGPT vous cite, qui passe devant vous. Gratuit.</p>
+          <h2>On en parle ? <em>C'est gratuit.</em></h2>
+          <p class="sub">Envoyez-moi l'adresse de votre site. Je vous dis où vous en êtes.</p>
           <div class="cta" style="margin-top:12px"><a class="btn ink" href="/mini-audit/">Demander mon mini-audit</a><a class="btn ink" href="tel:{TEL_HREF}">Appeler</a></div>
         </div>
         <div class="contact-list">
