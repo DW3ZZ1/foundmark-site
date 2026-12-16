@@ -397,7 +397,7 @@ def home_page():
     ld = [org,
           {"@type": "WebSite", "@id": f"{BASE}/#site", "url": f"{BASE}/", "name": "Foundmark", "inLanguage": "fr",
            "publisher": {"@id": f"{BASE}/#org"}},
-          {"@type": "Person", "@id": f"{BASE}/#louis", "name": "Louis Van Holm", "jobTitle": "Fondateur",
+          {"@type": "Person", "@id": f"{BASE}/#louis", "name": "Louis Van Holm", "jobTitle": "Fondateur", "image": f"{BASE}/img/louis.jpg",
            "worksFor": {"@id": f"{BASE}/#org"}, "sameAs": [LINKEDIN]},
           {"@type": "FAQPage", "@id": f"{BASE}/#faq", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in FAQ]}]
@@ -616,7 +616,7 @@ def home_page():
   <section class="me-section">
     <div class="in">
       <div class="me-card reveal">
-        <div class="avatar" aria-hidden="true">LV</div>
+        <img class="avatar" src="/img/louis.jpg" alt="Louis Van Holm, fondateur de Foundmark" width="120" height="120" loading="lazy">
         <div>
           <p class="eyebrow">Qui est derrière Foundmark</p>
           <p class="me-quote">« Je m'appelle Louis. Je travaille seul : c'est moi qui fais votre audit, qui écris vos pages et qui décroche quand vous appelez. »</p>
@@ -951,6 +951,7 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     shutil.copy(SRC / "style.css", OUT / "style.css")
     shutil.copy(SRC / "main.js", OUT / "main.js")
+    shutil.copytree(SRC / "img", OUT / "img")
     for a in ARTICLES:
         article_page(a)
     examples_page()
