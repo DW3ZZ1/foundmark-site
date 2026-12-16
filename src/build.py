@@ -408,13 +408,13 @@ def home_page():
     <div class="hero-grid">
       <div>
         <p class="eyebrow">Référencement Google et IA pour PME · Liège, Bruxelles, Luxembourg</p>
-        <h1 class="h1-grad">Vos clients vous cherchent. <em>Qu'ils vous trouvent.</em></h1>
-        <p class="lead">Ils tapent « votre métier + votre ville » sur Google ou ChatGPT. Aujourd'hui, ils tombent souvent sur vos concurrents.</p>
+        <h1 class="h1-grad">Quand on cherche « couvreur Liège », <em>c'est vous qu'on doit trouver.</em></h1>
+        <p class="lead">Je m'appelle Louis. J'aide les artisans et les PME de Wallonie, de Bruxelles et du Luxembourg à remonter sur Google et dans les réponses de ChatGPT.</p>
         <div class="cta">
           <a class="btn primary" href="/mini-audit/">Mon mini-audit gratuit</a>
           <a class="btn line" href="tel:{TEL_HREF}">Appeler Louis</a>
         </div>
-        <ul class="trust"><li>Gratuit</li><li>Sans engagement</li><li>Réponse personnelle</li></ul>
+        <p class="hello"><img src="/img/louis.jpg" alt="" width="44" height="44">Le mini-audit est gratuit. C'est moi qui vous réponds, pas un robot.</p>
         <ul class="cities" aria-label="Zones couvertes"><li><a href="/referencement-liege/">Liège</a></li><li><a href="/referencement-wallonie/">Wallonie</a></li><li><a href="/referencement-bruxelles/">Bruxelles</a></li><li><a href="/referencement-luxembourg/">Luxembourg</a></li></ul>
       </div>
       <div class="demo" aria-hidden="true">
@@ -427,7 +427,7 @@ def home_page():
           <div class="res r3"><i class="fav"></i><div><b></b><small></small></div></div>
         </div>
         <div class="win ai">
-          <p class="who"><span class="spark">✦</span> Assistant IA</p>
+          <p class="who">ChatGPT</p>
           <p class="ans">Pour refaire une toiture à Liège, plusieurs couvreurs expliquent clairement les nouvelles aides 2027, dont <mark>Votre entreprise</mark>…<span class="cite">1</span></p>
         </div>
         <p class="demo-cap">Illustration : l'objectif visé, pas une promesse de résultat</p>
@@ -453,7 +453,7 @@ def home_page():
             <div class="vr"><b></b><s></s></div>
           </div>
           <h3>Vous faire sortir sur Google</h3>
-          <p>Des pages sur ce que vos clients cherchent.</p>
+          <p>J'écris des pages sur les questions que vos clients tapent.</p>
         </div>
         <div class="vcard reveal">
           <div class="vis vis-maps" aria-hidden="true">
@@ -461,15 +461,15 @@ def home_page():
             <div class="mcard"><b>Votre entreprise</b><span class="stars">★★★★★</span><small>Ouvert · Appeler</small></div>
           </div>
           <h3>Une fiche Google qui fait appeler</h3>
-          <p>Photos, posts, avis répondus.</p>
+          <p>Je la complète et je publie dessus chaque semaine.</p>
         </div>
         <div class="vcard reveal">
           <div class="vis vis-ai" aria-hidden="true">
             <p class="bq">Un bon couvreur à Liège ?</p>
-            <p class="ba"><span class="spark">✦</span> Je vous conseille <mark>Votre entreprise</mark>…</p>
+            <p class="ba">Je vous conseille <mark>Votre entreprise</mark>…</p>
           </div>
           <h3>Être cité par ChatGPT</h3>
-          <p>Testé chaque mois, preuves à l'appui.</p>
+          <p>Chaque mois, je lui pose les questions de vos clients.</p>
         </div>
         <div class="vcard reveal">
           <div class="vis vis-speed" aria-hidden="true">
@@ -477,7 +477,7 @@ def home_page():
             <small>Vitesse mobile</small>
           </div>
           <h3>Un site sans erreurs</h3>
-          <p>Rapide, propre, lisible par Google.</p>
+          <p>Plus rapide sur téléphone, et lisible par Google.</p>
         </div>
       </div>
       <div class="cta-inline reveal"><p>Où en êtes-vous aujourd'hui ?</p><a class="btn ink" href="/mini-audit/">Le savoir gratuitement</a></div>
@@ -514,7 +514,7 @@ def home_page():
           </div>
           <div class="ba-col">
             <p class="ba-k">Assistant IA · « Quel couvreur à Liège connaît les aides 2027 ? »</p>
-            <div class="ba-ai"><span class="spark">✦</span><p class="ai-avant">Voici quelques entreprises de toiture à Liège : Concurrent A, Concurrent B…</p><p class="ai-apres">Plusieurs couvreurs liégeois expliquent les aides 2027, dont <mark>Votre entreprise</mark>, qui détaille Rénopack et Rénoprêt.<span class="cite">1</span></p></div>
+            <div class="ba-ai"><p class="ai-avant">Voici quelques entreprises de toiture à Liège : Concurrent A, Concurrent B…</p><p class="ai-apres">Plusieurs couvreurs liégeois expliquent les aides 2027, dont <mark>Votre entreprise</mark>, qui détaille Rénopack et Rénoprêt.<span class="cite">1</span></p></div>
             <div class="ba-meter"><span>Visibilité sur cette question</span><div class="ba-bar"><i></i></div></div>
           </div>
         </div>
@@ -619,7 +619,8 @@ def home_page():
         <img class="avatar" src="/img/louis.jpg" alt="Louis Van Holm, fondateur de Foundmark" width="120" height="120" loading="lazy">
         <div>
           <p class="eyebrow">Qui est derrière Foundmark</p>
-          <p class="me-quote">« Je m'appelle Louis. Je travaille seul : c'est moi qui fais votre audit, qui écris vos pages et qui décroche quand vous appelez. »</p>
+          <p class="me-quote">« Je travaille seul : c'est moi qui fais votre audit, qui écris vos pages et qui décroche quand vous appelez. »</p>
+          <p class="me-opinion">Mon avis : un artisan n'a pas besoin d'un site de 30 pages. Il lui faut quelques pages qui répondent vraiment aux questions de ses clients, et une fiche Google bien tenue.</p>
           <div class="cta" style="margin-top:18px"><a class="btn ink" href="tel:{TEL_HREF}">Appeler Louis</a><a class="btn ghost" href="{LINKEDIN}" rel="me noopener">Mon LinkedIn</a></div>
         </div>
       </div>
