@@ -51,3 +51,28 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
   els.forEach(function (e) { io.observe(e); });
 })();
+
+// Démo du haut : plusieurs métiers et villes, pour montrer que ça vaut pour toutes les PME.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var t = document.querySelector('.demo .typed'), b = document.querySelector('.demo .mine'),
+      sm = b && b.parentNode.querySelector('small'), ans = document.querySelector('.demo .ans'),
+      r1 = document.querySelector('.demo .r1'), ai = document.querySelector('.demo .ai');
+  if (!t || !b || !sm || !ans) return;
+  var items = [
+    ['comptable namur', 'Comptable à Namur', 'Indépendant : les frais que vous pouvez déduire', 'À Namur, plusieurs cabinets expliquent clairement ce que les indépendants peuvent déduire, dont'],
+    ['plombier bruxelles', 'Plombier à Bruxelles', 'Fuite d\'eau : ce que couvre votre assurance', 'À Bruxelles, plusieurs plombiers expliquent clairement les démarches après une fuite, dont'],
+    ['garage luxembourg', 'Garage au Luxembourg', 'Contrôle technique : les points qui font échouer', 'Au Luxembourg, plusieurs garages détaillent ce qui fait échouer un contrôle technique, dont'],
+    ['avocat liège', 'Avocat à Liège', 'Licenciement : vos droits en 5 questions', 'À Liège, plusieurs cabinets expliquent clairement vos droits en cas de licenciement, dont'],
+    ['couvreur charleroi', 'Couvreur à Charleroi', 'Rénover sa toiture en 2027 : les aides', 'À Charleroi, plusieurs couvreurs expliquent clairement les aides 2027, dont']
+  ];
+  var i = 0;
+  function restart(el) { if (!el) return; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+  setInterval(function () {
+    i = (i + 1) % items.length; var it = items[i];
+    t.textContent = it[0]; t.style.setProperty('--w', it[0].length + 'ch');
+    b.textContent = 'Votre entreprise · ' + it[1]; sm.textContent = it[2];
+    ans.innerHTML = it[3] + ' <mark>Votre entreprise</mark>…<span class="cite">1</span>';
+    restart(t); restart(r1); restart(ai);
+  }, 6500);
+})();
