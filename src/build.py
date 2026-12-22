@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Génère le site statique foundmark.be dans ../docs à partir des gabarits ci-dessous."""
-import html, json, pathlib, re, shutil, subprocess
+import hashlib, html, json, pathlib, re, shutil, subprocess
 from urllib.parse import quote
 
 import dessins
@@ -15,6 +15,8 @@ EMAIL = "contact@foundmark.be"
 TEL_HREF = "+32478034514"
 TEL = "+32 478 03 45 14"
 LINKEDIN = "https://www.linkedin.com/in/louis-van-holm-/"
+# change avec le style et le script : un visiteur déjà venu ne garde pas les anciens fichiers en mémoire
+VERSION = hashlib.md5(b"".join((SRC / f).read_bytes() for f in ("rue.css", "style.css", "main.js"))).hexdigest()[:8]
 
 ORG = {
     "@type": "ProfessionalService",
@@ -101,9 +103,9 @@ def head(title, desc, path, jsonld, og_type="website", corps="page"):
 <meta name="theme-color" content="#0a1a30">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {POLICE_PRELOAD}
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={VERSION}">
 <script>document.documentElement.classList.add("js");try{{if(localStorage.getItem("fm-anim")==="non")document.documentElement.classList.add("calme")}}catch(e){{}}</script>
-<script src="/main.js" defer></script>
+<script src="/main.js?v={VERSION}" defer></script>
 <script type="application/ld+json">
 {ld}
 </script>
