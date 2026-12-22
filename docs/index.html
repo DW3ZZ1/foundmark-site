@@ -15,12 +15,11 @@
 <meta property="og:url" content="https://foundmark.be/">
 <meta property="og:image" content="https://foundmark.be/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e2230">
+<meta name="theme-color" content="#0a1a30">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("fm-anim")==="non")document.documentElement.classList.add("calme")}catch(e){}</script>
 <script src="/main.js" defer></script>
 <script type="application/ld+json">
 {
@@ -145,10 +144,10 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Qu'est-ce que le GEO ?",
+     "name": "Qu’est-ce que le GEO ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "C'est le référencement dans les assistants IA (ChatGPT, Perplexity, Gemini, aperçus IA de Google). Il repose sur des pages qui répondent clairement aux questions de vos clients, des données structurées, et des informations cohérentes sur votre fiche Google et dans les annuaires que ces outils lisent."
+      "text": "C’est le référencement dans les assistants IA (ChatGPT, Perplexity, Gemini, aperçus IA de Google). Il repose sur des pages qui répondent clairement aux questions de vos clients, des données structurées, et des informations cohérentes sur votre fiche Google et dans les annuaires que ces outils lisent."
      }
     },
     {
@@ -156,7 +155,7 @@
      "name": "Combien coûte un accompagnement Foundmark ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Mini-audit : gratuit. Audit Google + IA : 290 € HTVA une fois, déduit du premier mois si vous continuez. Suivi : 190 € HTVA/mois (Essentiel) ou 390 € HTVA/mois (Complet), sans engagement, préavis d'un mois."
+      "text": "Mini-audit : gratuit. Audit Google + IA : 290 € HTVA une fois, déduit du premier mois si vous continuez. Suivi : 190 € HTVA/mois (Essentiel) ou 390 € HTVA/mois (Complet), sans engagement, préavis d’un mois."
      }
     },
     {
@@ -164,7 +163,7 @@
      "name": "Garantissez-vous la première place sur Google ou une citation par ChatGPT ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Non, personne ne contrôle ces résultats. Je m'engage sur des livrables datés et une mesure chaque mois, sur les mêmes recherches et les mêmes questions."
+      "text": "Non, personne ne contrôle ces résultats. Je m’engage sur des livrables datés et une mesure chaque mois, sur les mêmes recherches et les mêmes questions."
      }
     },
     {
@@ -172,7 +171,7 @@
      "name": "Que contient le mini-audit gratuit ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Votre position sur Google et Maps pour votre métier et votre ville, quelques questions testées sur les IA, les concurrents devant vous et ce qui vous freine. Envoyez simplement l'adresse de votre site à contact@foundmark.be."
+      "text": "Votre position sur Google et Maps pour votre métier et votre ville, quelques questions testées sur les IA, les concurrents devant vous et ce qui vous freine. Envoyez simplement l’adresse de votre site à contact@foundmark.be."
      }
     }
    ]
@@ -181,315 +180,218 @@
 }
 </script>
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-<div class="progress" aria-hidden="true"><i></i></div>
-<header class="hero">
-  <div class="in">
-    <div class="nav">
-  <a class="logo" href="/" aria-label="Foundmark, accueil">Found<em>mark</em></a>
+<body class="accueil">
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <a class="logo" href="/"><img src="/logo.svg" alt="Foundmark, accueil" width="136" height="32"></a>
   <nav aria-label="Navigation principale">
-    <a href="/#offre">Offre</a>
-    <a href="/exemples/">Exemples d'articles</a>
+    <a class="court" href="/#offre">Tarifs</a>
+    <a class="court" href="/exemples/">Exemples</a>
     <a href="/#faq">Questions</a>
-    <a class="pill" href="/mini-audit/">Mini-audit gratuit</a>
+    <a class="nav-tel" href="tel:+32478034514">+32 478 03 45 14</a>
+    <a class="bouton petit" href="/mini-audit/">Mini-audit gratuit</a>
   </nav>
-</div>
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow">Référencement Google et IA pour PME · Liège, Bruxelles, Luxembourg</p>
-        <h1 class="h1-grad">Vos clients vous cherchent. <em>Qu'ils vous trouvent.</em></h1>
-        <p class="lead">Ils tapent « votre métier + votre ville » sur Google ou ChatGPT. Aujourd'hui, ils tombent souvent sur vos concurrents.</p>
-        <div class="cta">
-          <a class="btn primary" href="/mini-audit/">Mon mini-audit gratuit</a>
-          <a class="btn line" href="tel:+32478034514">Appeler Louis</a>
+</header>
+<main id="contenu">
+<section class="scene" id="haut" aria-labelledby="titre">
+  <div class="cadre">
+    <div class="ciel" aria-hidden="true"><i class="nuit"></i><i class="etoiles"></i><svg class="nu nu1" viewBox="0 0 310 42" aria-hidden="true"><path d="M0 40q30 -22 78 -18q34 -26 84 -8q46 -14 74 10q46 0 64 16z"/></svg><svg class="nu nu2" viewBox="0 0 310 42" aria-hidden="true"><path d="M0 34q40 -20 92 -14q50 -22 96 -4q60 -4 92 18z"/></svg><svg class="nu nu3" viewBox="0 0 310 42" aria-hidden="true"><path d="M0 30q34 -20 70 -14q40 -18 78 0q34 0 52 14z"/></svg></div>
+    <div class="plateau" aria-hidden="true"><svg class="rue soir" viewBox="-360 0 2780 760"><g id="horizon" class="rue"><path class="h1" d="M-400 760V470q160 -70 330 -48t300 -30q190 -60 380 -10t360 -26q170 -48 330 4t340 -20q180 -52 360 6t400 -14q200 -30 400 30V760z"/><path class="h2" d="M-400 760V540q120 -30 240 -20t260 -36q200 -40 380 6t380 -22q160 -30 340 10t360 -10q200 -40 380 10t460 -20q160 -20 380 20V760z"/><path class="h3" d="M1500 470V352l22 -96l22 96v34h92l14 30v54zM1520 256v-22h-7v-4h7v-9h4v9h7v4h-7v22zM-60 520v-60l40.0 -30l40.0 30v60zM330 520v-78l35.0 -32l35.0 32v78zM640 520v-66l45.0 -36l45.0 36v66zM880 520v-84l35.0 -30l35.0 30v84zM1400 520v-70l42.0 -32l42.0 32v70zM1660 520v-88l38.0 -34l38.0 34v88zM1730 520v-62l45.0 -30l45.0 30v62zM2380 520v-80l45.0 -34l45.0 34v80z"/><path class="hl" d="M352 452h6v8h-6zM372 466h6v8h-6zM668 470h6v8h-6zM690 470h6v8h-6zM904 452h6v8h-6zM1424 466h6v8h-6zM1444 480h6v8h-6zM1560 420h6v8h-6zM1600 420h6v8h-6zM1686 448h6v8h-6zM1706 462h6v8h-6zM1764 474h6v8h-6z"/></g><g class="rallonge"><use href="#rue" x="-2980"/><use href="#rue" x="2980"/></g><defs><pattern id="pb" width="28" height="14" patternUnits="userSpaceOnUse"><path d="M0 6.4h28M0 13.4h28M7 0v6.4M21 6.4v7" stroke="var(--jo,#000)" stroke-opacity=".28" stroke-width="1.1" fill="none"/></pattern><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--v1,#fff0bf)"/><stop offset="1" stop-color="var(--v2,#ffb14f)"/></linearGradient><radialGradient id="gf"><stop offset="0" stop-color="var(--v3,#ffc46b)" stop-opacity=".75"/><stop offset="1" stop-color="var(--v3,#ffc46b)" stop-opacity="0"/></radialGradient></defs><g id="rue" class="rue"><path class="tro" d="M-640 640h3440v52h-3440z"/><path class="bor" d="M-640 690h3440v6h-3440z"/><path class="rou" d="M-640 696h3440v80h-3440z"/><path class="joi" d="M-640 640h1.6v50h-1.6zM-554 640h1.6v50h-1.6zM-468 640h1.6v50h-1.6zM-382 640h1.6v50h-1.6zM-296 640h1.6v50h-1.6zM-210 640h1.6v50h-1.6zM-124 640h1.6v50h-1.6zM-38 640h1.6v50h-1.6zM48 640h1.6v50h-1.6zM134 640h1.6v50h-1.6zM220 640h1.6v50h-1.6zM306 640h1.6v50h-1.6zM392 640h1.6v50h-1.6zM478 640h1.6v50h-1.6zM564 640h1.6v50h-1.6zM650 640h1.6v50h-1.6zM736 640h1.6v50h-1.6zM822 640h1.6v50h-1.6zM908 640h1.6v50h-1.6zM994 640h1.6v50h-1.6zM1080 640h1.6v50h-1.6zM1166 640h1.6v50h-1.6zM1252 640h1.6v50h-1.6zM1338 640h1.6v50h-1.6zM1424 640h1.6v50h-1.6zM1510 640h1.6v50h-1.6zM1596 640h1.6v50h-1.6zM1682 640h1.6v50h-1.6zM1768 640h1.6v50h-1.6zM1854 640h1.6v50h-1.6zM1940 640h1.6v50h-1.6zM2026 640h1.6v50h-1.6zM2112 640h1.6v50h-1.6zM2198 640h1.6v50h-1.6zM2284 640h1.6v50h-1.6zM2370 640h1.6v50h-1.6zM2456 640h1.6v50h-1.6zM2542 640h1.6v50h-1.6zM2628 640h1.6v50h-1.6zM2714 640h1.6v50h-1.6zM-640 664h3440v1.6h-3440z"/><ellipse class="fl l9" cx="-92" cy="664" rx="90" ry="26"/><ellipse class="fl l1" cx="130" cy="664" rx="130" ry="26"/><ellipse class="fl l2" cx="410" cy="664" rx="140" ry="26"/><ellipse class="fl l3" cx="690" cy="664" rx="105" ry="26"/><ellipse class="fl l4" cx="960" cy="664" rx="120" ry="26"/><ellipse class="fl l5" cx="1220" cy="664" rx="190" ry="26"/><ellipse class="fl l6" cx="1512" cy="664" rx="165" ry="26"/><ellipse class="fl l7" cx="1810" cy="664" rx="115" ry="26"/><ellipse class="fl l8" cx="2160" cy="664" rx="210" ry="26"/><path class="to" d="M-562 296l101.0 -96l101.0 96z"/><path class="m6" d="M-556 292h190v348h-190z"/><path class="tr" d="M-560 288h198v9h-198z"/><path class="tr2" d="M-535 317h60v81h-60zM-447 317h60v81h-60zM-537 465h70v97h-70z"/><path class="vi" d="M-442 322h50v76h-50z"/><path class="lu" d="M-530 322h50v76h-50zM-532 470h60v92h-60z"/><path class="ri" d="M-530 324h15q-2 38 -10 72h-5zM-480 324h-15q2 38 10 72h5zM-532 472h18q-2.4 46 -12 88h-6zM-472 472h-18q2.4 46 12 88h6z"/><path class="tr2" d="M-506.5 322h3v76h-3zM-530 347.8h50v3h-50zM-418.5 322h3v76h-3zM-442 347.8h50v3h-50zM-503.5 470h3v92h-3zM-532 501.3h60v3h-60z"/><path class="tr" d="M-539 398h68v7h-68zM-451 398h68v7h-68zM-541 562h78v7h-78z"/><path class="po1" d="M-446 474h56v166h-56z"/><path class="lu" d="M-437 526V491Q-418 481 -399 491V526z"/><path class="tr" d="M-400 562h4v14h-4z"/><path class="sb6" d="M-556 600h104v40h-104z"/><path class="tr" d="M-452 634h68v8h-68z"/><path class="to" d="M-366 296l101.0 -96l101.0 96z"/><path class="m7" d="M-360 292h190v348h-190z"/><path class="tr" d="M-364 288h198v9h-198z"/><path class="tr2" d="M-339 317h60v81h-60zM-251 317h60v81h-60zM-341 465h70v97h-70z"/><path class="vi" d="M-246 322h50v76h-50z"/><path class="lu" d="M-334 322h50v76h-50zM-336 470h60v92h-60z"/><path class="ri" d="M-334 324h15q-2 38 -10 72h-5zM-284 324h-15q2 38 10 72h5zM-336 472h18q-2.4 46 -12 88h-6zM-276 472h-18q2.4 46 12 88h6z"/><path class="tr2" d="M-310.5 322h3v76h-3zM-334 347.8h50v3h-50zM-222.5 322h3v76h-3zM-246 347.8h50v3h-50zM-307.5 470h3v92h-3zM-336 501.3h60v3h-60z"/><path class="tr" d="M-343 398h68v7h-68zM-255 398h68v7h-68zM-345 562h78v7h-78z"/><path class="po2" d="M-250 474h56v166h-56z"/><path class="lu" d="M-241 526V491Q-222 481 -203 491V526z"/><path class="tr" d="M-204 562h4v14h-4z"/><path class="sb7" d="M-360 600h104v40h-104z"/><path class="tr" d="M-256 634h68v8h-68z"/><path class="to2" d="M-52 168h26v50h-26zM-56 162h34v8h-34z"/><path class="to" d="M-170 262l22 -54h146l22 54z"/><path class="m4" d="M-170 262h190v378h-190z"/><path class="tr" d="M-174 256h198v10h-198z"/><path class="tr2" d="M-149 376V294Q-119 280 -89 294V376zM-61 376V294Q-31 280 -1 294V376z"/><path class="vi" d="M-144 376V298Q-119 286 -94 298V376z"/><path class="lu" d="M-56 376V298Q-31 286 -6 298V376z"/><path class="ri" d="M-56 294h15q-2 42 -10 80h-5zM-6 294h-15q2 42 10 80h5z"/><path class="tr2" d="M-120.5 292h3v84h-3zM-144 320.6h50v3h-50zM-32.5 292h3v84h-3zM-56 320.6h50v3h-50z"/><path class="tr" d="M-153 376h68v7h-68zM-65 376h68v7h-68z"/><path class="sb3" d="M-164 446h178v194h-178z"/><g class="bt b9" data-b="9"><path class="vt" d="M-152 468h100v134h-100z"/><g class="al l9"><path class="vl" d="M-152 468h100v134h-100z"/><path class="ig" d="M-142 566h82v6h-4q-2 24 -20 24h-34q-18 0 -20 -24h-4z"/><path class="ip" d="M-130 566v-40q0 -14 14 -14t14 14v6h-8v-6q0 -6 -6 -6t-6 6v40zM-88 492h26v40h-26z"/></g><path class="tr" d="M-154 602h104v6h-104z"/><path class="po3" d="M-40 466h46v174h-46z"/><path class="vt" d="M-32 476h30v82h-30z"/><g class="al l9"><path class="vl" d="M-32 476h30v82h-30z"/></g><path class="tr" d="M-2 580h4v14h-4z"/><path class="rf" d="M-136 602l42 -134h16l-42 134z"/><g class="ens "><path class="enf" d="M-160 412h170v34h-170z"/><path class="tr" d="M-160 446h170v4h-170z"/><text class="ent" x="-75" y="436" font-size="20" letter-spacing="4">PLOMBIER</text></g></g><path class="m1" d="M20 640V262h26v-32h26v-32h26v-32h26v-30h62v30h26v32h26v32h26v32h26V640z"/><rect class="bq" x="20" y="262" width="270" height="180"/><path class="tr" d="M18 258h30v6h-30zM44 226h30v6h-30zM70 194h30v6h-30zM96 162h30v6h-30zM184 162h30v6h-30zM210 194h30v6h-30zM236 226h30v6h-30zM262 258h30v6h-30zM120 130h70v7h-70z"/><path class="tr2" d="M125 246V188Q155 174 185 188V246z"/><path class="lu" d="M130 246V192Q155 180 180 192V246z"/><path class="ri" d="M130 188h15q-2 30 -10 56h-5zM180 188h-15q2 30 10 56h5z"/><path class="tr2" d="M153.5 186h3v60h-3zM130 206.4h50v3h-50z"/><path class="tr" d="M121 246h68v7h-68z"/><path class="tr2" d="M57 382V302Q90 288 123 302V382zM187 382V302Q220 288 253 302V382z"/><path class="vi" d="M62 382V306Q90 294 118 306V382z"/><path class="lu" d="M192 382V306Q220 294 248 306V382z"/><path class="ri" d="M192 302h16.8q-2.2 41 -11.2 78h-5.6zM248 302h-16.8q2.2 41 11.2 78h5.6z"/><path class="tr2" d="M88.5 300h3v82h-3zM62 327.9h56v3h-56zM218.5 300h3v82h-3zM192 327.9h56v3h-56z"/><path class="tr" d="M53 382h74v7h-74zM183 382h74v7h-74z"/><path class="sb1" d="M24 442h262v198h-262z"/><g class="bt b1" data-b="1"><path class="vt" d="M42 486h150v116h-150z"/><g class="al l1"><path class="vl" d="M42 486h150v116h-150z"/><path class="io" d="M42 520h150v4h-150zM42 562h150v4h-150z"/><path class="ip" d="M50 520a11 11 0 0 1 22 0zM78 520a11 11 0 0 1 22 0zM106 520a11 11 0 0 1 22 0zM134 520a11 11 0 0 1 22 0zM162 520a11 11 0 0 1 22 0zM52 562q0 -13 14 -13t14 13zM87 562q0 -13 14 -13t14 13zM122 562q0 -13 14 -13t14 13zM157 562q0 -13 14 -13t14 13zM60 602l5 -30q4 -4 6 0l-4 30zM73 602l5 -30q4 -4 6 0l-4 30zM86 602l5 -30q4 -4 6 0l-4 30zM99 602l5 -30q4 -4 6 0l-4 30zM112 602l5 -30q4 -4 6 0l-4 30zM125 602l5 -30q4 -4 6 0l-4 30zM138 602l5 -30q4 -4 6 0l-4 30zM151 602l5 -30q4 -4 6 0l-4 30zM164 602l5 -30q4 -4 6 0l-4 30z"/></g><path class="tr" d="M40 602h154v6h-154z"/><path class="po1" d="M212 484h56v156h-56z"/><path class="vt" d="M221 494h38v82h-38z"/><g class="al l1"><path class="vl" d="M221 494h38v82h-38z"/></g><path class="tr" d="M256 590h4v14h-4z"/><path class="rf" d="M60 602l40 -116h16l-40 116z"/><path class="st1" d="M38 446h18L47.5 480q-9.8 10.7 -19.5 0zM74 446h18L86.6 480q-9.8 10.7 -19.5 0zM110 446h18L125.7 480q-9.8 10.7 -19.5 0zM146 446h18L164.8 480q-9.8 10.7 -19.5 0zM182 446h18L203.8 480q-9.8 10.7 -19.5 0zM218 446h18L242.9 480q-9.8 10.7 -19.5 0zM254 446h18L282 480q-9.8 10.7 -19.5 0z"/><path class="st0" d="M56 446h18L67.1 480q-9.8 10.7 -19.5 0zM92 446h18L106.2 480q-9.8 10.7 -19.5 0zM128 446h18L145.2 480q-9.8 10.7 -19.5 0zM164 446h18L184.3 480q-9.8 10.7 -19.5 0zM200 446h18L223.4 480q-9.8 10.7 -19.5 0zM236 446h18L262.5 480q-9.8 10.7 -19.5 0z"/><path class="tr2" d="M36 443h238v5h-238z"/><g class="ens "><path class="enf" d="M34 410h242v32h-242z"/><path class="tr" d="M34 442h242v4h-242z"/><text class="ent" x="155" y="433.4" font-size="21" letter-spacing="4">BOULANGERIE</text></g></g><path class="to" d="M290 312l26 -98h258l26 98z"/><path class="to2" d="M312 210h266v7h-266z"/><path class="m2" d="M344 300v-46l34 -26l34 26v46z"/><path class="tr" d="M338 256l40 -31l40 31l-5 5l-35 -26l-35 26z"/><path class="tr2" d="M355 253h46v45h-46z"/><path class="lu" d="M360 258h36v40h-36z"/><path class="ri" d="M360 260h10.8q-1.4 20 -7.2 36h-3.6zM396 260h-10.8q1.4 20 7.2 36h3.6z"/><path class="tr2" d="M376.5 258h3v40h-3zM360 271.6h36v3h-36z"/><path class="tr" d="M351 298h54v7h-54z"/><path class="m2" d="M468 300v-46l34 -26l34 26v46z"/><path class="tr" d="M462 256l40 -31l40 31l-5 5l-35 -26l-35 26z"/><path class="tr2" d="M479 253h46v45h-46z"/><path class="vi" d="M484 258h36v40h-36z"/><path class="tr2" d="M500.5 258h3v40h-3zM484 271.6h36v3h-36z"/><path class="tr" d="M475 298h54v7h-54z"/><path class="m2" d="M290 312h310v328h-310z"/><path class="tr" d="M287 306h316v10h-316z"/><path class="tr2" d="M317 335h58v55h-58zM417 335h58v55h-58zM515 335h58v55h-58z"/><path class="vi" d="M322 340h48v50h-48zM422 340h48v50h-48z"/><path class="lu" d="M520 340h48v50h-48z"/><path class="ri" d="M520 342h14.4q-1.9 25 -9.6 46h-4.8zM568 342h-14.4q1.9 25 9.6 46h4.8z"/><path class="tr2" d="M344.5 340h3v50h-3zM322 357h48v3h-48zM444.5 340h3v50h-3zM422 357h48v3h-48zM542.5 340h3v50h-3zM520 357h48v3h-48z"/><path class="tr" d="M313 390h66v7h-66zM413 390h66v7h-66zM511 390h66v7h-66z"/><path class="sb2" d="M296 450h298v190h-298z"/><g class="bt b2" data-b="2"><path class="vt" d="M310 468h176v136h-176z"/><g class="al l2"><path class="vl" d="M310 468h176v136h-176z"/><path class="ip" d="M320 488h7v116h-7zM331 505h7v99h-7zM342 488h7v116h-7zM353 505h7v99h-7zM364 488h7v116h-7zM375 505h7v99h-7z"/><path class="io" fill-rule="evenodd" d="M402 604v-92h62v92zM408 598h50v-80h-50zM431 518h4v80h-4zM408 552h50v4h-50z"/><path class="io" d="M394 484h52l14 8h-14v6h-52zM468 478l10 4l-6 26l-8 -3z"/></g><path class="tr" d="M396 468h4v136h-4zM308 604h180v6h-180z"/><path class="po2" d="M504 466h74v174h-74z"/><path class="vt" d="M514 478h54v64h-54z"/><g class="al l2"><path class="vl" d="M514 478h54v64h-54z"/></g><path class="sb2" d="M514 556h54v70h-54z"/><path class="tr" d="M566 588h4v16h-4z"/><path class="rf" d="M330 604l46 -136h20l-46 136z"/><g class="ens "><path class="enf" d="M302 414h286v36h-286z"/><path class="tr" d="M302 450h286v4h-286z"/><text class="ent" x="445" y="439.7" font-size="22" letter-spacing="5">MENUISERIE</text></g></g><path class="to2" d="M626 150h30v60h-30zM622 144h38v9h-38z"/><path class="m3" d="M600 204h220v436h-220z"/><path class="tr" d="M595 192h230v13h-230z"/><path class="tr" d="M608 205h9v10h-9zM629 205h9v10h-9zM650 205h9v10h-9zM671 205h9v10h-9zM692 205h9v10h-9zM713 205h9v10h-9zM734 205h9v10h-9zM755 205h9v10h-9zM776 205h9v10h-9zM797 205h9v10h-9z"/><path class="tr2" d="M625 231h68v71h-68zM727 231h68v71h-68zM625 321h68v67h-68zM727 321h68v67h-68z"/><path class="vi" d="M732 236h58v66h-58zM630 326h58v62h-58zM732 326h58v62h-58z"/><path class="lu" d="M630 236h58v66h-58z"/><path class="ri" d="M630 238h17.4q-2.3 33 -11.6 62h-5.8zM688 238h-17.4q2.3 33 11.6 62h5.8z"/><path class="tr2" d="M657.5 236h3v66h-3zM630 258.4h58v3h-58zM759.5 236h3v66h-3zM732 258.4h58v3h-58zM657.5 326h3v62h-3zM630 347.1h58v3h-58zM759.5 326h3v62h-3zM732 347.1h58v3h-58z"/><path class="tr" d="M621 302h76v7h-76zM723 302h76v7h-76zM621 388h76v7h-76zM723 388h76v7h-76z"/><path class="sb3" d="M606 446h208v194h-208z"/><g class="bt b3" data-b="3"><path class="vt" d="M618 466h122v138h-122z"/><g class="al l3"><path class="vl" d="M618 466h122v138h-122z"/><path class="ig" d="M636 500a16 20 0 1 1 32 0a16 20 0 1 1 -32 0zM690 500a16 20 0 1 1 32 0a16 20 0 1 1 -32 0z"/><path class="io" d="M630 556h34v-34q0 -6 6 -6v52h-12v20h12v6h-34v-6h12v-20h-18zM686 556h34v-34q0 -6 6 -6v52h-12v20h12v6h-34v-6h12v-20h-18z"/><path class="ip" d="M678 466v18l-14 14h32l-14 -14v-18z"/></g><path class="tr" d="M616 604h126v6h-126z"/><path class="po3" d="M748 462h40v178h-40z"/><path class="vt" d="M754 472h28v104h-28z"/><g class="al l3"><path class="vl" d="M754 472h28v104h-28z"/></g><path class="rf" d="M634 604l46 -138h16l-46 138z"/><g transform="translate(800 470)"><path class="st0" d="M-7 0h14v70h-14z"/><g class="pole"><path class="st1" d="M-7 -2l14 -10v7l-14 10zM-7 12l14 -10v7l-14 10zM-7 26l14 -10v7l-14 10zM-7 40l14 -10v7l-14 10zM-7 54l14 -10v7l-14 10zM-7 68l14 -10v7l-14 10z"/></g><path class="tr" d="M-9 -8h18v9h-18zM-9 69h18v9h-18z"/></g><g class="ens "><path class="enf" d="M612 412h196v34h-196z"/><path class="tr" d="M612 446h196v4h-196z"/><text class="ent" x="710" y="436.4" font-size="21" letter-spacing="4">COIFFEUR</text></g></g><path class="to" d="M812 300L940.0 186L1068 300z"/><path class="m4" d="M834 300L940.0 206L1046 300z"/><path class="m4" d="M820 298h240v342h-240z"/><path class="tr" d="M816 294h248v8h-248z"/><circle class="tr2" cx="940.0" cy="262" r="19"/><circle class="lu" cx="940.0" cy="262" r="14"/><path class="tr2" d="M938.5 246h3v32h-3zM924 260h32v3h-32z"/><path class="tr2" d="M851 319h68v71h-68zM961 319h68v71h-68z"/><path class="lu" d="M856 324h58v66h-58zM966 324h58v66h-58z"/><path class="ri" d="M856 326h17.4q-2.3 33 -11.6 62h-5.8zM914 326h-17.4q2.3 33 11.6 62h5.8zM966 326h17.4q-2.3 33 -11.6 62h-5.8zM1024 326h-17.4q2.3 33 11.6 62h5.8z"/><path class="tr2" d="M883.5 324h3v66h-3zM856 346.4h58v3h-58zM993.5 324h3v66h-3zM966 346.4h58v3h-58z"/><path class="tr" d="M847 390h76v7h-76zM957 390h76v7h-76z"/><path class="sb4" d="M826 446h228v194h-228z"/><g class="bt b4" data-b="4"><path class="vt" d="M910 484h128v116h-128z"/><g class="al l4"><path class="vl" d="M910 484h128v116h-128z"/><path class="io" d="M924 600l-5 -44h28l-5 44zM960 600l-6 -44h32l-6 44zM1000 600l-5 -44h28l-5 44z"/><circle class="f1" cx="930" cy="540" r="11"/><circle class="f2" cx="950" cy="530" r="13"/><circle class="f3" cx="972" cy="538" r="12"/><circle class="f1" cx="994" cy="528" r="13"/><circle class="f2" cx="1016" cy="540" r="11"/><circle class="f1" cx="962" cy="552" r="9"/><circle class="f3" cx="1004" cy="552" r="10"/><path class="ip" d="M940 484v12a12 12 0 0 1 -24 0v0zM1010 484v10a14 14 0 0 1 -14 14"/></g><path class="tr" d="M908 600h132v6h-132z"/><path class="po4" d="M844 482h50v158h-50z"/><path class="vt" d="M852 492h34v88h-34z"/><g class="al l4"><path class="vl" d="M852 492h34v88h-34z"/></g><path class="rf" d="M928 600l38 -116h16l-38 116z"/><path class="st4" d="M836 446h17.3L845 478q-9.5 10.5 -19 0zM870.7 446h17.3L883 478q-9.5 10.5 -19 0zM905.3 446h17.3L921 478q-9.5 10.5 -19 0zM940 446h17.3L959 478q-9.5 10.5 -19 0zM974.7 446h17.3L997 478q-9.5 10.5 -19 0zM1009.3 446h17.3L1035 478q-9.5 10.5 -19 0z"/><path class="st0" d="M853.3 446h17.3L864 478q-9.5 10.5 -19 0zM888 446h17.3L902 478q-9.5 10.5 -19 0zM922.7 446h17.3L940 478q-9.5 10.5 -19 0zM957.3 446h17.3L978 478q-9.5 10.5 -19 0zM992 446h17.3L1016 478q-9.5 10.5 -19 0zM1026.7 446h17.3L1054 478q-9.5 10.5 -19 0z"/><path class="tr2" d="M834 443h212v5h-212z"/><g class="ens "><path class="enf" d="M832 410h216v34h-216z"/><path class="tr" d="M832 444h216v4h-216z"/><text class="ent" x="940" y="434.4" font-size="21" letter-spacing="4">FLEURISTE</text></g><path class="tr2" d="M906 640l-7 -34h30l-7 34zM938 640l-7 -28h28l-7 28z"/><circle class="f1" cx="904" cy="600" r="9"/><circle class="f3" cx="916" cy="594" r="10"/><circle class="f2" cx="926" cy="602" r="8"/><circle class="f2" cx="938" cy="607" r="8"/><circle class="f1" cx="950" cy="604" r="9"/><circle class="f3" cx="1018" cy="604" r="10"/><circle class="f1" cx="1032" cy="600" r="11"/><circle class="f2" cx="1044" cy="606" r="9"/><path class="tr2" d="M1018 640l-7 -34h40l-7 34z"/></g><g id="b5" class="rue"><path class="m5" d="M1060 640V236h320V640z"/><rect class="bq" x="1060" y="236" width="320" height="170"/><path class="m5" d="M1128.0 236v-18q92 -84 184 0v18z"/><path class="tr" d="M1120.0 222q100 -96 200 0l-8 6q-92 -82 -184 0z"/><path class="tr" d="M1053 230h334v13h-334z"/><path class="tr" d="M1070 243h11v9h-11zM1094 243h11v9h-11zM1118 243h11v9h-11zM1142 243h11v9h-11zM1166 243h11v9h-11zM1190 243h11v9h-11zM1214 243h11v9h-11zM1238 243h11v9h-11zM1262 243h11v9h-11zM1286 243h11v9h-11zM1310 243h11v9h-11zM1334 243h11v9h-11zM1358 243h11v9h-11z"/><circle class="tr2" cx="1220.0" cy="206" r="17"/><circle class="lu" cx="1220.0" cy="206" r="12"/><path class="tr2" d="M1083 378V284Q1115 270 1147 284V378zM1293 378V284Q1325 270 1357 284V378z"/><path class="vi" d="M1088 378V288Q1115 276 1142 288V378zM1298 378V288Q1325 276 1352 288V378z"/><path class="tr2" d="M1113.5 282h3v96h-3zM1088 314.6h54v3h-54zM1323.5 282h3v96h-3zM1298 314.6h54v3h-54z"/><path class="tr" d="M1079 378h72v7h-72zM1289 378h72v7h-72z"/><path class="tr2" d="M1175 386V276Q1198 262 1221 276V386zM1219 386V276Q1242 262 1265 276V386z"/><path class="lu" d="M1180 386V280Q1198 268 1216 280V386zM1224 386V280Q1242 268 1260 280V386z"/><path class="ri" d="M1180 276h10.8q-1.4 56 -7.2 108h-3.6zM1216 276h-10.8q1.4 56 7.2 108h3.6zM1224 276h10.8q-1.4 56 -7.2 108h-3.6zM1260 276h-10.8q1.4 56 7.2 108h3.6z"/><path class="tr2" d="M1196.5 274h3v112h-3zM1180 312.1h36v3h-36zM1240.5 274h3v112h-3zM1224 312.1h36v3h-36z"/><path class="tr" d="M1171 386h54v7h-54zM1215 386h54v7h-54z"/><path class="tr" d="M1158 384h124v7h-124z"/><path class="fr" d="M1162 352h2.4v32h-2.4zM1171.6 352h2.4v32h-2.4zM1181.2 352h2.4v32h-2.4zM1190.8 352h2.4v32h-2.4zM1200.4 352h2.4v32h-2.4zM1210 352h2.4v32h-2.4zM1219.6 352h2.4v32h-2.4zM1229.2 352h2.4v32h-2.4zM1238.8 352h2.4v32h-2.4zM1248.4 352h2.4v32h-2.4zM1258 352h2.4v32h-2.4zM1267.6 352h2.4v32h-2.4zM1277.2 352h2.4v32h-2.4zM1160 349h120v4h-120z"/><path class="sb5" d="M1066 452h308v188h-308z"/><g class="bt b5" data-b="5"><path class="vt" d="M1080 478h104v124h-104zM1256 478h104v124h-104z"/><g class="al l5"><path class="vl" d="M1080 478h104v124h-104zM1256 478h104v124h-104z"/><path class="io" d="M1080 520h104v4h-104zM1080 560h104v4h-104zM1256 560h104v4h-104z"/><path class="ip" d="M1090 520v-16h13v16zM1113 520v-23h13v23zM1136 520v-18h13v18zM1159 520v-25h13v25zM1088 560a10 10 0 0 1 20 0zM1118 560a10 14 0 0 1 20 0zM1148 560a10 10 0 0 1 20 0zM1322 478v18l-13 12h30l-13 -12v-18z"/><path class="iv" d="M1280 602l-4 -24h26l-4 24zM1289 578q-20 -14 -18 -40q14 8 18 24q0 -26 14 -36q6 22 -4 36q12 -12 22 -10q-4 18 -22 26z"/></g><path class="tr" d="M1078 602h108v6h-108zM1254 602h108v6h-108z"/><path class="po5" d="M1186 470h68v170h-68z"/><path class="vt" d="M1195 586V487Q1220 477 1245 487V586z"/><g class="al l5"><path class="vl" d="M1195 586V487Q1220 477 1245 487V586z"/><path class="io" d="M1195.0 586v-40q25 -10 50 0v40z"/></g><path class="tr" d="M1240 596h4v20h-4z"/><path class="tr" d="M1180 634h80v8h-80z"/><path class="rf" d="M1092 602l42 -124h16l-42 124zM1268 602l42 -124h16l-42 124z"/><path class="st5" d="M1076 452h19.2L1086.5 482q-10.3 11.3 -20.5 0zM1114.4 452h19.2L1127.6 482q-10.3 11.3 -20.5 0zM1152.8 452h19.2L1168.7 482q-10.3 11.3 -20.5 0zM1191.2 452h19.2L1209.7 482q-10.3 11.3 -20.5 0zM1229.6 452h19.2L1250.8 482q-10.3 11.3 -20.5 0zM1268 452h19.2L1291.9 482q-10.3 11.3 -20.5 0zM1306.4 452h19.2L1332.9 482q-10.3 11.3 -20.5 0zM1344.8 452h19.2L1374 482q-10.3 11.3 -20.5 0z"/><path class="st0" d="M1095.2 452h19.2L1107.1 482q-10.3 11.3 -20.5 0zM1133.6 452h19.2L1148.1 482q-10.3 11.3 -20.5 0zM1172 452h19.2L1189.2 482q-10.3 11.3 -20.5 0zM1210.4 452h19.2L1230.3 482q-10.3 11.3 -20.5 0zM1248.8 452h19.2L1271.3 482q-10.3 11.3 -20.5 0zM1287.2 452h19.2L1312.4 482q-10.3 11.3 -20.5 0zM1325.6 452h19.2L1353.5 482q-10.3 11.3 -20.5 0z"/><path class="tr2" d="M1074 449h292v5h-292z"/><g class="ens moi"><path class="enf" d="M1070 408h300v44h-300z"/><path class="tr" d="M1070 452h300v4h-300z"/><text class="ent nom" x="1220" y="439" font-size="29" data-max="276">Votre entreprise</text></g><g class="amp"><circle cx="1082" cy="404" r="3.6"/><circle cx="1105" cy="406" r="3.6"/><circle cx="1128" cy="404" r="3.6"/><circle cx="1151" cy="406" r="3.6"/><circle cx="1174" cy="404" r="3.6"/><circle cx="1197" cy="406" r="3.6"/><circle cx="1220" cy="404" r="3.6"/><circle cx="1243" cy="406" r="3.6"/><circle cx="1266" cy="404" r="3.6"/><circle cx="1289" cy="406" r="3.6"/><circle cx="1312" cy="404" r="3.6"/><circle cx="1335" cy="406" r="3.6"/><circle cx="1358" cy="404" r="3.6"/></g></g></g><path class="m6" d="M1380 640V382h340V640z"/><path class="tr" d="M1377 374h346v11h-346z"/><path class="to2" d="M1616 340h64v36h-64z"/><path class="vi" d="M1624 346h48v24h-48z"/><g class="bt b6" data-b="6"><path class="vt" d="M1402 458h220v182h-220z"/><g class="al l6"><path class="vl" d="M1402 458h220v182h-220z"/><path class="io" d="M1420 474h5v20h-5zM1437 474h5v31h-5zM1454 474h5v26h-5zM1471 474h5v21h-5zM1488 474h5v32h-5zM1505 474h5v27h-5zM1522 474h5v22h-5z"/><path class="iv2" d="M1418 622v-26q2 -12 18 -14l16 -26q4 -7 14 -7h70q9 0 14 7l18 25q34 3 38 16v25z"/><path class="ig" d="M1458 580l11 -19q2 -3 7 -3h24v22zM1508 580v-22h26q5 0 8 4l12 18z"/><circle class="ir" cx="1456" cy="624" r="16"/><circle class="ir" cx="1570" cy="624" r="16"/></g><path class="tr" d="M1394 450h236v9h-236zM1394 458h8v182h-8zM1622 458h8v182h-8z"/><g class="rideau"><path class="sb6" d="M1402 458h220v44h-220z"/><path class="tr" d="M1402 458h220v1.6h-220zM1402 467h220v1.6h-220zM1402 476h220v1.6h-220zM1402 485h220v1.6h-220zM1402 494h220v1.6h-220z"/></g><path class="po6" d="M1646 484h56v156h-56z"/><path class="vt" d="M1654 494h40v60h-40z"/><g class="al l6"><path class="vl" d="M1654 494h40v60h-40z"/></g><path class="tr" d="M1692 580h4v14h-4z"/><g class="ens "><path class="enf" d="M1394 404h312v38h-312z"/><path class="tr" d="M1394 442h312v4h-312z"/><text class="ent" x="1550" y="431.8" font-size="25" letter-spacing="9">GARAGE</text></g></g><path class="to" d="M1720 262l20 -76h210l20 76z"/><path class="to2" d="M1736 182h218v7h-218z"/><path class="to2" d="M1896 142h26v50h-26zM1892 136h34v8h-34z"/><path class="m7" d="M1810 254v-34q29 -28 58 0v34z"/><path class="tr2" d="M1817 254V224Q1839 210 1861 224V254z"/><path class="vi" d="M1822 254V228Q1839 216 1856 228V254z"/><path class="tr2" d="M1837.5 222h3v32h-3zM1822 232.9h34v3h-34z"/><path class="tr" d="M1813 254h52v7h-52z"/><path class="m7" d="M1720 262h250v378h-250z"/><path class="tr" d="M1715 254h260v11h-260z"/><path class="tr2" d="M1743 287h58v93h-58zM1816 287h58v93h-58zM1889 287h58v93h-58z"/><path class="vi" d="M1821 292h48v88h-48zM1894 292h48v88h-48z"/><path class="lu" d="M1748 292h48v88h-48z"/><path class="ri" d="M1748 294h14.4q-1.9 44 -9.6 84h-4.8zM1796 294h-14.4q1.9 44 9.6 84h4.8z"/><path class="tr2" d="M1770.5 292h3v88h-3zM1748 321.9h48v3h-48zM1843.5 292h3v88h-3zM1821 321.9h48v3h-48zM1916.5 292h3v88h-3zM1894 321.9h48v3h-48z"/><path class="tr" d="M1739 380h66v7h-66zM1812 380h66v7h-66zM1885 380h66v7h-66z"/><path class="sb7" d="M1726 446h238v194h-238z"/><g class="bt b7" data-b="7"><path class="vt" d="M1742 468h134v134h-134z"/><g class="al l7"><path class="vl" d="M1742 468h134v134h-134z"/><path class="io" d="M1750 482h40v4h-40zM1752 464h4v18h-4zM1758 465h4v17h-4zM1764 466h4v16h-4zM1770 464h4v18h-4zM1776 465h4v17h-4zM1782 466h4v16h-4z"/><path class="io" d="M1754 570h110v6h-6v26h-6v-26h-86v26h-6v-26h-6z"/><path class="ip" d="M1778 570v-3h10v-22l22 -16l3 4l-20 15v19h10v3zM1804 524l14 -8l12 18l-22 6z"/><path class="ig" d="M1824 570v-30h36v30zM1828 566h28v-22h-28z"/></g><path class="tr" d="M1740 602h138v6h-138z"/><path class="po7" d="M1896 466h52v174h-52z"/><path class="vt" d="M1904 476h36v70h-36z"/><g class="al l7"><path class="vl" d="M1904 476h36v70h-36z"/></g><path class="sb7" d="M1904 560h36v66h-36z"/><path class="tr" d="M1940 584h4v14h-4z"/><path class="rf" d="M1760 602l46 -134h16l-46 134z"/><g class="ens "><path class="enf" d="M1732 410h226v36h-226z"/><path class="tr" d="M1732 446h226v4h-226z"/><text class="ent" x="1845" y="435.4" font-size="21" letter-spacing="4">COMPTABLE</text></g></g><path class="to" d="M1964 300l34 -108h406l34 108z"/><path class="m8" d="M2028 290v-44l32 -26l32 26v44z"/><path class="tr" d="M2022 248l38 -31l38 31l-5 5l-33 -26l-33 26z"/><path class="tr2" d="M2037 245h46v43h-46z"/><path class="lu" d="M2042 250h36v38h-36z"/><path class="ri" d="M2042 252h10.8q-1.4 19 -7.2 34h-3.6zM2078 252h-10.8q1.4 19 7.2 34h3.6z"/><path class="tr2" d="M2058.5 250h3v38h-3zM2042 262.9h36v3h-36z"/><path class="tr" d="M2033 288h54v7h-54z"/><path class="m8" d="M2158 290v-44l32 -26l32 26v44z"/><path class="tr" d="M2152 248l38 -31l38 31l-5 5l-33 -26l-33 26z"/><path class="tr2" d="M2167 245h46v43h-46z"/><path class="vi" d="M2172 250h36v38h-36z"/><path class="tr2" d="M2188.5 250h3v38h-3zM2172 262.9h36v3h-36z"/><path class="tr" d="M2163 288h54v7h-54z"/><path class="m8" d="M2288 290v-44l32 -26l32 26v44z"/><path class="tr" d="M2282 248l38 -31l38 31l-5 5l-33 -26l-33 26z"/><path class="tr2" d="M2297 245h46v43h-46z"/><path class="lu" d="M2302 250h36v38h-36z"/><path class="ri" d="M2302 252h10.8q-1.4 19 -7.2 34h-3.6zM2338 252h-10.8q1.4 19 7.2 34h3.6z"/><path class="tr2" d="M2318.5 250h3v38h-3zM2302 262.9h36v3h-36z"/><path class="tr" d="M2293 288h54v7h-54z"/><path class="m8" d="M1970 300h450v340h-450z"/><path class="tr" d="M1966 294h458v9h-458z"/><rect class="bq" x="1970" y="303" width="450" height="100"/><path class="tr2" d="M2005 384V324Q2036 310 2067 324V384zM2111 384V324Q2142 310 2173 324V384zM2217 384V324Q2248 310 2279 324V384zM2323 384V324Q2354 310 2385 324V384z"/><path class="vi" d="M2010 384V328Q2036 316 2062 328V384zM2328 384V328Q2354 316 2380 328V384z"/><path class="lu" d="M2116 384V328Q2142 316 2168 328V384zM2222 384V328Q2248 316 2274 328V384z"/><path class="ri" d="M2116 324h15.6q-2.1 31 -10.4 58h-5.2zM2168 324h-15.6q2.1 31 10.4 58h5.2zM2222 324h15.6q-2.1 31 -10.4 58h-5.2zM2274 324h-15.6q2.1 31 10.4 58h5.2z"/><path class="tr2" d="M2034.5 322h3v62h-3zM2010 343.1h52v3h-52zM2140.5 322h3v62h-3zM2116 343.1h52v3h-52zM2246.5 322h3v62h-3zM2222 343.1h52v3h-52zM2352.5 322h3v62h-3zM2328 343.1h52v3h-52z"/><path class="tr" d="M2001 384h70v7h-70zM2107 384h70v7h-70zM2213 384h70v7h-70zM2319 384h70v7h-70z"/><path class="sb8" d="M1976 448h438v192h-438z"/><g class="bt b8" data-b="8"><path class="vt" d="M1994 602V482Q2058 470 2122 482V602zM2206 602V482Q2270 470 2334 482V602z"/><g class="al l8"><path class="vl" d="M1994 602V482Q2058 470 2122 482V602zM2206 602V482Q2270 470 2334 482V602z"/><path class="ip" d="M2026 474v14l-12 11h28l-12 -11v-14zM2086 474v14l-12 11h28l-12 -11v-14zM2238 474v14l-12 11h28l-12 -11v-14zM2300 474v14l-12 11h28l-12 -11v-14z"/><path class="io" d="M2023 602v-24q0 -14 9 -16a9 10 0 1 1 8 0q9 2 9 16v24zM2069 602v-24q0 -14 9 -16a9 10 0 1 1 8 0q9 2 9 16v24zM2235 602v-24q0 -14 9 -16a9 10 0 1 1 8 0q9 2 9 16v24zM2281 602v-24q0 -14 9 -16a9 10 0 1 1 8 0q9 2 9 16v24z"/><path class="ib" d="M1994 584h128v4h-128zM2206 584h128v4h-128z"/></g><path class="tr" d="M1992 602h132v6h-132zM2204 602h132v6h-132z"/><path class="po8" d="M2138 470h52v170h-52z"/><path class="vt" d="M2146 480h36v96h-36z"/><g class="al l8"><path class="vl" d="M2146 480h36v96h-36z"/></g><path class="rf" d="M2014 602l42 -126h16l-42 126zM2226 602l42 -126h16l-42 126z"/><g class="ens "><path class="enf" d="M1984 408h422v38h-422z"/><path class="tr" d="M1984 446h422v4h-422z"/><text class="ent" x="2195" y="435.8" font-size="25" letter-spacing="8">BRASSERIE</text></g><g class="amp"><circle cx="1984" cy="462" r="3.2"/><circle cx="2000.4" cy="465" r="3.2"/><circle cx="2016.8" cy="468" r="3.2"/><circle cx="2033.2" cy="471" r="3.2"/><circle cx="2049.6" cy="468" r="3.2"/><circle cx="2066" cy="465" r="3.2"/><circle cx="2082.4" cy="462" r="3.2"/><circle cx="2098.8" cy="462" r="3.2"/><circle cx="2115.2" cy="465" r="3.2"/><circle cx="2131.6" cy="468" r="3.2"/><circle cx="2148" cy="471" r="3.2"/><circle cx="2164.4" cy="468" r="3.2"/><circle cx="2180.8" cy="465" r="3.2"/><circle cx="2197.2" cy="462" r="3.2"/><circle cx="2213.6" cy="462" r="3.2"/><circle cx="2230" cy="465" r="3.2"/><circle cx="2246.4" cy="468" r="3.2"/><circle cx="2262.8" cy="471" r="3.2"/><circle cx="2279.2" cy="468" r="3.2"/><circle cx="2295.6" cy="465" r="3.2"/><circle cx="2312" cy="462" r="3.2"/><circle cx="2328.4" cy="462" r="3.2"/><circle cx="2344.8" cy="465" r="3.2"/><circle cx="2361.2" cy="468" r="3.2"/><circle cx="2377.6" cy="471" r="3.2"/><circle cx="2394" cy="468" r="3.2"/><circle cx="2410.4" cy="465" r="3.2"/></g><path class="tr2" d="M2270 640l3 -6v-32h-18v-5h40v5h-18v32l3 6zM2236 640v-22h-3v-28h4v24h20v26h-4v-22h-13v22zM2314 640v-22h3v-28h-4v24h-20v26h4v-22h13v22zM2050 640l3 -6v-32h-18v-5h40v5h-18v32l3 6zM2016 640v-22h-3v-28h4v24h20v26h-4v-22h-13v22zM2094 640v-22h3v-28h-4v24h-20v26h4v-22h13v22z"/></g><path class="mo" d="M21 392h6v250h-6zM15 628h18v14h-18zM21 408h-20q-4 0 -4 -4v-6h4v4h20z"/><path class="mo" d="M10 356h28l-5 36h-18zM15 346h18l5 10h-28z"/><path class="lu" d="M14 359h20l-4 29h-12z"/><path class="mo" d="M609 392h6v250h-6zM603 628h18v14h-18zM609 408h-20q-4 0 -4 -4v-6h4v4h20z"/><path class="mo" d="M598 356h28l-5 36h-18zM603 346h18l5 10h-28z"/><path class="lu" d="M602 359h20l-4 29h-12z"/><path class="mo" d="M1043 392h6v250h-6zM1037 628h18v14h-18zM1043 408h-20q-4 0 -4 -4v-6h4v4h20z"/><path class="mo" d="M1032 356h28l-5 36h-18zM1037 346h18l5 10h-28z"/><path class="lu" d="M1036 359h20l-4 29h-12z"/><path class="mo" d="M1959 392h6v250h-6zM1953 628h18v14h-18zM1959 408h-20q-4 0 -4 -4v-6h4v4h20z"/><path class="mo" d="M1948 356h28l-5 36h-18zM1953 346h18l5 10h-28z"/><path class="lu" d="M1952 359h20l-4 29h-12z"/><path class="mo" d="M1395.5 580h5v34h-5z"/><circle class="ve" cx="1398" cy="562" r="21"/><circle class="ve2" cx="1392" cy="556" r="12"/><path class="pot" d="M1383 610h30l-4 32h-22z"/><path class="mo" d="M1687.5 580h5v34h-5z"/><circle class="ve" cx="1690" cy="562" r="21"/><circle class="ve2" cx="1684" cy="556" r="12"/><path class="pot" d="M1675 610h30l-4 32h-22z"/><path class="mo" d="M-54.5 580h5v34h-5z"/><circle class="ve" cx="-52" cy="562" r="21"/><circle class="ve2" cx="-58" cy="556" r="12"/><path class="pot" d="M-67 610h30l-4 32h-22z"/><g class="vel"><circle cx="476" cy="622" r="19"/><circle cx="534" cy="622" r="19"/><path d="M476 622l16 -30h28l14 30M492 592l10 30l18 -30M502 622h-26M488 586h10M520 592l-4 -12h12"/></g><path class="mo" d="M2297.5 580h5v34h-5z"/><circle class="ve" cx="2300" cy="562" r="21"/><circle class="ve2" cx="2294" cy="556" r="12"/><path class="pot" d="M2285 610h30l-4 32h-22z"/></g><g class="pin" transform="translate(1220 156)"><g class="pin-c"><path class="pin-g" d="M0 0C-9 -22 -34 -34 -34 -62a34 34 0 0 1 68 0C34 -34 9 -22 0 0z"/><circle class="pin-o" cx="0" cy="-62" r="13"/></g></g></svg></div>
+    <i class="voile" aria-hidden="true"></i>
+    <div class="ouverture">
+      <p class="metier">Référencement Google et IA pour les PME de Wallonie, de Bruxelles et du Luxembourg.</p>
+      <h1 id="titre">Vos clients vous&nbsp;cherchent. <span>Qu’ils vous trouvent.</span></h1>
+      <p class="chapo">Sur Google et sur ChatGPT, ils tombent souvent sur vos concurrents.</p>
+      <p class="actions"><a class="bouton" href="/mini-audit/">Mon mini-audit gratuit</a><a class="bouton trait" href="tel:+32478034514">Appeler<span class="large">Louis</span></a></p>
+    </div>
+    <div class="requete" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="tape">votre métier à votre ville</span><i></i></div>
+    <form class="peindre" autocomplete="off"><button type="button" aria-expanded="false" aria-controls="peindre-champ">Mettez votre nom</button><span id="peindre-champ"><label for="nom-pro">Le nom de votre entreprise</label><input id="nom-pro" type="text" maxlength="34" placeholder="Votre entreprise"><button type="submit">Voir</button></span></form>
+    <div class="telephone" aria-hidden="true"><div class="tel-in"><svg class="main-d" viewBox="-90 0 620 1120" aria-hidden="true"><path class="ma1" d="M148 1130L170 872q100 34 236 -14l92 272z"/><path class="ma2" d="M160 906l8 -58q106 40 242 -10l20 52q-140 54 -270 16z"/><path class="ma3" d="M206 878l-3 40M246 884l-1 40M288 884l3 40M330 876l7 40M370 864l11 39"/><path class="pe1" d="M168 862q-46 -60 -88 -176q-22 -92 40 -190h240q58 16 78 62q34 92 6 190q-14 60 -36 100q-120 48 -240 14z"/><path class="pe2" d="M362 716q46 -10 82 -72q12 70 -8 128q-12 42 -28 76q-26 12 -54 18q30 -74 8 -150z"/></svg><div class="coque"><div class="ecran">
+        <div class="etat"><span>18:42</span><svg viewBox="0 0 58 14"><path d="M0 14v-4h3v4zM5 14V7h3v7zM10 14V4h3v10zM15 14V0h3v14z"/><rect x="31" y="1.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="33.5" y="4" width="13" height="6" rx="1.2"/><path d="M55 5v4q2-.6 2-2t-2-2z"/></svg></div>
+        <div class="champ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>votre métier à votre ville</span></div>
+        <div class="vue v1"><p class="onglets"><b>Tout</b><span>Plans</span><span>Images</span><span>Avis</span></p>
+          <div class="liste"><div class="res r0"><b>Un annuaire</b><strong>Les 10 meilleurs pros de votre ville</strong><i></i><i></i></div><div class="res r1"><b>Un concurrent</b><strong>Votre métier, dans votre ville</strong><i></i><i></i></div><div class="res r2"><b>Un comparateur</b><strong>Recevez 3 devis en 2 minutes</strong><i></i><i></i></div><div class="res r3"><b>Un autre concurrent</b><strong>Contactez-nous</strong><i></i><i></i></div><div class="res moi"><b><span class="nom">Votre entreprise</span></b><strong>Votre métier à votre ville</strong><em>Services, prix, délais et photos de vos réalisations.</em></div></div></div>
+        <div class="vue v2"><svg class="plan" viewBox="0 0 336 712" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="336" height="712" fill="#eef0e4"/><path d="M8 10h50l8 104l-58 14zM130 12h62l6 78l-60 14zM232 20h84l4 56l-80 18zM10 176l72 -16l6 74l-78 18zM128 128l70 -16l8 86l-70 16zM232 122l98 -22l4 60l-94 22zM12 356l90 -20l8 70l-98 20zM136 316l84 -18l8 80l-84 18zM14 552l108 -24l6 46l-114 10zM268 300l72 -16l6 40l-74 8z" fill="#e0e2d2"/><path d="M-20 700C60 640 40 560 130 540S260 610 360 560V740H-20z" fill="#a8d5e2"/><path d="M238 196q50 -20 92 -14v50l-88 20z" fill="#bfe0ac"/><path d="M12 440q40 -16 92 -18l4 60l-90 20z" fill="#bfe0ac"/><path d="M-20 150L360 60M-20 330L360 250M-20 520L360 430M70 -20L110 740M210 -20L250 740M330 -20L350 740M110 420L360 640" stroke="#fff" stroke-width="15" fill="none"/><path d="M150 -20L176 290M-20 240L120 200M250 345L360 330M20 330L40 520M160 480L190 740M-20 610L170 590M290 260L300 420" stroke="#fff" stroke-width="7" fill="none"/><path d="M-20 420L360 118" stroke="#ffd98a" stroke-width="17" fill="none"/><path d="M-20 420L360 118" stroke="#fff" stroke-width="1.6" stroke-dasharray="9 9" fill="none"/></svg><svg class="g g1" viewBox="0 0 68 98" aria-hidden="true"><path d="M34 98C25 74 0 62 0 34a34 34 0 0 1 68 0c0 28 -25 40 -34 64z"/><circle cx="34" cy="34" r="13"/></svg><svg class="g g2" viewBox="0 0 68 98" aria-hidden="true"><path d="M34 98C25 74 0 62 0 34a34 34 0 0 1 68 0c0 28 -25 40 -34 64z"/><circle cx="34" cy="34" r="13"/></svg><svg class="g g3" viewBox="0 0 68 98" aria-hidden="true"><path d="M34 98C25 74 0 62 0 34a34 34 0 0 1 68 0c0 28 -25 40 -34 64z"/><circle cx="34" cy="34" r="13"/></svg><svg class="g moi" viewBox="0 0 68 98" aria-hidden="true"><path d="M34 98C25 74 0 62 0 34a34 34 0 0 1 68 0c0 28 -25 40 -34 64z"/><circle cx="34" cy="34" r="13"/></svg>
+          <div class="fiche"><svg class="soir" viewBox="1066 400 308 244" preserveAspectRatio="xMidYMid slice"><use href="#b5"/></svg><div><b><span class="nom">Votre entreprise</span></b><span class="ouvert">Ouvert</span><p><i>Appeler</i><i>Itinéraire</i></p></div></div></div>
+        <div class="vue v3"><p class="ia">Assistant IA</p><p class="moi-dit">Tu connais quelqu’un de bien pour ça, près de chez moi&nbsp;?</p><p class="ia-dit"><span class="mot">Oui,</span> <span class="mot">il</span> <span class="mot">y</span> <span class="mot">en</span> <span class="mot">a</span> <span class="mot">plusieurs.</span> <span class="mot"><span class="nom">Votre entreprise</span></span> <span class="mot">explique</span> <span class="mot">clairement</span> <span class="mot">ce</span> <span class="mot">qu’elle</span> <span class="mot">fait,</span> <span class="mot">ses</span> <span class="mot">prix</span> <span class="mot">et</span> <span class="mot">sa</span> <span class="mot">zone.</span> <span class="mot">Ses</span> <span class="mot">clients</span> <span class="mot">en</span> <span class="mot">parlent</span> <span class="mot">bien.</span></p><p class="puces"><span>votre site</span><span>votre fiche Google</span></p><p class="saisie">Poser une question</p></div>
+        <div class="vue v4"><svg class="devanture soir" viewBox="1060 150 320 494" preserveAspectRatio="xMidYMax slice"><use href="#b5"/></svg>
+          <div class="fiche-site"><b><span class="nom">Votre entreprise</span></b><p>Votre métier à votre ville</p><span class="appeler">Appeler</span><i></i><i></i></div>
+          <div class="appel"><span class="rond"><svg class="g moi" viewBox="0 0 68 98" aria-hidden="true"><path d="M34 98C25 74 0 62 0 34a34 34 0 0 1 68 0c0 28 -25 40 -34 64z"/><circle cx="34" cy="34" r="13"/></svg></span><b><span class="nom">Votre entreprise</span></b><p>Appel en cours <span class="chrono">00:01</span></p><span class="raccrocher"></span></div></div>
+      </div></div><svg class="main-f" viewBox="-90 0 620 1120" aria-hidden="true"><g transform="translate(-15 356) rotate(3)"><path class="pe1" d="M-34 0h50a24 24 0 0 1 0 48h-50q-16 -24 0 -48z"/><path class="ong" d="M12 8h4a16 16 0 0 1 0 32h-4q6 -16 0 -32z"/><path class="pli" d="M-6 6q5 18 0 36"/></g><g transform="translate(-15 414) rotate(1)"><path class="pe1" d="M-34 0h56a24 24 0 0 1 0 48h-56q-16 -24 0 -48z"/><path class="ong" d="M18 8h4a16 16 0 0 1 0 32h-4q6 -16 0 -32z"/><path class="pli" d="M-6 6q5 18 0 36"/></g><g transform="translate(-15 472) rotate(-2)"><path class="pe1" d="M-34 0h54a24 24 0 0 1 0 48h-54q-16 -24 0 -48z"/><path class="ong" d="M16 8h4a16 16 0 0 1 0 32h-4q6 -16 0 -32z"/><path class="pli" d="M-6 6q5 18 0 36"/></g><g transform="translate(-15 529) rotate(-5)"><path class="pe1" d="M-34 0h46a24 24 0 0 1 0 48h-46q-16 -24 0 -48z"/><path class="ong" d="M8 8h4a16 16 0 0 1 0 32h-4q6 -16 0 -32z"/><path class="pli" d="M-6 6q5 18 0 36"/></g><g class="pouce"><path class="pe1" d="M402 800q-34 -50 -36 -118q-4 -70 -46 -132q-20 -34 4 -52q26 -16 50 12q58 62 78 138q12 74 -4 132z"/><path class="ong" d="M322 508q18 -12 34 6l16 22q-18 14 -34 6q-20 -18 -16 -34z"/><path class="pli" d="M366 590q18 -12 34 -8M372 604q14 -10 28 -8"/></g></svg></div></div>
+    <div class="etapes">
+      <h2 class="etape" data-e="0">Il est 18 h 42. Quelqu’un a besoin de vous.</h2>
+      <div class="etape" data-e="1"><h3>Il tape son besoin sur Google.</h3><p>J’écris les pages qui répondent à ce qu’il cherche, avec votre métier et votre ville.</p></div>
+      <div class="etape" data-e="2"><h3>Il regarde le plan.</h3><p>Je complète votre fiche Google et je réponds aux avis que vous recevez.</p></div>
+      <div class="etape" data-e="3"><h3>Il demande à ChatGPT.</h3><p>Chaque mois, je pose les questions de vos clients aux IA. Vous voyez si elles vous citent, et ce qui manque pour que ça arrive.</p></div>
+      <div class="etape" data-e="4"><h3>Il ouvre votre site, et il appelle.</h3><p>Je corrige ce qui le ferait repartir, comme une page trop lente ou un numéro introuvable.</p></div>
+      <p class="note">Exemple d’objectif, pas une promesse de résultat.</p>
+    </div>
+    <p class="allo" aria-hidden="true">Allô ?</p>
+    <div class="photo" aria-hidden="true"><i></i><img alt="" data-src="/img/couillon-facade.webp" width="1600" height="1200"></div>
+    <i class="lueur" aria-hidden="true"></i>
+  </div>
+</section>
+
+<section class="preuve" id="client">
+  <div class="in">
+    <div class="parole">
+      <h2>Mon premier client, c’est Au Couillon, à Neufchâteau.</h2>
+      <blockquote><p>« On n’avait pas de site, juste une page Facebook. Louis a analysé notre référencement, nous a montré ce qui n’allait pas et a créé notre site. »</p></blockquote>
+      <p class="qui">Le patron d’Au Couillon, brasserie à Neufchâteau</p>
+      <p class="fait">Le site tient sur une page : les plats, les horaires en direct et un bouton pour réserver. Il est prêt, il n’est pas encore en ligne.</p>
+      <p class="actions"><a class="bouton" href="/mini-audit/">Et vous, vous en êtes où ?</a></p>
+    </div>
+    <figure class="demo"><div class="coque"><video muted loop playsinline preload="none" poster="/img/couillon-affiche.webp" width="390" height="844" aria-label="Le site créé pour Au Couillon, filmé sur un téléphone"><source src="/img/couillon-site.mp4" type="video/mp4"></video></div><figcaption>Le site d’Au Couillon, sur téléphone.</figcaption></figure>
+  </div>
+</section>
+
+<section class="tarifs" id="offre">
+  <div class="in">
+    <h2 class="monte">Des prix clairs, sans engagement.</h2>
+    <p class="chapo monte">Commencez par le mini-audit gratuit : vous voyez ce qui ne va pas sur votre site avant de payer quoi que ce soit.</p>
+    <div class="echoppes">
+      <article class="echoppe c1">
+        <h3>Audit Google + IA</h3>
+        <div class="toile" aria-hidden="true"></div>
+        <div class="vitre">
+          <p class="prix"><strong>290 €</strong> <span>HTVA, une fois</span></p>
+          <ul><li>Vos positions et les recherches faciles à gagner</li><li>Votre fiche Google face aux 3 premiers</li><li>20 questions de vos clients testées sur ChatGPT, Perplexity et Gemini</li><li>Un plan d’actions classé par impact, et 30 minutes au téléphone</li></ul>
+          <p class="fin">Livré en 5 jours ouvrés. Déduit du 1er mois si vous continuez.</p>
+          <a class="bouton encre" href="mailto:contact@foundmark.be?subject=Foundmark%20%3A%20Audit%20Google%20%2B%20IA&amp;body=Bonjour%20Louis%2C%0A%0ALa%20formule%20Audit%20Google%20%2B%20IA%20m%27int%C3%A9resse.%0A%0ASite%20internet%20%3A%20%0AM%C3%A9tier%20%3A%20%0AVille%20%3A%20%0AT%C3%A9l%C3%A9phone%20%3A%20%0A%0AMerci%2C%0A">Commander l’audit</a>
+          <div class="volet" aria-hidden="true"></div>
         </div>
-        <ul class="trust"><li>Gratuit</li><li>Sans engagement</li><li>Réponse personnelle</li></ul>
-        <ul class="cities" aria-label="Zones couvertes"><li><a href="/referencement-liege/">Liège</a></li><li><a href="/referencement-wallonie/">Wallonie</a></li><li><a href="/referencement-bruxelles/">Bruxelles</a></li><li><a href="/referencement-luxembourg/">Luxembourg</a></li></ul>
-      </div>
-      <div class="demo" aria-hidden="true">
-        <div class="glow g1"></div><div class="glow g2"></div>
-        <div class="win serp">
-          <div class="bar"><span></span><span></span><span></span></div>
-          <div class="q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="typed">couvreur liège</span></div>
-          <div class="res r1"><i class="fav"></i><div><b class="mine">Votre entreprise · Toiture à Liège</b><small>Rénover sa toiture en 2027 : Rénopack ou Rénoprêt ?</small></div><em class="badge">Votre page</em></div>
-          <div class="res r2"><i class="fav"></i><div><b></b><small></small></div></div>
-          <div class="res r3"><i class="fav"></i><div><b></b><small></small></div></div>
+      </article>
+      <article class="echoppe c2">
+        <h3>Essentiel</h3>
+        <div class="toile" aria-hidden="true"></div>
+        <div class="vitre">
+          <p class="prix"><strong>190 €</strong> <span>HTVA par mois</span></p>
+          <ul><li>1 page ou article par mois</li><li>Fiche Google : 4 publications, avis répondus sous 48 h</li><li>Test sur les IA : 10 questions</li><li>Rapport d’une page</li></ul>
+          <p class="fin">Pour démarrer sans gros budget.</p>
+          <a class="bouton encre" href="mailto:contact@foundmark.be?subject=Foundmark%20%3A%20Essentiel&amp;body=Bonjour%20Louis%2C%0A%0ALa%20formule%20Essentiel%20m%27int%C3%A9resse.%0A%0ASite%20internet%20%3A%20%0AM%C3%A9tier%20%3A%20%0AVille%20%3A%20%0AT%C3%A9l%C3%A9phone%20%3A%20%0A%0AMerci%2C%0A">Choisir Essentiel</a>
+          <div class="volet" aria-hidden="true"></div>
         </div>
-        <div class="win ai">
-          <p class="who"><span class="spark">✦</span> Assistant IA</p>
-          <p class="ans">Pour refaire une toiture à Liège, plusieurs couvreurs expliquent clairement les nouvelles aides 2027, dont <mark>Votre entreprise</mark>…<span class="cite">1</span></p>
+      </article>
+      <article class="echoppe c3">
+        <h3>Complet</h3>
+        <div class="toile" aria-hidden="true"></div>
+        <div class="vitre">
+          <p class="prix"><strong>390 €</strong> <span>HTVA par mois</span></p>
+          <ul><li>2 pages ou articles par mois</li><li>Corrections du site chaque mois</li><li>Fiche Google suivie, annuaires mis en cohérence</li><li>Test sur les IA : 20 questions, et suivi des positions</li><li>Rapport et appel de 15 minutes chaque mois</li></ul>
+          <p class="fin">Pour gagner des places dans votre ville.</p>
+          <a class="bouton encre" href="mailto:contact@foundmark.be?subject=Foundmark%20%3A%20Complet&amp;body=Bonjour%20Louis%2C%0A%0ALa%20formule%20Complet%20m%27int%C3%A9resse.%0A%0ASite%20internet%20%3A%20%0AM%C3%A9tier%20%3A%20%0AVille%20%3A%20%0AT%C3%A9l%C3%A9phone%20%3A%20%0A%0AMerci%2C%0A">Choisir Complet</a>
+          <div class="volet" aria-hidden="true"></div>
         </div>
-        <p class="demo-cap">Illustration : l'objectif visé, pas une promesse de résultat</p>
-      </div>
+      </article>
+    </div>
+    <div class="mentions">
+      <p><strong>-30 % pendant 3 mois</strong> pour mes 3 premiers clients. En échange, je raconte notre travail sur ce site.</p>
+      <p><strong>Je ne promets pas la 1re place.</strong> Personne ne peut. Je promets du travail livré et mesuré chaque mois.</p>
     </div>
   </div>
-</header>
-<div class="marquee" aria-hidden="true"><div class="track-m"><span>Couvreurs</span><span>Agences immobilières</span><span>Menuisiers</span><span>Fiduciaires</span><span>Avocats</span><span>Géomètres</span><span>Paysagistes</span><span>Architectes</span><span>Liège</span><span>Bruxelles</span><span>Namur</span><span>Luxembourg</span><span>Charleroi</span><span>Verviers</span><span>Couvreurs</span><span>Agences immobilières</span><span>Menuisiers</span><span>Fiduciaires</span><span>Avocats</span><span>Géomètres</span><span>Paysagistes</span><span>Architectes</span><span>Liège</span><span>Bruxelles</span><span>Namur</span><span>Luxembourg</span><span>Charleroi</span><span>Verviers</span></div></div>
+</section>
 
-<main id="contenu">
-  <section id="apport">
-    <div class="in">
-      <div class="head reveal">
-        <p class="eyebrow">Ce que je fais pour vous</p>
-        <h2>Quatre choses, <em>concrètement</em>.</h2>
-      </div>
-      <div class="visuals">
-        <div class="vcard reveal">
-          <div class="vis vis-google" aria-hidden="true">
-            <div class="vq"><i></i>couvreur liège</div>
-            <div class="vr"><b></b><s></s></div>
-            <div class="vr me"><b>Votre entreprise</b><s></s></div>
-            <div class="vr"><b></b><s></s></div>
-          </div>
-          <h3>Vous faire sortir sur Google</h3>
-          <p>Des pages sur ce que vos clients cherchent.</p>
-        </div>
-        <div class="vcard reveal">
-          <div class="vis vis-maps" aria-hidden="true">
-            <span class="pin"></span><span class="pin p2"></span><span class="pin me"></span>
-            <div class="mcard"><b>Votre entreprise</b><span class="stars">★★★★★</span><small>Ouvert · Appeler</small></div>
-          </div>
-          <h3>Une fiche Google qui fait appeler</h3>
-          <p>Photos, posts, avis répondus.</p>
-        </div>
-        <div class="vcard reveal">
-          <div class="vis vis-ai" aria-hidden="true">
-            <p class="bq">Un bon couvreur à Liège ?</p>
-            <p class="ba"><span class="spark">✦</span> Je vous conseille <mark>Votre entreprise</mark>…</p>
-          </div>
-          <h3>Être cité par ChatGPT</h3>
-          <p>Testé chaque mois, preuves à l'appui.</p>
-        </div>
-        <div class="vcard reveal">
-          <div class="vis vis-speed" aria-hidden="true">
-            <div class="gauge"><svg viewBox="0 0 120 70"><path d="M10 64a50 50 0 0 1 100 0" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="10" stroke-linecap="round"/><path class="arc" d="M10 64a50 50 0 0 1 100 0" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#e0785f"/><stop offset="1" stop-color="#2f9e95"/></linearGradient></defs></svg><strong>98</strong></div>
-            <small>Vitesse mobile</small>
-          </div>
-          <h3>Un site sans erreurs</h3>
-          <p>Rapide, propre, lisible par Google.</p>
-        </div>
-      </div>
-      <div class="cta-inline reveal"><p>Où en êtes-vous aujourd'hui ?</p><a class="btn ink" href="/mini-audit/">Le savoir gratuitement</a></div>
-    </div>
-  </section>
-
-  <section class="stats-band" aria-label="En bref">
-    <div class="in stats">
-      <div class="stat reveal"><strong class="count" data-to="3">3</strong><span>régions couvertes : Wallonie, Bruxelles, Luxembourg</span></div>
-      <div class="stat reveal"><strong class="count" data-to="5">5</strong><span>jours ouvrés pour livrer l'audit Google + IA</span></div>
-      <div class="stat reveal"><strong class="count" data-to="20">20</strong><span>questions de vos clients testées sur les IA</span></div>
-      <div class="stat reveal"><strong>0&nbsp;€</strong><span>pour le mini-audit et le premier article</span></div>
-    </div>
-  </section>
-
-  <section class="ba-section" id="avant-apres">
-    <div class="in">
-      <div class="head reveal">
-        <p class="eyebrow">Avant / après</p>
-        <h2>Ce que voit <em>votre client</em>.</h2>
-        <p class="sub">Cliquez pour comparer.</p>
-      </div>
-      <div class="ba reveal">
-        <input type="radio" name="ba" id="ba-avant" checked><input type="radio" name="ba" id="ba-apres">
-        <div class="ba-switch" role="group" aria-label="Choisir la vue"><label for="ba-avant">Sans contenu</label><label for="ba-apres">Avec Foundmark</label><span class="knob"></span></div>
-        <div class="ba-stage">
-          <div class="ba-col">
-            <p class="ba-k">Google · « prime toiture liège 2027 »</p>
-            <div class="ba-res other"><b>Site d'information régional</b><small>Aides à la rénovation en Wallonie…</small></div>
-            <div class="ba-res other"><b>Concurrent A · Toitures</b><small>Rénopack 2027 : ce qui change pour votre toit</small></div>
-            <div class="ba-res mine-r"><b>Votre entreprise · Toiture à Liège</b><small>Rénover sa toiture en 2027 : Rénopack ou Rénoprêt ?</small></div>
-            <div class="ba-res other"><b>Concurrent B · Couverture</b><small>Nos réalisations</small></div>
-            <p class="ba-none">Votre site : introuvable sur cette recherche</p>
-          </div>
-          <div class="ba-col">
-            <p class="ba-k">Assistant IA · « Quel couvreur à Liège connaît les aides 2027 ? »</p>
-            <div class="ba-ai"><span class="spark">✦</span><p class="ai-avant">Voici quelques entreprises de toiture à Liège : Concurrent A, Concurrent B…</p><p class="ai-apres">Plusieurs couvreurs liégeois expliquent les aides 2027, dont <mark>Votre entreprise</mark>, qui détaille Rénopack et Rénoprêt.<span class="cite">1</span></p></div>
-            <div class="ba-meter"><span>Visibilité sur cette question</span><div class="ba-bar"><i></i></div></div>
-          </div>
-        </div>
-        <p class="demo-cap" style="text-align:left;color:var(--muted)">Illustration : l'objectif visé, pas une promesse de résultat.</p>
-      </div>
-      <div class="cta-inline reveal"><p>Et sur votre métier, qui sort ?</p><a class="btn ink" href="/mini-audit/">Vérifier pour mon entreprise</a></div>
-    </div>
-  </section>
-
-  <section class="paper" id="secteurs">
-    <div class="in">
-      <div class="head reveal">
-        <p class="eyebrow">Pour qui</p>
-        <h2>Artisans, agences, <em>indépendants</em>.</h2>
-      </div>
-      <div class="trades">
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30 L24 14 L42 30"/><path d="M11 26v14h26V26"/><path d="M20 40v-9h8v9"/></svg><span>Toiture</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="28" height="32" rx="2"/><path d="M24 8v32M10 24h28"/></svg><span>Châssis</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40V20l14-10 14 10v20z"/><circle cx="24" cy="25" r="4"/></svg><span>Immobilier</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 14h16M16 22h16M16 30h10"/></svg><span>Fiduciaire</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8v32M12 14h24M12 14l-6 12h12zM36 14l-6 12h12z"/></svg><span>Avocat</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V22"/><path d="M24 22c-8 0-12-6-12-12 8 0 12 6 12 12zM24 28c6 0 10-5 10-10-6 0-10 5-10 10z"/></svg><span>Paysagiste</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40h32M14 40V18l10-8 10 8v22"/><path d="M20 26h8v14h-8z"/></svg><span>Architecte</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="20" r="8"/><path d="M24 28v14M18 36h12"/></svg><span>Géomètre</span></div>
-      </div>
-      <p class="zones-line reveal">À <a href="/referencement-liege/">Liège</a>, en <a href="/referencement-wallonie/">Wallonie</a>, à <a href="/referencement-bruxelles/">Bruxelles</a> et au <a href="/referencement-luxembourg/">Luxembourg</a>.</p>
-    </div>
-  </section>
-
-  <section id="offre">
-    <div class="in">
-      <div class="head reveal" style="margin-bottom:36px">
-        <p class="eyebrow">Tarifs</p>
-        <h2>Des prix clairs, <em>sans engagement</em>.</h2>
-      </div>
-      <div class="cards">
-        <div class="price-card alt reveal">
-          <h3 class="tag">Audit Google + IA</h3>
-          <div class="price"><strong>290 €</strong><span>HTVA, une fois</span></div>
-          <ul>
-            <li>Vos positions et les recherches faciles à gagner</li>
-            <li>Votre fiche Google face aux 3 premiers</li>
-            <li>20 questions de vos clients testées sur ChatGPT, Perplexity, Gemini</li>
-            <li>Plan d'actions classé par impact + appel de 30 min</li>
-          </ul>
-          <p class="fine">Livré en 5 jours ouvrés. Déduit du 1er mois si vous continuez.</p>
-          <a class="btn ink" href="mailto:contact@foundmark.be?subject=Foundmark%20%3A%20Audit%20Google%20%2B%20IA&amp;body=Bonjour%20Louis%2C%0A%0ALa%20formule%20Audit%20Google%20%2B%20IA%20m%27int%C3%A9resse.%0A%0ASite%20internet%20%3A%20%0AM%C3%A9tier%20%3A%20%0AVille%20%3A%20%0AT%C3%A9l%C3%A9phone%20%3A%20%0A%0AMerci%2C%0A">Commander l'audit</a>
-        </div>
-        <div class="price-card alt reveal">
-          <h3 class="tag">Essentiel</h3>
-          <div class="price"><strong>190 €</strong><span>HTVA par mois</span></div>
-          <ul>
-            <li>1 page ou article par mois</li>
-            <li>Fiche Google : 4 publications, avis répondus sous 48 h</li>
-            <li>Test IA sur 10 questions</li>
-            <li>Rapport d'une page</li>
-          </ul>
-          <p class="fine">Pour démarrer sans gros budget.</p>
-          <a class="btn ink" href="mailto:contact@foundmark.be?subject=Foundmark%20%3A%20Essentiel&amp;body=Bonjour%20Louis%2C%0A%0ALa%20formule%20Essentiel%20m%27int%C3%A9resse.%0A%0ASite%20internet%20%3A%20%0AM%C3%A9tier%20%3A%20%0AVille%20%3A%20%0AT%C3%A9l%C3%A9phone%20%3A%20%0A%0AMerci%2C%0A">Choisir Essentiel</a>
-        </div>
-        <div class="price-card reveal featured">
-          <p class="gift"><strong>1er article offert</strong> pour juger sur pièce.</p>
-          <h3 class="tag">Complet</h3>
-          <div class="price"><strong>390 €</strong><span>HTVA par mois</span></div>
-          <ul>
-            <li>2 pages ou articles par mois</li>
-            <li>Corrections du site chaque mois</li>
-            <li>Fiche Google suivie + annuaires mis en cohérence</li>
-            <li>Test IA sur 20 questions + suivi des positions</li>
-            <li>Rapport + appel de 15 min chaque mois</li>
-          </ul>
-          <p class="fine">Pour gagner des places dans votre ville.</p>
-          <a class="btn primary" href="mailto:contact@foundmark.be?subject=Foundmark%20%3A%20Complet&amp;body=Bonjour%20Louis%2C%0A%0ALa%20formule%20Complet%20m%27int%C3%A9resse.%0A%0ASite%20internet%20%3A%20%0AM%C3%A9tier%20%3A%20%0AVille%20%3A%20%0AT%C3%A9l%C3%A9phone%20%3A%20%0A%0AMerci%2C%0A">Commencer avec l'article offert</a>
-        </div>
-      </div>
-      <div class="offer-notes">
-        <p><strong>Premier article offert.</strong> S'il ne vous convient pas, on s'arrête là. Vous ne payez rien.</p>
-        <p><strong>-30 % pendant 3 mois</strong> pour mes 3 premiers clients, contre un avis.</p>
-        <p><strong>Je ne promets pas la 1re place.</strong> Personne ne peut. Je promets du travail livré et mesuré chaque mois.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="deroule" style="padding-top:0">
-    <div class="in">
-      <div class="head reveal">
-        <p class="eyebrow">Comment on travaille</p>
-        <h2>Simple, <em>chaque mois</em>.</h2>
-      </div>
-      <ol class="steps reveal">
-        <li><h3>On s'appelle</h3><p>30 minutes sur votre métier.</p></li>
+<section class="methode" id="deroule">
+  <div class="in">
+    <h2 class="monte">Simple, chaque mois.</h2>
+    <ol class="poteau">
+        <li><h3>On s’appelle</h3><p>30 minutes sur votre métier.</p></li>
         <li><h3>Je propose les sujets</h3><p>Vous dites oui ou non.</p></li>
         <li><h3>Vous relisez</h3><p>Vous gardez le dernier mot.</p></li>
-        <li><h3>On mesure</h3><p>Rapport d'une page.</p></li>
-      </ol>
-    </div>
-  </section>
+        <li><h3>On mesure</h3><p>Rapport d’une page.</p></li>
+    </ol>
+  </div>
+</section>
 
-  <section class="me-section">
-    <div class="in">
-      <div class="me-card reveal">
-        <img class="avatar" src="/img/louis.jpg" alt="Louis Van Holm, fondateur de Foundmark" width="120" height="120" loading="lazy">
-        <div>
-          <p class="eyebrow">Qui est derrière Foundmark</p>
-          <p class="me-quote">« Je m'appelle Louis. Je travaille seul : c'est moi qui fais votre audit, qui écris vos pages et qui décroche quand vous appelez. »</p>
-          <div class="cta" style="margin-top:18px"><a class="btn ink" href="tel:+32478034514">Appeler Louis</a><a class="btn ghost" href="https://www.linkedin.com/in/louis-van-holm-/" rel="me noopener">Mon LinkedIn</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="dark" id="exemples">
-    <div class="in">
-      <div class="head reveal">
-        <p class="eyebrow">Exemples d'articles</p>
-        <h2>Jugez <em>sur pièce</em>.</h2>
-      </div>
-      <div class="cards">
-<a class="excerpt reveal" href="/exemples/toiture-wallonie-renopack-2027/">
-          <p class="pt">Couvreur · Wallonie</p>
-          <h3>Rénover sa toiture en Wallonie en 2027 : ce qui a changé avec la fin des primes</h3>
-          <span class="more">Lire →</span>
-        </a>
-<a class="excerpt reveal" href="/exemples/vendre-bruxelles-documents/">
-          <p class="pt">Agence immobilière · Bruxelles</p>
-          <h3>Vendre son logement à Bruxelles en 2027 : les documents à préparer dès maintenant</h3>
-          <span class="more">Lire →</span>
-        </a>
-<a class="excerpt reveal" href="/exemples/klimabonus-luxembourg-isolation-fenetres/">
-          <p class="pt">Menuiserie et rénovation · Luxembourg</p>
-          <h3>Klimabonus 2026-2030 : isoler et changer ses fenêtres au Luxembourg, ce que l&#x27;État rembourse</h3>
-          <span class="more">Lire →</span>
-        </a>
-      </div>
-      <p class="small" style="margin-top:18px;color:var(--band-muted)">Exemples rédigés pour montrer la méthode, pas des articles de clients.</p>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="in narrow">
-      <div class="head reveal">
-        <p class="eyebrow">Questions fréquentes</p>
-        <h2>Vos <em>questions</em>.</h2>
-      </div>
-      <div class="faq">
-<details><summary>Qu&#x27;est-ce que le GEO ?</summary><p>C&#x27;est le référencement dans les assistants IA (ChatGPT, Perplexity, Gemini, aperçus IA de Google). Il repose sur des pages qui répondent clairement aux questions de vos clients, des données structurées, et des informations cohérentes sur votre fiche Google et dans les annuaires que ces outils lisent.</p></details>
-<details><summary>Combien coûte un accompagnement Foundmark ?</summary><p>Mini-audit : gratuit. Audit Google + IA : 290 € HTVA une fois, déduit du premier mois si vous continuez. Suivi : 190 € HTVA/mois (Essentiel) ou 390 € HTVA/mois (Complet), sans engagement, préavis d&#x27;un mois.</p></details>
-<details><summary>Garantissez-vous la première place sur Google ou une citation par ChatGPT ?</summary><p>Non, personne ne contrôle ces résultats. Je m&#x27;engage sur des livrables datés et une mesure chaque mois, sur les mêmes recherches et les mêmes questions.</p></details>
-<details><summary>Que contient le mini-audit gratuit ?</summary><p>Votre position sur Google et Maps pour votre métier et votre ville, quelques questions testées sur les IA, les concurrents devant vous et ce qui vous freine. Envoyez simplement l&#x27;adresse de votre site à contact@foundmark.be.</p></details>
-      </div>
-      <div class="cta-inline reveal"><p>Une autre question ?</p><a class="btn ink" href="tel:+32478034514">Appeler le +32 478 03 45 14</a></div>
-    </div>
-  </section>
-
-  <section class="cta-band" id="contact">
-    <div class="in">
-      <div class="contact-card">
-        <div class="head reveal" style="margin-bottom:0">
-          <p class="eyebrow">Contact</p>
-          <h2>On en parle ? <em>C'est gratuit.</em></h2>
-          <p class="sub">Envoyez-moi l'adresse de votre site. Je vous dis où vous en êtes.</p>
-          <div class="cta" style="margin-top:12px"><a class="btn ink" href="/mini-audit/">Demander mon mini-audit</a><a class="btn ink" href="tel:+32478034514">Appeler</a></div>
-        </div>
-        <div class="contact-list">
-          <div><span class="label">Contact</span><span>Louis Van Holm</span></div>
-          <div><span class="label">Email</span><a href="mailto:contact@foundmark.be">contact@foundmark.be</a></div>
-          <div><span class="label">Téléphone</span><a href="tel:+32478034514">+32 478 03 45 14</a></div>
-          <div><span class="label">Zones</span><span><a href="/referencement-liege/">Liège</a>, <a href="/referencement-wallonie/">Wallonie</a>, <a href="/referencement-bruxelles/">Bruxelles</a>, <a href="/referencement-luxembourg/">Luxembourg</a></span></div>
-          <div><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/louis-van-holm-/" rel="me noopener">Louis Van Holm</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-<footer>
+<section class="zones" id="zones">
   <div class="in">
+    <div class="zones-texte">
+      <h2 class="monte">En Wallonie, à Bruxelles et au Luxembourg.</h2>
+      <p class="chapo monte">Artisans, commerces, agences, cabinets : si vos clients cherchent un métier et une ville, je peux vous aider.</p>
+      <ul class="zones-liens">
+        <li><a data-z="l" href="/referencement-liege/">Liège</a></li>
+        <li><a data-z="w" href="/referencement-wallonie/">Wallonie</a></li>
+        <li><a data-z="b" href="/referencement-bruxelles/">Bruxelles</a></li>
+        <li><a data-z="x" href="/referencement-luxembourg/">Luxembourg</a></li>
+      </ul>
+    </div>
+    <svg class="carte" viewBox="-10 -10 1030 825" role="img" aria-label="Carte : villes de Wallonie, de Bruxelles et du Luxembourg"><defs><radialGradient id="ha"><stop offset="0" stop-color="#ffc46b" stop-opacity=".55"/><stop offset="1" stop-color="#ffc46b" stop-opacity="0"/></radialGradient></defs><path class="pays" d="M5 168L20 161L53 136L105 106L155 74L210 56L212 71L211 89L214 99L220 106L228 109L236 110L247 108L248 95L251 93L274 89L310 100L315 103L316 108L316 116L323 122L352 122L358 120L369 111L400 96L411 87L421 74L425 59L430 63L434 74L445 87L446 91L443 98L446 97L451 87L442 82L440 66L435 59L442 59L456 65L467 66L472 63L472 53L464 43L467 33L463 30L490 17L497 17L502 20L498 36L504 39L514 38L526 40L531 36L551 13L562 10L571 14L573 17L574 23L571 34L573 41L560 36L558 42L563 44L581 44L594 50L600 48L606 42L616 29L620 17L624 17L632 23L637 32L634 44L634 57L642 66L648 80L651 82L666 82L670 88L670 101L674 103L684 100L713 101L733 90L738 91L745 94L749 100L752 116L757 121L771 126L779 132L797 131L801 133L809 143L822 141L825 148L821 151L820 156L825 162L821 164L816 164L817 170L816 175L812 181L809 178L808 179L806 188L809 192L805 202L795 217L801 216L806 217L795 236L788 239L770 259L771 268L775 274L790 281L787 295L792 297L797 297L802 290L813 298L834 297L840 299L857 300L863 298L862 301L866 304L866 315L884 313L904 340L900 343L903 348L908 351L925 352L926 354L921 362L908 372L904 379L907 384L906 389L911 390L909 393L913 399L917 401L928 398L932 401L947 403L944 409L945 416L951 422L947 447L956 462L956 468L953 471L946 472L937 470L932 475L929 483L931 486L927 490L911 496L903 504L900 507L904 510L905 519L901 524L894 526L892 533L896 538L893 543L889 542L888 531L885 528L879 531L871 532L867 530L864 522L859 525L854 526L849 540L846 544L836 548L832 555L829 566L824 572L824 583L815 589L815 594L817 599L813 606L809 606L804 612L793 636L804 645L798 644L796 650L799 652L794 658L799 672L804 673L809 678L816 692L816 697L824 701L827 701L829 706L825 716L827 720L834 722L834 732L830 736L822 752L826 754L824 760L818 766L812 769L801 764L793 772L776 767L767 774L766 779L752 775L735 786L730 784L728 781L730 770L716 744L712 740L699 735L697 740L690 740L689 735L690 729L692 726L691 720L681 709L665 713L658 711L650 704L637 686L624 680L610 669L588 673L582 673L579 669L579 653L577 649L577 644L581 635L583 623L578 616L567 612L563 606L574 576L574 565L579 555L583 557L586 536L583 532L576 534L572 533L571 527L565 530L538 557L537 561L538 571L537 583L532 594L519 597L485 615L477 616L439 605L419 608L403 599L404 600L403 588L402 587L403 583L411 574L422 566L415 540L412 539L404 542L402 540L402 533L409 507L420 496L420 492L416 487L411 484L407 485L408 490L406 492L401 490L395 475L384 468L376 458L371 456L350 464L345 464L331 456L310 455L307 456L295 474L287 466L283 417L274 405L262 401L246 401L243 399L246 391L241 388L237 388L229 395L212 400L197 393L190 386L188 369L180 335L184 329L179 316L172 315L170 312L164 298L156 287L149 285L110 299L95 319L66 305L60 293L51 283L47 276L44 274L29 273L27 266L21 262L24 253L19 236L28 224L27 217L14 202z"/><path class="pays" d="M893 543L889 565L891 565L888 571L892 576L894 591L904 612L906 607L919 633L922 638L935 644L938 654L946 652L961 664L978 665L988 669L985 682L986 688L984 690L987 701L984 701L983 703L985 706L967 718L963 723L967 730L951 758L948 787L949 801L937 797L925 787L912 784L897 786L899 789L890 791L889 798L883 802L854 806L850 796L846 791L825 784L812 769L818 766L826 754L822 752L830 736L834 732L834 722L827 720L825 716L829 706L827 701L824 701L816 697L816 692L809 678L804 673L799 672L794 658L799 652L796 650L798 644L804 645L793 636L794 632L804 612L809 606L813 606L817 599L815 594L815 589L824 583L824 572L830 564L833 552L849 540L854 526L859 525L864 522L867 530L873 532L885 528L888 531L889 542z"/><g class="zo z-l"><circle class="ha" cx="757" cy="344" r="34"/><circle class="ha" cx="830" cy="361" r="20"/><path class="gr" d="M766 344h0M745 353h0M759 326h0M775 363h0M721 339h0M766 339h0M752 358h0M745 326h0M787 353h0M838 370h0M809 358h0M854 349h0M828 368h0M823 350h0M852 367h0M802 370h0M671 403h0M664 369h0M689 392h0M656 394h0M680 382h0M658 326h0M685 310h0M685 334h0M658 308h0M694 317h0M823 398h0M848 400h0M817 417h0M830 392h0M845 412h0M872 334h0M889 358h0M863 346h0M886 337h0M871 365h0M886 413h0M868 446h0M862 414h0M893 427h0M863 428h0"/><circle class="v3" cx="757" cy="344" r="6"/><circle class="v2" cx="830" cy="361" r="4.2"/><circle class="v1" cx="676" cy="388" r="2.6"/><circle class="v1" cx="680" cy="319" r="2.6"/><circle class="v1" cx="831" cy="402" r="2.6"/><circle class="v1" cx="873" cy="346" r="2.6"/><circle class="v1" cx="871" cy="424" r="2.6"/></g><g class="zo z-w"><circle class="ha" cx="584" cy="409" r="34"/><circle class="ha" cx="480" cy="430" r="34"/><circle class="ha" cx="359" cy="414" r="20"/><circle class="ha" cx="219" cy="355" r="20"/><circle class="ha" cx="416" cy="404" r="20"/><circle class="ha" cx="519" cy="312" r="20"/><circle class="ha" cx="819" cy="713" r="20"/><path class="gr" d="M593 409h0M572 418h0M586 391h0M602 428h0M548 404h0M593 404h0M579 423h0M572 391h0M614 418h0M488 439h0M459 427h0M504 418h0M471 457h0M476 424h0M495 434h0M459 437h0M493 408h0M491 458h0M354 429h0M347 395h0M390 423h0M346 418h0M368 399h0M367 435h0M351 410h0M197 362h0M233 333h0M222 364h0M203 347h0M245 351h0M199 376h0M218 344h0M391 392h0M426 403h0M406 415h0M414 385h0M439 421h0M404 404h0M430 394h0M516 285h0M530 320h0M497 312h0M540 296h0M518 320h0M509 301h0M543 315h0M466 347h0M448 380h0M442 348h0M473 361h0M443 362h0M535 335h0M499 336h0M516 316h0M522 350h0M496 327h0M829 730h0M791 704h0M829 710h0M811 726h0M812 694h0M846 726h0M806 715h0M717 662h0M718 633h0M733 656h0M706 654h0M739 635h0M773 593h0M799 584h0M795 603h0M777 578h0M805 590h0M683 488h0M716 502h0M686 513h0M703 495h0M712 512h0M596 478h0M606 500h0M569 484h0M607 482h0M589 504h0M726 615h0M704 640h0M706 613h0M729 628h0M687 629h0M769 765h0M740 761h0M757 746h0M755 777h0M739 753h0M641 690h0M621 663h0M656 666h0M628 675h0M633 655h0M307 353h0M313 329h0M335 360h0M300 345h0M331 333h0M156 301h0M193 288h0M173 311h0M162 288h0M201 305h0M374 350h0M399 367h0M373 372h0M395 346h0M394 374h0M495 563h0M499 582h0M471 563h0M502 567h0M484 583h0M517 510h0M494 529h0M502 507h0M517 521h0M481 517h0M464 579h0M422 574h0M457 562h0M450 588h0M441 566h0M644 494h0M633 468h0M661 475h0M623 489h0M643 464h0M534 377h0M544 358h0M556 388h0M530 370h0M558 364h0M715 451h0M749 444h0M727 461h0M723 441h0M752 460h0M835 465h0M868 488h0M829 484h0M853 464h0M846 488h0M684 510h0M675 538h0M655 519h0M699 524h0M663 537h0"/><circle class="v3" cx="584" cy="409" r="6"/><circle class="v3" cx="480" cy="430" r="6"/><circle class="v2" cx="359" cy="414" r="4.2"/><circle class="v2" cx="219" cy="355" r="4.2"/><circle class="v2" cx="416" cy="404" r="4.2"/><circle class="v2" cx="519" cy="312" r="4.2"/><circle class="v1" cx="451" cy="358" r="2.6"/><circle class="v1" cx="510" cy="331" r="2.6"/><circle class="v2" cx="819" cy="713" r="4.2"/><circle class="v1" cx="724" cy="651" r="2.6"/><circle class="v1" cx="794" cy="590" r="2.6"/><circle class="v1" cx="702" cy="502" r="2.6"/><circle class="v1" cx="595" cy="488" r="2.6"/><circle class="v1" cx="711" cy="622" r="2.6"/><circle class="v1" cx="749" cy="758" r="2.6"/><circle class="v1" cx="634" cy="669" r="2.6"/><circle class="v1" cx="315" cy="345" r="2.6"/><circle class="v1" cx="174" cy="301" r="2.6"/><circle class="v1" cx="388" cy="365" r="2.6"/><circle class="v1" cx="492" cy="570" r="2.6"/><circle class="v1" cx="504" cy="514" r="2.6"/><circle class="v1" cx="448" cy="571" r="2.6"/><circle class="v1" cx="642" cy="475" r="2.6"/><circle class="v1" cx="542" cy="372" r="2.6"/><circle class="v1" cx="730" cy="453" r="2.6"/><circle class="v1" cx="843" cy="480" r="2.6"/><circle class="v1" cx="672" cy="528" r="2.6"/></g><g class="zo z-b"><circle class="ha" cx="457" cy="261" r="52"/><path class="gr" d="M466 261h0M445 270h0M459 243h0M475 280h0M421 256h0M494 242h0M454 270h0M449 248h0M480 268h0M427 271h0M473 233h0"/><circle class="v4" cx="457" cy="261" r="9"/></g><g class="zo z-x"><circle class="ha" cx="896" cy="741" r="34"/><circle class="ha" cx="859" cy="785" r="20"/><path class="gr" d="M905 741h0M884 750h0M898 723h0M914 760h0M860 736h0M905 736h0M891 755h0M884 723h0M926 750h0M867 794h0M838 782h0M883 773h0M857 792h0M852 774h0M881 791h0M831 794h0M832 789h0M825 755h0M850 778h0M817 780h0M841 768h0M863 799h0M890 783h0M890 807h0M863 781h0M899 790h0M881 645h0M906 647h0M875 664h0M888 639h0M903 659h0M901 629h0M918 653h0M892 641h0M915 632h0M900 660h0M862 592h0M844 625h0M838 593h0M869 606h0M839 607h0M896 572h0M860 573h0M877 553h0M883 587h0M857 564h0M973 671h0M951 658h0M991 656h0M962 672h0M962 648h0M883 698h0M884 669h0M899 692h0M872 690h0M905 671h0M952 717h0M978 708h0M974 727h0M956 702h0M984 714h0M935 752h0M968 766h0M938 777h0M955 759h0M964 776h0"/><circle class="v3" cx="896" cy="741" r="6"/><circle class="v2" cx="859" cy="785" r="4.2"/><circle class="v1" cx="837" cy="774" r="2.6"/><circle class="v1" cx="885" cy="792" r="2.6"/><circle class="v1" cx="889" cy="649" r="2.6"/><circle class="v1" cx="902" cy="641" r="2.6"/><circle class="v1" cx="847" cy="603" r="2.6"/><circle class="v1" cx="871" cy="568" r="2.6"/><circle class="v1" cx="968" cy="663" r="2.6"/><circle class="v1" cx="890" cy="687" r="2.6"/><circle class="v1" cx="973" cy="714" r="2.6"/><circle class="v1" cx="954" cy="766" r="2.6"/></g><text class="nv z-l garde" x="771" y="332" text-anchor="start">Liège</text><text class="nv z-l" x="842" y="366" text-anchor="start">Verviers</text><text class="nv z-w garde" x="584" y="439" text-anchor="middle">Namur</text><text class="nv z-w" x="480" y="462" text-anchor="middle">Charleroi</text><text class="nv z-w" x="359" y="442" text-anchor="middle">Mons</text><text class="nv z-w" x="219" y="381" text-anchor="middle">Tournai</text><text class="nv z-w" x="806" y="719" text-anchor="end">Arlon</text><text class="nv z-w" x="713" y="656" text-anchor="end">Neufchâteau</text><text class="nv z-b garde" x="457" y="239" text-anchor="middle">Bruxelles</text><text class="nv z-x garde" x="920" y="715" text-anchor="middle">Luxembourg</text><text class="nv z-w" x="784" y="594" text-anchor="end">Bastogne</text></svg>
+  </div>
+</section>
+
+<section class="louis" id="louis">
+  <div class="in">
+    <img src="/img/louis.jpg" alt="Louis Van Holm, fondateur de Foundmark" width="240" height="240" loading="lazy">
     <div>
-      <a class="logo" href="/">Found<em style="color:var(--brass-hi)">mark</em></a>
-      <p>Référencement Google et IA pour PME en Wallonie, à Bruxelles et au Luxembourg. Fondé par Louis Van Holm.</p>
+      <blockquote><p>« Je m’appelle Louis. Je travaille seul : c’est moi qui fais votre audit, qui écris vos pages et qui décroche quand vous appelez. »</p></blockquote>
+      <p class="actions"><a class="bouton" href="tel:+32478034514">Appeler Louis</a><a class="bouton trait" href="https://www.linkedin.com/in/louis-van-holm-/" rel="me noopener">Mon LinkedIn</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="exemples" id="exemples">
+  <div class="in">
+    <h2 class="monte">Jugez sur pièce.</h2>
+    <p class="chapo monte">Trois articles écrits pour montrer la méthode. Ce ne sont pas des articles de clients.</p>
+    <div class="feuilles">
+      <a class="feuille n1" href="/exemples/toiture-wallonie-renopack-2027/">
+        <span class="rubrique">Couvreur, Wallonie</span>
+        <h3>Rénover sa toiture en Wallonie en 2027 : ce qui a changé avec la fin des primes</h3>
+        <p>Depuis le 1er octobre 2026, les primes à la rénovation poste par poste ont pris fin. Rénopack, Rénoprêt, audit logement, TVA à 6 % : ce qui change pour refaire un toit.</p>
+        
+        <span class="lire">Lire l’article</span>
+      </a>
+      <a class="feuille n2" href="/exemples/vendre-bruxelles-documents/">
+        <span class="rubrique">Agence immobilière, Bruxelles</span>
+        <h3>Vendre son logement à Bruxelles en 2027 : les documents à préparer dès maintenant</h3>
+        <p>PEB, attestation du sol, contrôle électrique, urbanisme, copropriété : la check-list du vendeur, et l’abattement qui intéresse l’acheteur.</p>
+        
+        <span class="lire">Lire l’article</span>
+      </a>
+      <a class="feuille n3" href="/exemples/klimabonus-luxembourg-isolation-fenetres/">
+        <span class="rubrique">Menuiserie et rénovation, Luxembourg</span>
+        <h3>Klimabonus 2026-2030 : isoler et changer ses fenêtres au Luxembourg, ce que l’État rembourse</h3>
+        <p>Montants par m², conditions techniques, accord de principe avant travaux et, dès 2027, l’aide déduite de la facture.</p>
+        
+        <span class="lire">Lire l’article</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="in">
+    <h2 class="monte">Vos questions.</h2>
+    <div class="questions">
+<details><summary>Qu’est-ce que le GEO ?</summary><p>C’est le référencement dans les assistants IA (ChatGPT, Perplexity, Gemini, aperçus IA de Google). Il repose sur des pages qui répondent clairement aux questions de vos clients, des données structurées, et des informations cohérentes sur votre fiche Google et dans les annuaires que ces outils lisent.</p></details>
+<details><summary>Combien coûte un accompagnement Foundmark ?</summary><p>Mini-audit : gratuit. Audit Google + IA : 290 € HTVA une fois, déduit du premier mois si vous continuez. Suivi : 190 € HTVA/mois (Essentiel) ou 390 € HTVA/mois (Complet), sans engagement, préavis d’un mois.</p></details>
+<details><summary>Garantissez-vous la première place sur Google ou une citation par ChatGPT ?</summary><p>Non, personne ne contrôle ces résultats. Je m’engage sur des livrables datés et une mesure chaque mois, sur les mêmes recherches et les mêmes questions.</p></details>
+<details><summary>Que contient le mini-audit gratuit ?</summary><p>Votre position sur Google et Maps pour votre métier et votre ville, quelques questions testées sur les IA, les concurrents devant vous et ce qui vous freine. Envoyez simplement l’adresse de votre site à contact@foundmark.be.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="in">
+    <h2 class="monte">Il est 8 h 05. On en parle ?</h2>
+    <p class="chapo monte">C’est gratuit. Envoyez-moi l’adresse de votre site, je vous dis où vous en êtes.</p>
+    <a class="numero" href="tel:+32478034514">+32 478 03 45 14</a>
+    <p class="actions"><a class="bouton encre" href="/mini-audit/">Demander mon mini-audit</a><a class="bouton trait" href="mailto:contact@foundmark.be">contact@foundmark.be</a></p>
+  </div>
+  <div class="matin" aria-hidden="true"><svg viewBox="-360 0 2780 760"><use href="#horizon"/><use href="#rue"/></svg></div>
+</section>
+</main>
+<footer class="pied">
+  <div class="in">
+    <div class="pied-marque">
+      <img src="/logo.svg" alt="Foundmark" width="136" height="32" loading="lazy">
+      <p>Référencement Google et IA pour les PME de Wallonie, de Bruxelles et du Luxembourg. Fondé par Louis Van Holm.</p>
     </div>
     <div>
       <h2>Pages</h2>
       <ul>
         <li><a href="/#offre">Offre et tarifs</a></li>
-        <li><a href="/exemples/">Exemples d'articles</a></li>
+        <li><a href="/exemples/">Exemples d’articles</a></li>
         <li><a href="/mini-audit/">Mini-audit gratuit</a></li>
       </ul>
     </div>
@@ -511,8 +413,9 @@
         <li>© 2026 Foundmark</li>
       </ul>
     </div>
+    <p class="pied-anim"><button type="button" class="anim" aria-pressed="true">Animations activées</button></p>
   </div>
 </footer>
-<div class="sticky-cta" aria-label="Contact rapide"><a class="btn line" href="tel:+32478034514">Appeler</a><a class="btn primary" href="/mini-audit/">Mini-audit gratuit</a></div>
+<div class="barre-tel"><a class="bouton trait" href="tel:+32478034514">Appeler</a><a class="bouton" href="/mini-audit/">Mini-audit gratuit</a></div>
 </body>
 </html>

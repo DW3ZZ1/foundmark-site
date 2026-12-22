@@ -15,12 +15,11 @@
 <meta property="og:url" content="https://foundmark.be/mini-audit/">
 <meta property="og:image" content="https://foundmark.be/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e2230">
+<meta name="theme-color" content="#0a1a30">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("fm-anim")==="non")document.documentElement.classList.add("calme")}catch(e){}</script>
 <script src="/main.js" defer></script>
 <script type="application/ld+json">
 {
@@ -120,79 +119,89 @@
 }
 </script>
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-<div class="progress" aria-hidden="true"><i></i></div>
-<header class="hero">
-  <div class="in">
-    <div class="nav">
-  <a class="logo" href="/" aria-label="Foundmark, accueil">Found<em>mark</em></a>
+<body class="page audit-page">
+<a class="passer" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <a class="logo" href="/"><img src="/logo.svg" alt="Foundmark, accueil" width="136" height="32"></a>
   <nav aria-label="Navigation principale">
-    <a href="/#offre">Offre</a>
-    <a href="/exemples/">Exemples d'articles</a>
+    <a class="court" href="/#offre">Tarifs</a>
+    <a class="court" href="/exemples/">Exemples</a>
     <a href="/#faq">Questions</a>
-    <a class="pill" href="/mini-audit/">Mini-audit gratuit</a>
+    <a class="nav-tel" href="tel:+32478034514">+32 478 03 45 14</a>
+    <a class="bouton petit" href="/mini-audit/">Mini-audit gratuit</a>
   </nav>
-</div>
-    <div class="page-hero narrow">
-      <p class="eyebrow">Gratuit, sans engagement</p>
-      <h1>Votre mini-audit <em>Google + IA</em>.</h1>
-      <p class="lead">Envoyez votre site, votre métier et votre ville. Je vous réponds personnellement avec ce qui vous fait perdre des clients sur Google et ChatGPT.</p>
-      <div class="cta"><a class="btn primary" href="mailto:contact@foundmark.be?subject=Mini-audit%20gratuit&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20recevoir%20un%20mini-audit%20gratuit.%0A%0ASite%20internet%20%3A%20%0AM%C3%A9tier%20%3A%20%0AVille%20ou%20zone%20%3A%20%0AT%C3%A9l%C3%A9phone%20%28facultatif%29%20%3A%20%0A%0AMerci%2C%0A">Demander par email</a><a class="btn line" href="tel:+32478034514">Appeler le +32 478 03 45 14</a></div>
-    </div>
-  </div>
 </header>
+<section class="tete">
+  <img class="tete-rue" src="/rue.svg" alt="" width="3800" height="760">
+  <div class="in">
+    <ol class="fil"><li><a href="/">Accueil</a></li><li aria-current="page">Mini-audit gratuit</li></ol>
+    
+    <h1>Votre <span class="nb">mini-audit</span> gratuit, sur Google et les IA.</h1>
+    <p class="chapo">Envoyez votre site, votre métier et votre ville. Je vous réponds moi-même avec ce qui ne va pas et ce qui peut se corriger vite.</p>
+    
+  </div>
+</section>
 <main id="contenu">
-  <section>
+  <section class="demande">
     <div class="in">
-      <div class="why-grid">
-        <div>
-          <div class="head reveal" style="margin-bottom:28px">
-            <p class="eyebrow">Ce que vous recevez</p>
-            <h2>Quatre réponses <em>concrètes</em>.</h2>
-          </div>
-          <ul class="checks">
-            <li><strong>Où vous apparaissez sur Google</strong><span>Votre position sur les recherches « métier + ville » que tapent vos clients, sur le site et dans Google Maps.</span></li>
-            <li><strong>Si les IA vous citent</strong><span>Quelques questions de vos clients posées à ChatGPT et aux assistants IA : êtes-vous cité, et qui l'est à votre place ?</span></li>
-            <li><strong>Qui passe devant vous</strong><span>Les concurrents les mieux placés, et ce qu'ils ont que votre site n'a pas encore.</span></li>
-            <li><strong>Ce qui vous freine</strong><span>Les points de votre site et de votre fiche Google qui pèsent sur votre visibilité, classés par importance.</span></li>
-          </ul>
-        </div>
-        <div class="mailbox">
-          <p class="eyebrow">Comment demander</p>
-          <p>Le plus simple : un email à <a href="mailto:contact@foundmark.be?subject=Mini-audit%20gratuit&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20recevoir%20un%20mini-audit%20gratuit.%0A%0ASite%20internet%20%3A%20%0AM%C3%A9tier%20%3A%20%0AVille%20ou%20zone%20%3A%20%0AT%C3%A9l%C3%A9phone%20%28facultatif%29%20%3A%20%0A%0AMerci%2C%0A"><strong>contact@foundmark.be</strong></a> avec ces informations.</p>
-          <pre>Site internet :
+      <div class="carte-demande">
+        <form class="demande-form" data-mail="contact@foundmark.be" action="mailto:contact@foundmark.be?subject=Mini-audit%20gratuit&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20recevoir%20un%20mini-audit%20gratuit.%0A%0ASite%20internet%20%3A%20%0AM%C3%A9tier%20%3A%20%0AVille%20ou%20zone%20%3A%20%0AT%C3%A9l%C3%A9phone%20%28facultatif%29%20%3A%20%0A%0AMerci%2C%0A" method="get">
+          <h2>Remplissez, l’email s’écrit tout seul.</h2>
+          <p><label for="d-site">Votre site internet</label><input id="d-site" name="site" type="text" inputmode="url" autocomplete="url" placeholder="Site web ou page Facebook"></p>
+          <p><label for="d-metier">Votre métier</label><input id="d-metier" name="metier" type="text" placeholder="Menuisier, comptable, fleuriste…"></p>
+          <p><label for="d-ville">Votre ville ou votre zone</label><input id="d-ville" name="ville" type="text" placeholder="Namur, Uccle, Esch-sur-Alzette…"></p>
+          <p><label for="d-tel">Votre téléphone (facultatif)</label><input id="d-tel" name="tel" type="tel" autocomplete="tel" placeholder="Si vous préférez que j'appelle"></p>
+          <p class="actions"><button class="bouton" type="submit">Ouvrir mon email</button><button class="bouton trait" type="button" data-copier>Copier le texte</button></p>
+          <p class="petit" role="status" data-etat></p>
+        </form>
+        <div class="demande-lettre">
+          <p>À : <a href="mailto:contact@foundmark.be?subject=Mini-audit%20gratuit&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20recevoir%20un%20mini-audit%20gratuit.%0A%0ASite%20internet%20%3A%20%0AM%C3%A9tier%20%3A%20%0AVille%20ou%20zone%20%3A%20%0AT%C3%A9l%C3%A9phone%20%28facultatif%29%20%3A%20%0A%0AMerci%2C%0A"><strong>contact@foundmark.be</strong></a></p>
+          <pre data-lettre>Bonjour,
+
+Je souhaite recevoir un mini-audit gratuit.
+
+Site internet :
 Métier :
 Ville ou zone :
-Téléphone (facultatif) :</pre>
+Téléphone (facultatif) :
+
+Merci,</pre>
           <p>Vous préférez en parler ? Appelez-moi au <a href="tel:+32478034514"><strong>+32 478 03 45 14</strong></a>.</p>
-          <p class="small">Vos coordonnées servent uniquement à vous répondre. Elles ne sont ni revendues ni ajoutées à une liste d'envoi.</p>
+          <p class="petit">Rien n’est enregistré sur ce site : l’email part de votre messagerie. Vos coordonnées servent uniquement à vous répondre. Elles ne sont ni revendues ni ajoutées à une liste d’envoi.</p>
         </div>
       </div>
     </div>
   </section>
-  <section class="paper">
-    <div class="in narrow">
-      <div class="head reveal">
-        <p class="eyebrow">Et ensuite ?</p>
-        <h2>Rien d'obligatoire.</h2>
-        <p class="sub">Le mini-audit est à vous. Pour aller plus loin : audit complet à 290 € HTVA (déduit du 1er mois de suivi), et premier article offert.</p>
-      </div>
-      <div class="cta" style="margin-top:0"><a class="btn ink" href="/#offre">Voir les formules</a><a class="btn ink" href="mailto:contact@foundmark.be?subject=Mini-audit%20gratuit&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20recevoir%20un%20mini-audit%20gratuit.%0A%0ASite%20internet%20%3A%20%0AM%C3%A9tier%20%3A%20%0AVille%20ou%20zone%20%3A%20%0AT%C3%A9l%C3%A9phone%20%28facultatif%29%20%3A%20%0A%0AMerci%2C%0A">Demander mon mini-audit</a></div>
+  <section class="recevez">
+    <div class="in">
+      <h2 class="monte">Ce que vous recevez.</h2>
+      <dl class="reponses">
+        <div><dt>Où vous apparaissez sur Google</dt><dd>Votre position sur les recherches « métier + ville » que tapent vos clients, avec votre site et dans Google Maps.</dd></div>
+        <div><dt>Si les IA vous citent</dt><dd>Quelques questions de vos clients posées à ChatGPT et aux autres assistants : êtes-vous cité, et qui l’est à votre place ?</dd></div>
+        <div><dt>Qui passe devant vous</dt><dd>Les concurrents les mieux placés, et ce qu’ils ont que votre site n’a pas encore.</dd></div>
+        <div><dt>Ce qui vous freine</dt><dd>Les points de votre site et de votre fiche Google qui pèsent sur votre visibilité, en commençant par ceux qui se corrigent vite.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="ensuite">
+    <div class="in">
+      <h2 class="monte">Et ensuite ? Rien d’obligatoire.</h2>
+      <p class="chapo">Le mini-audit est à vous. Pour aller plus loin, l’audit complet coûte 290 € HTVA, déduits du 1er mois si vous prenez un suivi.</p>
+      <p class="actions"><a class="bouton" href="/#offre">Voir les formules</a></p>
     </div>
   </section>
 </main>
-<footer>
+<footer class="pied">
   <div class="in">
-    <div>
-      <a class="logo" href="/">Found<em style="color:var(--brass-hi)">mark</em></a>
-      <p>Référencement Google et IA pour PME en Wallonie, à Bruxelles et au Luxembourg. Fondé par Louis Van Holm.</p>
+    <div class="pied-marque">
+      <img src="/logo.svg" alt="Foundmark" width="136" height="32" loading="lazy">
+      <p>Référencement Google et IA pour les PME de Wallonie, de Bruxelles et du Luxembourg. Fondé par Louis Van Holm.</p>
     </div>
     <div>
       <h2>Pages</h2>
       <ul>
         <li><a href="/#offre">Offre et tarifs</a></li>
-        <li><a href="/exemples/">Exemples d'articles</a></li>
+        <li><a href="/exemples/">Exemples d’articles</a></li>
         <li><a href="/mini-audit/">Mini-audit gratuit</a></li>
       </ul>
     </div>
@@ -214,8 +223,9 @@ Téléphone (facultatif) :</pre>
         <li>© 2026 Foundmark</li>
       </ul>
     </div>
+    <p class="pied-anim"><button type="button" class="anim" aria-pressed="true">Animations activées</button></p>
   </div>
 </footer>
-<div class="sticky-cta" aria-label="Contact rapide"><a class="btn line" href="tel:+32478034514">Appeler</a><a class="btn primary" href="/mini-audit/">Mini-audit gratuit</a></div>
+<div class="barre-tel"><a class="bouton trait" href="tel:+32478034514">Appeler</a><a class="bouton" href="/mini-audit/">Mini-audit gratuit</a></div>
 </body>
 </html>

@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Génère le site statique foundmark.be dans ../site à partir des gabarits ci-dessous."""
+"""Génère le site statique foundmark.be dans ../docs à partir des gabarits ci-dessous."""
 import html, json, pathlib, re, shutil, subprocess
+from urllib.parse import quote
+
+import dessins
+import rue
 
 SRC = pathlib.Path(__file__).parent
 OUT = SRC.parent / "docs"
 BASE = "https://foundmark.be"
-TODAY = "2026-12-15"
+TODAY = "2026-12-22"
+ARTICLES_DATE = "2026-12-15"
 EMAIL = "contact@foundmark.be"
 TEL_HREF = "+32478034514"
 TEL = "+32 478 03 45 14"
@@ -37,7 +42,7 @@ ORG = {
 ARTICLES = [
     {
         "slug": "toiture-wallonie-renopack-2027",
-        "sector": "Couvreur · Wallonie",
+        "sector": "Couvreur, Wallonie",
         "for": "une entreprise de toiture en Wallonie",
         "short": "Rénover sa toiture en Wallonie en 2027 : la fin des primes",
         "seo": "Toiture en Wallonie 2027 : Rénopack, Rénoprêt, fin des primes",
@@ -47,7 +52,7 @@ ARTICLES = [
     {
         "slug": "vendre-bruxelles-documents",
         "src": "immobilier-bxl-vendre-documents",
-        "sector": "Agence immobilière · Bruxelles",
+        "sector": "Agence immobilière, Bruxelles",
         "for": "une agence immobilière bruxelloise",
         "short": "Vendre à Bruxelles : les documents à préparer",
         "seo": "Vendre à Bruxelles en 2027 : les documents à préparer",
@@ -57,7 +62,7 @@ ARTICLES = [
     {
         "slug": "klimabonus-luxembourg-isolation-fenetres",
         "src": "renovation-menuiserie-lu-klimabonus",
-        "sector": "Menuiserie et rénovation · Luxembourg",
+        "sector": "Menuiserie et rénovation, Luxembourg",
         "for": "une entreprise de menuiserie et de rénovation au Luxembourg",
         "short": "Klimabonus 2026-2030 : ce que l'État rembourse",
         "seo": "Klimabonus 2026 : isolation et fenêtres au Luxembourg",
@@ -66,15 +71,14 @@ ARTICLES = [
     },
 ]
 
-FONTS_PRELOAD = ('<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>\n'
-                 '<link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>')
+POLICE_PRELOAD = '<link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>'
 
 
 def esc(s):
     return html.escape(s, quote=True)
 
 
-def head(title, desc, path, jsonld, og_type="website"):
+def head(title, desc, path, jsonld, og_type="website", corps="page"):
     url = BASE + path
     ld = json.dumps({"@context": "https://schema.org", "@graph": jsonld}, ensure_ascii=False, indent=1)
     return f"""<!doctype html>
@@ -94,37 +98,38 @@ def head(title, desc, path, jsonld, og_type="website"):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e2230">
+<meta name="theme-color" content="#0a1a30">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{FONTS_PRELOAD}
+{POLICE_PRELOAD}
 <link rel="stylesheet" href="/style.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");try{{if(localStorage.getItem("fm-anim")==="non")document.documentElement.classList.add("calme")}}catch(e){{}}</script>
 <script src="/main.js" defer></script>
 <script type="application/ld+json">
 {ld}
 </script>
 </head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-<div class="progress" aria-hidden="true"><i></i></div>
+<body class="{corps}">
+<a class="passer" href="#contenu">Aller au contenu</a>
 """
 
 
-NAV = f"""<div class="nav">
-  <a class="logo" href="/" aria-label="Foundmark, accueil">Found<em>mark</em></a>
+NAV = f"""<header class="haut">
+  <a class="logo" href="/"><img src="/logo.svg" alt="Foundmark, accueil" width="136" height="32"></a>
   <nav aria-label="Navigation principale">
-    <a href="/#offre">Offre</a>
-    <a href="/exemples/">Exemples d'articles</a>
+    <a class="court" href="/#offre">Tarifs</a>
+    <a class="court" href="/exemples/">Exemples</a>
     <a href="/#faq">Questions</a>
-    <a class="pill" href="/mini-audit/">Mini-audit gratuit</a>
+    <a class="nav-tel" href="tel:{TEL_HREF}">{TEL}</a>
+    <a class="bouton petit" href="/mini-audit/">Mini-audit gratuit</a>
   </nav>
-</div>"""
+</header>
+"""
 
-FOOTER = f"""<footer>
+FOOTER = f"""<footer class="pied">
   <div class="in">
-    <div>
-      <a class="logo" href="/">Found<em style="color:var(--brass-hi)">mark</em></a>
-      <p>Référencement Google et IA pour PME en Wallonie, à Bruxelles et au Luxembourg. Fondé par Louis Van Holm.</p>
+    <div class="pied-marque">
+      <img src="/logo.svg" alt="Foundmark" width="136" height="32" loading="lazy">
+      <p>Référencement Google et IA pour les PME de Wallonie, de Bruxelles et du Luxembourg. Fondé par Louis Van Holm.</p>
     </div>
     <div>
       <h2>Pages</h2>
@@ -152,11 +157,31 @@ FOOTER = f"""<footer>
         <li>© 2026 Foundmark</li>
       </ul>
     </div>
+    <p class="pied-anim"><button type="button" class="anim" aria-pressed="true">Animations activées</button></p>
   </div>
 </footer>
-<div class="sticky-cta" aria-label="Contact rapide"><a class="btn line" href="tel:{TEL_HREF}">Appeler</a><a class="btn primary" href="/mini-audit/">Mini-audit gratuit</a></div>
+<div class="barre-tel"><a class="bouton trait" href="tel:{TEL_HREF}">Appeler</a><a class="bouton" href="/mini-audit/">Mini-audit gratuit</a></div>
 </body>
 </html>
+"""
+
+
+def entete_page(titre, chapo="", fil=None, apres="", accroche=""):
+    """Haut des pages intérieures : la même rue, en bandeau."""
+    miettes = ""
+    if fil:
+        miettes = '<ol class="fil">' + "".join(
+            f'<li><a href="{p}">{esc(n)}</a></li>' if p else f'<li aria-current="page">{esc(n)}</li>' for n, p in fil) + "</ol>"
+    return NAV + f"""<section class="tete">
+  <img class="tete-rue" src="/rue.svg" alt="" width="3800" height="760">
+  <div class="in">
+    {miettes}
+    {f'<p class="metier">{accroche}</p>' if accroche else ''}
+    <h1>{re.sub(r"(mini-audit|[0-9]{4}-[0-9]{4})", r'<span class="nb">\1</span>', titre)}</h1>
+    {f'<p class="chapo">{chapo}</p>' if chapo else ''}
+    {apres}
+  </div>
+</section>
 """
 
 
@@ -166,8 +191,12 @@ def crumbs_ld(items):
 
 
 def typo(s):
-    """Espaces insécables avant : ? ! ; (typographie française), hors balises."""
-    return re.sub(r"(>[^<]*)", lambda m: re.sub(r" ([:?!;»€%])", "\u00a0\\1", m.group(1)).replace("« ", "«\u00a0"), s)
+    """Typographie française hors balises : espaces insécables avant : ? ! ; et apostrophes courbes."""
+    def texte(m):
+        t = m.group(1) if m.group(1).startswith("><") else m.group(1).replace("&#x27;", "'")
+        t = re.sub(r" ([:?!;»€%])", "\u00a0\\1", t).replace("« ", "«\u00a0")
+        return re.sub(r"(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ])", "’", t)
+    return re.sub(r"(>[^<]*)", texte, s)
 
 
 def write(path, content):
@@ -210,35 +239,26 @@ def article_page(a):
     a["title"] = title
     path = f"/exemples/{a['slug']}/"
     ld = [ORG, {"@type": "Article", "@id": BASE + path + "#article", "headline": title, "description": meta,
-                "inLanguage": "fr", "datePublished": TODAY, "dateModified": TODAY, "wordCount": words,
+                "inLanguage": "fr", "datePublished": ARTICLES_DATE, "dateModified": ARTICLES_DATE, "wordCount": words,
                 "author": {"@type": "Person", "@id": f"{BASE}/#louis", "name": "Louis Van Holm", "worksFor": {"@id": f"{BASE}/#org"}},
                 "publisher": {"@id": f"{BASE}/#org"}, "mainEntityOfPage": BASE + path, "image": f"{BASE}/og.png"},
           crumbs_ld([("Accueil", "/"), ("Exemples d'articles", "/exemples/"), (a["short"], path)])]
-    page = head(f"{a['seo']} | Foundmark", meta, path, ld, "article") + f"""<header class="hero">
+    page = head(f"{a['seo']} | Foundmark", meta, path, ld, "article", "page article-page") + entete_page(
+        esc(title), fil=[("Accueil", "/"), ("Exemples d'articles", "/exemples/"), (a["sector"], None)],
+        apres=f'<p class="signature">Par Louis Van Holm, Foundmark. Informations vérifiées le 3 décembre 2026. Environ {round(words, -2):,} mots.</p>') + f"""<main id="contenu">
   <div class="in">
-    {NAV}
-    <div class="page-hero narrow">
-      <ol class="crumbs"><li><a href="/">Accueil</a></li><li><a href="/exemples/">Exemples d'articles</a></li><li aria-current="page">{esc(a['sector'])}</li></ol>
-      <p class="eyebrow" style="margin-top:28px">Exemple d'article · {esc(a['sector'])}</p>
-      <h1>{esc(title)}</h1>
-      <p class="byline">Par Louis Van Holm, Foundmark · Informations vérifiées le 3 décembre 2026 · Environ {round(words, -2):,} mots</p>
-    </div>
-  </div>
-</header>
-<main id="contenu">
-  <div class="in narrow" style="padding-bottom:96px">
     <article class="article">
-      <p class="callout"><strong>Exemple de travail.</strong> J'ai rédigé cet article pour montrer ce que j'écris pour {esc(a['for'])}. Il n'a été publié chez aucun client. Recherche Google visée : <strong>{esc(a['query'])}</strong>. Il s'agit d'une information générale, à jour à la date indiquée : vérifiez votre situation auprès des sources officielles citées en bas de page.</p>
+      <p class="encadre"><strong>Exemple de travail.</strong> J'ai rédigé cet article pour montrer ce que j'écris pour {esc(a['for'])}. Il n'a été publié chez aucun client. Recherche Google visée : <strong>{esc(a['query'])}</strong>. Il s'agit d'une information générale, à jour à la date indiquée : vérifiez votre situation auprès des sources officielles citées en bas de page.</p>
 {bh}
       <div class="sources">
 {sh}
       </div>
-      <div class="endcta">
-        <strong style="font-size:1.15rem">Le même travail pour votre entreprise ?</strong>
-        <p>Envoyez l'adresse de votre site : je vous dis gratuitement où vous apparaissez sur Google et dans ChatGPT pour votre métier et votre ville, et quels sujets vous feraient gagner des visites.</p>
-        <a class="btn primary" href="/mini-audit/">Demander mon mini-audit gratuit</a>
-      </div>
     </article>
+    <div class="suite">
+      <h2>Le même travail pour votre entreprise ?</h2>
+      <p>Envoyez l'adresse de votre site : je vous dis gratuitement où vous apparaissez sur Google et dans ChatGPT pour votre métier et votre ville, et quels sujets vous feraient gagner des visites.</p>
+      <p class="actions"><a class="bouton" href="/mini-audit/">Demander mon mini-audit gratuit</a></p>
+    </div>
   </div>
 </main>
 """ + FOOTER
@@ -246,23 +266,17 @@ def article_page(a):
 
 
 # ---------- Liste des exemples ----------
-def excerpt_cards(level="h3", short=False):
+def feuilles(niveau="h3", longues=False):
+    """Les articles d'exemple, présentés comme des feuilles imprimées."""
     out = []
-    for a in ARTICLES:
-        if short:
-            out.append(f"""<a class="excerpt reveal" href="/exemples/{a['slug']}/">
-          <p class="pt">{esc(a['sector'])}</p>
-          <{level}>{esc(a['title'])}</{level}>
-          <span class="more">Lire →</span>
-        </a>""")
-            continue
-        out.append(f"""<a class="excerpt reveal" href="/exemples/{a['slug']}/">
-          <p class="pt">{esc(a['sector'])}</p>
-          <{level}>{esc(a['title'])}</{level}>
-          <p>{esc(a['teaser'])}</p>
-          <p class="pt" style="color:var(--muted);font-weight:400;letter-spacing:.04em;text-transform:none;font-size:.82rem">Recherche visée : <b>{esc(a['query'])}</b></p>
-          <span class="more">Lire l'article →</span>
-        </a>""")
+    for i, a in enumerate(ARTICLES, 1):
+        out.append(f"""      <a class="feuille n{i}" href="/exemples/{a['slug']}/">
+        <span class="rubrique">{esc(a['sector'])}</span>
+        <{niveau}>{esc(a['title'])}</{niveau}>
+        <p>{esc(a['teaser'])}</p>
+        {f'<p class="visee">Recherche visée : <b>{esc(a["query"])}</b></p>' if longues else ''}
+        <span class="lire">Lire l'article</span>
+      </a>""")
     return "\n".join(out)
 
 
@@ -273,23 +287,17 @@ def examples_page():
                 "isPartOf": {"@id": f"{BASE}/#site"},
                 "hasPart": [{"@id": f"{BASE}/exemples/{a['slug']}/#article"} for a in ARTICLES]},
           crumbs_ld([("Accueil", "/"), ("Exemples d'articles", path)])]
-    page = head("Exemples d'articles pour PME | Foundmark", desc, path, ld) + f"""<header class="hero">
-  <div class="in">
-    {NAV}
-    <div class="page-hero narrow">
-      <p class="eyebrow">Exemples d'articles</p>
-      <h1>Ce que vous <em>recevriez</em>.</h1>
-      <p class="lead">Trois articles écrits pour montrer le ton et la méthode, un par type d'entreprise. Chacun vise une recherche précise que tapent vos clients, répond à leur question avec des sources officielles, et se termine par un appel à l'action vers l'entreprise.</p>
-    </div>
-  </div>
-</header>
-<main id="contenu">
-  <section>
+    page = head("Exemples d'articles pour PME | Foundmark", desc, path, ld) + entete_page(
+        "Ce que vous recevriez.",
+        "Trois articles écrits pour montrer le ton et la méthode, un par type d'entreprise. Chacun vise une recherche précise que tapent vos clients, y répond avec des sources officielles et se termine par un contact vers l'entreprise.",
+        fil=[("Accueil", "/"), ("Exemples d'articles", None)]) + f"""<main id="contenu">
+  <section class="exemples">
     <div class="in">
-      <div class="cards">
-{excerpt_cards("h2")}
+      <div class="feuilles">
+{feuilles("h2", True)}
       </div>
-      <p class="small" style="margin-top:32px">Ces articles n'ont été publiés chez aucun client. Ils sont à jour au 3 décembre 2026 ; les règles qu'ils décrivent peuvent évoluer.</p>
+      <p class="petit">Ces articles n'ont été publiés chez aucun client. Ils sont à jour au 3 décembre 2026 ; les règles qu'ils décrivent peuvent évoluer.</p>
+      <p class="actions"><a class="bouton" href="/mini-audit/">Recevoir mon mini-audit gratuit</a></p>
     </div>
   </section>
 </main>
@@ -301,62 +309,62 @@ def examples_page():
 def audit_page():
     path = "/mini-audit/"
     desc = "Mini-audit gratuit : où votre entreprise apparaît sur Google et dans ChatGPT pour votre métier et votre ville, qui passe devant vous et ce qui vous freine."
-    subject = "Mini-audit gratuit"
     body = "Bonjour,\n\nJe souhaite recevoir un mini-audit gratuit.\n\nSite internet : \nMétier : \nVille ou zone : \nTéléphone (facultatif) : \n\nMerci,\n"
-    from urllib.parse import quote
-    mailto = f"mailto:{EMAIL}?subject={quote(subject)}&body={quote(body)}"
+    mailto = f"mailto:{EMAIL}?subject={quote('Mini-audit gratuit')}&body={quote(body)}"
     ld = [ORG, {"@type": "Service", "@id": BASE + path + "#service", "name": "Mini-audit gratuit Google + IA",
                 "provider": {"@id": f"{BASE}/#org"}, "description": desc, "areaServed": ORG["areaServed"],
                 "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}},
           crumbs_ld([("Accueil", "/"), ("Mini-audit gratuit", path)])]
-    page = head("Mini-audit gratuit Google et IA | Foundmark", desc, path, ld) + f"""<header class="hero">
-  <div class="in">
-    {NAV}
-    <div class="page-hero narrow">
-      <p class="eyebrow">Gratuit, sans engagement</p>
-      <h1>Votre mini-audit <em>Google + IA</em>.</h1>
-      <p class="lead">Envoyez votre site, votre métier et votre ville. Je vous réponds personnellement avec ce qui vous fait perdre des clients sur Google et ChatGPT.</p>
-      <div class="cta"><a class="btn primary" href="{esc(mailto)}">Demander par email</a><a class="btn line" href="tel:{TEL_HREF}">Appeler le {TEL}</a></div>
-    </div>
-  </div>
-</header>
-<main id="contenu">
-  <section>
+    page = head("Mini-audit gratuit Google et IA | Foundmark", desc, path, ld, corps="page audit-page") + entete_page(
+        "Votre mini-audit gratuit, sur Google et les IA.",
+        "Envoyez votre site, votre métier et votre ville. Je vous réponds moi-même avec ce qui ne va pas et ce qui peut se corriger vite.",
+        fil=[("Accueil", "/"), ("Mini-audit gratuit", None)]) + f"""<main id="contenu">
+  <section class="demande">
     <div class="in">
-      <div class="why-grid">
-        <div>
-          <div class="head reveal" style="margin-bottom:28px">
-            <p class="eyebrow">Ce que vous recevez</p>
-            <h2>Quatre réponses <em>concrètes</em>.</h2>
-          </div>
-          <ul class="checks">
-            <li><strong>Où vous apparaissez sur Google</strong><span>Votre position sur les recherches « métier + ville » que tapent vos clients, sur le site et dans Google Maps.</span></li>
-            <li><strong>Si les IA vous citent</strong><span>Quelques questions de vos clients posées à ChatGPT et aux assistants IA : êtes-vous cité, et qui l'est à votre place ?</span></li>
-            <li><strong>Qui passe devant vous</strong><span>Les concurrents les mieux placés, et ce qu'ils ont que votre site n'a pas encore.</span></li>
-            <li><strong>Ce qui vous freine</strong><span>Les points de votre site et de votre fiche Google qui pèsent sur votre visibilité, classés par importance.</span></li>
-          </ul>
-        </div>
-        <div class="mailbox">
-          <p class="eyebrow">Comment demander</p>
-          <p>Le plus simple : un email à <a href="{esc(mailto)}"><strong>{EMAIL}</strong></a> avec ces informations.</p>
-          <pre>Site internet :
+      <div class="carte-demande">
+        <form class="demande-form" data-mail="{EMAIL}" action="{esc(mailto)}" method="get">
+          <h2>Remplissez, l'email s'écrit tout seul.</h2>
+          <p><label for="d-site">Votre site internet</label><input id="d-site" name="site" type="text" inputmode="url" autocomplete="url" placeholder="Site web ou page Facebook"></p>
+          <p><label for="d-metier">Votre métier</label><input id="d-metier" name="metier" type="text" placeholder="Menuisier, comptable, fleuriste…"></p>
+          <p><label for="d-ville">Votre ville ou votre zone</label><input id="d-ville" name="ville" type="text" placeholder="Namur, Uccle, Esch-sur-Alzette…"></p>
+          <p><label for="d-tel">Votre téléphone (facultatif)</label><input id="d-tel" name="tel" type="tel" autocomplete="tel" placeholder="Si vous préférez que j'appelle"></p>
+          <p class="actions"><button class="bouton" type="submit">Ouvrir mon email</button><button class="bouton trait" type="button" data-copier>Copier le texte</button></p>
+          <p class="petit" role="status" data-etat></p>
+        </form>
+        <div class="demande-lettre">
+          <p>À : <a href="{esc(mailto)}"><strong>{EMAIL}</strong></a></p>
+          <pre data-lettre>Bonjour,
+
+Je souhaite recevoir un mini-audit gratuit.
+
+Site internet :
 Métier :
 Ville ou zone :
-Téléphone (facultatif) :</pre>
+Téléphone (facultatif) :
+
+Merci,</pre>
           <p>Vous préférez en parler ? Appelez-moi au <a href="tel:{TEL_HREF}"><strong>{TEL}</strong></a>.</p>
-          <p class="small">Vos coordonnées servent uniquement à vous répondre. Elles ne sont ni revendues ni ajoutées à une liste d'envoi.</p>
+          <p class="petit">Rien n'est enregistré sur ce site : l'email part de votre messagerie. Vos coordonnées servent uniquement à vous répondre. Elles ne sont ni revendues ni ajoutées à une liste d'envoi.</p>
         </div>
       </div>
     </div>
   </section>
-  <section class="paper">
-    <div class="in narrow">
-      <div class="head reveal">
-        <p class="eyebrow">Et ensuite ?</p>
-        <h2>Rien d'obligatoire.</h2>
-        <p class="sub">Le mini-audit est à vous. Pour aller plus loin : audit complet à 290 € HTVA (déduit du 1er mois de suivi), et premier article offert.</p>
-      </div>
-      <div class="cta" style="margin-top:0"><a class="btn ink" href="/#offre">Voir les formules</a><a class="btn ink" href="{esc(mailto)}">Demander mon mini-audit</a></div>
+  <section class="recevez">
+    <div class="in">
+      <h2 class="monte">Ce que vous recevez.</h2>
+      <dl class="reponses">
+        <div><dt>Où vous apparaissez sur Google</dt><dd>Votre position sur les recherches « métier + ville » que tapent vos clients, avec votre site et dans Google Maps.</dd></div>
+        <div><dt>Si les IA vous citent</dt><dd>Quelques questions de vos clients posées à ChatGPT et aux autres assistants : êtes-vous cité, et qui l'est à votre place ?</dd></div>
+        <div><dt>Qui passe devant vous</dt><dd>Les concurrents les mieux placés, et ce qu'ils ont que votre site n'a pas encore.</dd></div>
+        <div><dt>Ce qui vous freine</dt><dd>Les points de votre site et de votre fiche Google qui pèsent sur votre visibilité, en commençant par ceux qui se corrigent vite.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="ensuite">
+    <div class="in">
+      <h2 class="monte">Et ensuite ? Rien d'obligatoire.</h2>
+      <p class="chapo">Le mini-audit est à vous. Pour aller plus loin, l'audit complet coûte 290 € HTVA, déduits du 1er mois si vous prenez un suivi.</p>
+      <p class="actions"><a class="bouton" href="/#offre">Voir les formules</a></p>
     </div>
   </section>
 </main>
@@ -378,9 +386,66 @@ FAQ = [
 
 
 def order_link(formule):
-    from urllib.parse import quote
     body = f"Bonjour Louis,\n\nLa formule {formule} m'intéresse.\n\nSite internet : \nMétier : \nVille : \nTéléphone : \n\nMerci,\n"
     return f"mailto:{EMAIL}?subject={quote('Foundmark : ' + formule)}&body={quote(body)}"
+
+
+NOM = '<span class="nom">Votre entreprise</span>'
+LOUPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>'
+
+
+def ecrans():
+    """Les quatre écrans du téléphone. Purement décoratif : le texte utile est dans .etapes."""
+    autres = [("Un annuaire", "Les 10 meilleurs pros de votre ville"), ("Un concurrent", "Votre métier, dans votre ville"),
+              ("Un comparateur", "Recevez 3 devis en 2 minutes"), ("Un autre concurrent", "Contactez-nous")]
+    lignes = "".join(f'<div class="res r{i}"><b>{n}</b><strong>{t}</strong><i></i><i></i></div>' for i, (n, t) in enumerate(autres))
+    reponse = "Oui, il y en a plusieurs. @ explique clairement ce qu'elle fait, ses prix et sa zone. Ses clients en parlent bien.".split(" ")
+    mots = " ".join(f'<span class="mot">{NOM}</span>' if m == "@" else f'<span class="mot">{m}</span>' for m in reponse)
+    return f"""<div class="ecran">
+        <div class="etat"><span>18:42</span><svg viewBox="0 0 58 14"><path d="M0 14v-4h3v4zM5 14V7h3v7zM10 14V4h3v10zM15 14V0h3v14z"/><rect x="31" y="1.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="33.5" y="4" width="13" height="6" rx="1.2"/><path d="M55 5v4q2-.6 2-2t-2-2z"/></svg></div>
+        <div class="champ">{LOUPE}<span>votre métier à votre ville</span></div>
+        <div class="vue v1"><p class="onglets"><b>Tout</b><span>Plans</span><span>Images</span><span>Avis</span></p>
+          <div class="liste">{lignes}<div class="res moi"><b>{NOM}</b><strong>Votre métier à votre ville</strong><em>Services, prix, délais et photos de vos réalisations.</em></div></div></div>
+        <div class="vue v2">{dessins.quartier()}{dessins.goutte("g1")}{dessins.goutte("g2")}{dessins.goutte("g3")}{dessins.goutte("moi")}
+          <div class="fiche"><svg class="soir" viewBox="1066 400 308 244" preserveAspectRatio="xMidYMid slice"><use href="#b5"/></svg><div><b>{NOM}</b><span class="ouvert">Ouvert</span><p><i>Appeler</i><i>Itinéraire</i></p></div></div></div>
+        <div class="vue v3"><p class="ia">Assistant IA</p><p class="moi-dit">Tu connais quelqu'un de bien pour ça, près de chez moi&nbsp;?</p><p class="ia-dit">{mots}</p><p class="puces"><span>votre site</span><span>votre fiche Google</span></p><p class="saisie">Poser une question</p></div>
+        <div class="vue v4"><svg class="devanture soir" viewBox="1060 150 320 494" preserveAspectRatio="xMidYMax slice"><use href="#b5"/></svg>
+          <div class="fiche-site"><b>{NOM}</b><p>Votre métier à votre ville</p><span class="appeler">Appeler</span><i></i><i></i></div>
+          <div class="appel"><span class="rond">{dessins.goutte("moi")}</span><b>{NOM}</b><p>Appel en cours <span class="chrono">00:01</span></p><span class="raccrocher"></span></div></div>
+      </div>"""
+
+
+ETAPES = [
+    ("Il tape son besoin sur Google.", "J'écris les pages qui répondent à ce qu'il cherche, avec votre métier et votre ville."),
+    ("Il regarde le plan.", "Je complète votre fiche Google et je réponds aux avis que vous recevez."),
+    ("Il demande à ChatGPT.", "Chaque mois, je pose les questions de vos clients aux IA. Vous voyez si elles vous citent, et ce qui manque pour que ça arrive."),
+    ("Il ouvre votre site, et il appelle.", "Je corrige ce qui le ferait repartir, comme une page trop lente ou un numéro introuvable."),
+]
+
+FORMULES = [
+    ("Audit Google + IA", "290 €", "HTVA, une fois", [
+        "Vos positions et les recherches faciles à gagner",
+        "Votre fiche Google face aux 3 premiers",
+        "20 questions de vos clients testées sur ChatGPT, Perplexity et Gemini",
+        "Un plan d'actions classé par impact, et 30 minutes au téléphone"],
+     "Livré en 5 jours ouvrés. Déduit du 1er mois si vous continuez.", "Commander l'audit"),
+    ("Essentiel", "190 €", "HTVA par mois", [
+        "1 page ou article par mois",
+        "Fiche Google : 4 publications, avis répondus sous 48 h",
+        "Test sur les IA : 10 questions",
+        "Rapport d'une page"],
+     "Pour démarrer sans gros budget.", "Choisir Essentiel"),
+    ("Complet", "390 €", "HTVA par mois", [
+        "2 pages ou articles par mois",
+        "Corrections du site chaque mois",
+        "Fiche Google suivie, annuaires mis en cohérence",
+        "Test sur les IA : 20 questions, et suivi des positions",
+        "Rapport et appel de 15 minutes chaque mois"],
+     "Pour gagner des places dans votre ville.", "Choisir Complet"),
+]
+
+METHODE = [("On s'appelle", "30 minutes sur votre métier."), ("Je propose les sujets", "Vous dites oui ou non."),
+           ("Vous relisez", "Vous gardez le dernier mot."), ("On mesure", "Rapport d'une page.")]
 
 
 def home_page():
@@ -402,275 +467,135 @@ def home_page():
           {"@type": "FAQPage", "@id": f"{BASE}/#faq", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in FAQ]}]
     faq_html = "\n".join(f"<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>" for q, r in FAQ)
-    page = head("Référencement Google et IA pour PME à Liège et Bruxelles | Foundmark", desc, path, ld) + f"""<header class="hero">
+    etapes = "\n".join(f'      <div class="etape" data-e="{i}"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for i, (t, d) in enumerate(ETAPES, 1))
+    echoppes = "\n".join(f"""      <article class="echoppe c{i}">
+        <h3>{esc(n)}</h3>
+        <div class="toile" aria-hidden="true"></div>
+        <div class="vitre">
+          <p class="prix"><strong>{esc(p)}</strong> <span>{esc(u)}</span></p>
+          <ul>{"".join(f"<li>{esc(x)}</li>" for x in li)}</ul>
+          <p class="fin">{esc(note)}</p>
+          <a class="bouton encre" href="{esc(order_link(n))}">{esc(b)}</a>
+          <div class="volet" aria-hidden="true"></div>
+        </div>
+      </article>""" for i, (n, p, u, li, note, b) in enumerate(FORMULES, 1))
+    methode = "\n".join(f"        <li><h3>{esc(t)}</h3><p>{esc(d)}</p></li>" for t, d in METHODE)
+    page = head("Référencement Google et IA pour PME à Liège et Bruxelles | Foundmark", desc, path, ld, corps="accueil") + NAV + f"""<main id="contenu">
+<section class="scene" id="haut" aria-labelledby="titre">
+  <div class="cadre">
+    <div class="ciel" aria-hidden="true"><i class="nuit"></i><i class="etoiles"></i>{rue.nuages()}</div>
+    <div class="plateau" aria-hidden="true"><svg class="rue soir" viewBox="-360 0 2780 760"><g id="horizon" class="rue">{rue.horizon()}</g><g class="rallonge"><use href="#rue" x="-2980"/><use href="#rue" x="2980"/></g>{rue.rue(ids=True)}{rue.epingle()}</svg></div>
+    <i class="voile" aria-hidden="true"></i>
+    <div class="ouverture">
+      <p class="metier">Référencement Google et IA pour les PME de Wallonie, de Bruxelles et du Luxembourg.</p>
+      <h1 id="titre">Vos clients vous&nbsp;cherchent. <span>Qu'ils vous trouvent.</span></h1>
+      <p class="chapo">Sur Google et sur ChatGPT, ils tombent souvent sur vos concurrents.</p>
+      <p class="actions"><a class="bouton" href="/mini-audit/">Mon mini-audit gratuit</a><a class="bouton trait" href="tel:{TEL_HREF}">Appeler<span class="large">Louis</span></a></p>
+    </div>
+    <div class="requete" aria-hidden="true">{LOUPE}<span class="tape">votre métier à votre ville</span><i></i></div>
+    <form class="peindre" autocomplete="off"><button type="button" aria-expanded="false" aria-controls="peindre-champ">Mettez votre nom</button><span id="peindre-champ"><label for="nom-pro">Le nom de votre entreprise</label><input id="nom-pro" type="text" maxlength="34" placeholder="Votre entreprise"><button type="submit">Voir</button></span></form>
+    <div class="telephone" aria-hidden="true"><div class="tel-in">{dessins.main_derriere()}<div class="coque">{ecrans()}</div>{dessins.main_devant()}</div></div>
+    <div class="etapes">
+      <h2 class="etape" data-e="0">Il est 18 h 42. Quelqu'un a besoin de vous.</h2>
+{etapes}
+      <p class="note">Exemple d'objectif, pas une promesse de résultat.</p>
+    </div>
+    <p class="allo" aria-hidden="true">Allô ?</p>
+    <div class="photo" aria-hidden="true"><i></i><img alt="" data-src="/img/couillon-facade.webp" width="1600" height="1200"></div>
+    <i class="lueur" aria-hidden="true"></i>
+  </div>
+</section>
+
+<section class="preuve" id="client">
   <div class="in">
-    {NAV}
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow">Référencement Google et IA pour PME · Liège, Bruxelles, Luxembourg</p>
-        <h1 class="h1-grad">Vos clients vous cherchent. <em>Qu'ils vous trouvent.</em></h1>
-        <p class="lead">Ils tapent « votre métier + votre ville » sur Google ou ChatGPT. Aujourd'hui, ils tombent souvent sur vos concurrents.</p>
-        <div class="cta">
-          <a class="btn primary" href="/mini-audit/">Mon mini-audit gratuit</a>
-          <a class="btn line" href="tel:{TEL_HREF}">Appeler Louis</a>
-        </div>
-        <ul class="trust"><li>Gratuit</li><li>Sans engagement</li><li>Réponse personnelle</li></ul>
-        <ul class="cities" aria-label="Zones couvertes"><li><a href="/referencement-liege/">Liège</a></li><li><a href="/referencement-wallonie/">Wallonie</a></li><li><a href="/referencement-bruxelles/">Bruxelles</a></li><li><a href="/referencement-luxembourg/">Luxembourg</a></li></ul>
-      </div>
-      <div class="demo" aria-hidden="true">
-        <div class="glow g1"></div><div class="glow g2"></div>
-        <div class="win serp">
-          <div class="bar"><span></span><span></span><span></span></div>
-          <div class="q"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="typed">couvreur liège</span></div>
-          <div class="res r1"><i class="fav"></i><div><b class="mine">Votre entreprise · Toiture à Liège</b><small>Rénover sa toiture en 2027 : Rénopack ou Rénoprêt ?</small></div><em class="badge">Votre page</em></div>
-          <div class="res r2"><i class="fav"></i><div><b></b><small></small></div></div>
-          <div class="res r3"><i class="fav"></i><div><b></b><small></small></div></div>
-        </div>
-        <div class="win ai">
-          <p class="who"><span class="spark">✦</span> Assistant IA</p>
-          <p class="ans">Pour refaire une toiture à Liège, plusieurs couvreurs expliquent clairement les nouvelles aides 2027, dont <mark>Votre entreprise</mark>…<span class="cite">1</span></p>
-        </div>
-        <p class="demo-cap">Illustration : l'objectif visé, pas une promesse de résultat</p>
-      </div>
+    <div class="parole">
+      <h2>Mon premier client, c'est Au Couillon, à Neufchâteau.</h2>
+      <blockquote><p>« On n'avait pas de site, juste une page Facebook. Louis a analysé notre référencement, nous a montré ce qui n'allait pas et a créé notre site. »</p></blockquote>
+      <p class="qui">Le patron d'Au Couillon, brasserie à Neufchâteau</p>
+      <p class="fait">Le site tient sur une page : les plats, les horaires en direct et un bouton pour réserver. Il est prêt, il n'est pas encore en ligne.</p>
+      <p class="actions"><a class="bouton" href="/mini-audit/">Et vous, vous en êtes où ?</a></p>
+    </div>
+    <figure class="demo"><div class="coque"><video muted loop playsinline preload="none" poster="/img/couillon-affiche.webp" width="390" height="844" aria-label="Le site créé pour Au Couillon, filmé sur un téléphone"><source src="/img/couillon-site.mp4" type="video/mp4"></video></div><figcaption>Le site d'Au Couillon, sur téléphone.</figcaption></figure>
+  </div>
+</section>
+
+<section class="tarifs" id="offre">
+  <div class="in">
+    <h2 class="monte">Des prix clairs, sans engagement.</h2>
+    <p class="chapo monte">Commencez par le mini-audit gratuit : vous voyez ce qui ne va pas sur votre site avant de payer quoi que ce soit.</p>
+    <div class="echoppes">
+{echoppes}
+    </div>
+    <div class="mentions">
+      <p><strong>-30 % pendant 3 mois</strong> pour mes 3 premiers clients. En échange, je raconte notre travail sur ce site.</p>
+      <p><strong>Je ne promets pas la 1re place.</strong> Personne ne peut. Je promets du travail livré et mesuré chaque mois.</p>
     </div>
   </div>
-</header>
-<div class="marquee" aria-hidden="true"><div class="track-m"><span>Couvreurs</span><span>Agences immobilières</span><span>Menuisiers</span><span>Fiduciaires</span><span>Avocats</span><span>Géomètres</span><span>Paysagistes</span><span>Architectes</span><span>Liège</span><span>Bruxelles</span><span>Namur</span><span>Luxembourg</span><span>Charleroi</span><span>Verviers</span><span>Couvreurs</span><span>Agences immobilières</span><span>Menuisiers</span><span>Fiduciaires</span><span>Avocats</span><span>Géomètres</span><span>Paysagistes</span><span>Architectes</span><span>Liège</span><span>Bruxelles</span><span>Namur</span><span>Luxembourg</span><span>Charleroi</span><span>Verviers</span></div></div>
+</section>
 
-<main id="contenu">
-  <section id="apport">
-    <div class="in">
-      <div class="head reveal">
-        <p class="eyebrow">Ce que je fais pour vous</p>
-        <h2>Quatre choses, <em>concrètement</em>.</h2>
-      </div>
-      <div class="visuals">
-        <div class="vcard reveal">
-          <div class="vis vis-google" aria-hidden="true">
-            <div class="vq"><i></i>couvreur liège</div>
-            <div class="vr"><b></b><s></s></div>
-            <div class="vr me"><b>Votre entreprise</b><s></s></div>
-            <div class="vr"><b></b><s></s></div>
-          </div>
-          <h3>Vous faire sortir sur Google</h3>
-          <p>Des pages sur ce que vos clients cherchent.</p>
-        </div>
-        <div class="vcard reveal">
-          <div class="vis vis-maps" aria-hidden="true">
-            <span class="pin"></span><span class="pin p2"></span><span class="pin me"></span>
-            <div class="mcard"><b>Votre entreprise</b><span class="stars">★★★★★</span><small>Ouvert · Appeler</small></div>
-          </div>
-          <h3>Une fiche Google qui fait appeler</h3>
-          <p>Photos, posts, avis répondus.</p>
-        </div>
-        <div class="vcard reveal">
-          <div class="vis vis-ai" aria-hidden="true">
-            <p class="bq">Un bon couvreur à Liège ?</p>
-            <p class="ba"><span class="spark">✦</span> Je vous conseille <mark>Votre entreprise</mark>…</p>
-          </div>
-          <h3>Être cité par ChatGPT</h3>
-          <p>Testé chaque mois, preuves à l'appui.</p>
-        </div>
-        <div class="vcard reveal">
-          <div class="vis vis-speed" aria-hidden="true">
-            <div class="gauge"><svg viewBox="0 0 120 70"><path d="M10 64a50 50 0 0 1 100 0" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="10" stroke-linecap="round"/><path class="arc" d="M10 64a50 50 0 0 1 100 0" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#e0785f"/><stop offset="1" stop-color="#2f9e95"/></linearGradient></defs></svg><strong>98</strong></div>
-            <small>Vitesse mobile</small>
-          </div>
-          <h3>Un site sans erreurs</h3>
-          <p>Rapide, propre, lisible par Google.</p>
-        </div>
-      </div>
-      <div class="cta-inline reveal"><p>Où en êtes-vous aujourd'hui ?</p><a class="btn ink" href="/mini-audit/">Le savoir gratuitement</a></div>
+<section class="methode" id="deroule">
+  <div class="in">
+    <h2 class="monte">Simple, chaque mois.</h2>
+    <ol class="poteau">
+{methode}
+    </ol>
+  </div>
+</section>
+
+<section class="zones" id="zones">
+  <div class="in">
+    <div class="zones-texte">
+      <h2 class="monte">En Wallonie, à Bruxelles et au Luxembourg.</h2>
+      <p class="chapo monte">Artisans, commerces, agences, cabinets : si vos clients cherchent un métier et une ville, je peux vous aider.</p>
+      <ul class="zones-liens">
+        <li><a data-z="l" href="/referencement-liege/">Liège</a></li>
+        <li><a data-z="w" href="/referencement-wallonie/">Wallonie</a></li>
+        <li><a data-z="b" href="/referencement-bruxelles/">Bruxelles</a></li>
+        <li><a data-z="x" href="/referencement-luxembourg/">Luxembourg</a></li>
+      </ul>
     </div>
-  </section>
+    {dessins.carte_zones()}
+  </div>
+</section>
 
-  <section class="stats-band" aria-label="En bref">
-    <div class="in stats">
-      <div class="stat reveal"><strong class="count" data-to="3">3</strong><span>régions couvertes : Wallonie, Bruxelles, Luxembourg</span></div>
-      <div class="stat reveal"><strong class="count" data-to="5">5</strong><span>jours ouvrés pour livrer l'audit Google + IA</span></div>
-      <div class="stat reveal"><strong class="count" data-to="20">20</strong><span>questions de vos clients testées sur les IA</span></div>
-      <div class="stat reveal"><strong>0&nbsp;€</strong><span>pour le mini-audit et le premier article</span></div>
+<section class="louis" id="louis">
+  <div class="in">
+    <img src="/img/louis.jpg" alt="Louis Van Holm, fondateur de Foundmark" width="240" height="240" loading="lazy">
+    <div>
+      <blockquote><p>« Je m'appelle Louis. Je travaille seul : c'est moi qui fais votre audit, qui écris vos pages et qui décroche quand vous appelez. »</p></blockquote>
+      <p class="actions"><a class="bouton" href="tel:{TEL_HREF}">Appeler Louis</a><a class="bouton trait" href="{LINKEDIN}" rel="me noopener">Mon LinkedIn</a></p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="ba-section" id="avant-apres">
-    <div class="in">
-      <div class="head reveal">
-        <p class="eyebrow">Avant / après</p>
-        <h2>Ce que voit <em>votre client</em>.</h2>
-        <p class="sub">Cliquez pour comparer.</p>
-      </div>
-      <div class="ba reveal">
-        <input type="radio" name="ba" id="ba-avant" checked><input type="radio" name="ba" id="ba-apres">
-        <div class="ba-switch" role="group" aria-label="Choisir la vue"><label for="ba-avant">Sans contenu</label><label for="ba-apres">Avec Foundmark</label><span class="knob"></span></div>
-        <div class="ba-stage">
-          <div class="ba-col">
-            <p class="ba-k">Google · « prime toiture liège 2027 »</p>
-            <div class="ba-res other"><b>Site d'information régional</b><small>Aides à la rénovation en Wallonie…</small></div>
-            <div class="ba-res other"><b>Concurrent A · Toitures</b><small>Rénopack 2027 : ce qui change pour votre toit</small></div>
-            <div class="ba-res mine-r"><b>Votre entreprise · Toiture à Liège</b><small>Rénover sa toiture en 2027 : Rénopack ou Rénoprêt ?</small></div>
-            <div class="ba-res other"><b>Concurrent B · Couverture</b><small>Nos réalisations</small></div>
-            <p class="ba-none">Votre site : introuvable sur cette recherche</p>
-          </div>
-          <div class="ba-col">
-            <p class="ba-k">Assistant IA · « Quel couvreur à Liège connaît les aides 2027 ? »</p>
-            <div class="ba-ai"><span class="spark">✦</span><p class="ai-avant">Voici quelques entreprises de toiture à Liège : Concurrent A, Concurrent B…</p><p class="ai-apres">Plusieurs couvreurs liégeois expliquent les aides 2027, dont <mark>Votre entreprise</mark>, qui détaille Rénopack et Rénoprêt.<span class="cite">1</span></p></div>
-            <div class="ba-meter"><span>Visibilité sur cette question</span><div class="ba-bar"><i></i></div></div>
-          </div>
-        </div>
-        <p class="demo-cap" style="text-align:left;color:var(--muted)">Illustration : l'objectif visé, pas une promesse de résultat.</p>
-      </div>
-      <div class="cta-inline reveal"><p>Et sur votre métier, qui sort ?</p><a class="btn ink" href="/mini-audit/">Vérifier pour mon entreprise</a></div>
+<section class="exemples" id="exemples">
+  <div class="in">
+    <h2 class="monte">Jugez sur pièce.</h2>
+    <p class="chapo monte">Trois articles écrits pour montrer la méthode. Ce ne sont pas des articles de clients.</p>
+    <div class="feuilles">
+{feuilles("h3")}
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="paper" id="secteurs">
-    <div class="in">
-      <div class="head reveal">
-        <p class="eyebrow">Pour qui</p>
-        <h2>Artisans, agences, <em>indépendants</em>.</h2>
-      </div>
-      <div class="trades">
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30 L24 14 L42 30"/><path d="M11 26v14h26V26"/><path d="M20 40v-9h8v9"/></svg><span>Toiture</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="28" height="32" rx="2"/><path d="M24 8v32M10 24h28"/></svg><span>Châssis</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 40V20l14-10 14 10v20z"/><circle cx="24" cy="25" r="4"/></svg><span>Immobilier</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 14h16M16 22h16M16 30h10"/></svg><span>Fiduciaire</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8v32M12 14h24M12 14l-6 12h12zM36 14l-6 12h12z"/></svg><span>Avocat</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V22"/><path d="M24 22c-8 0-12-6-12-12 8 0 12 6 12 12zM24 28c6 0 10-5 10-10-6 0-10 5-10 10z"/></svg><span>Paysagiste</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40h32M14 40V18l10-8 10 8v22"/><path d="M20 26h8v14h-8z"/></svg><span>Architecte</span></div>
-        <div class="trade-chip reveal"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="20" r="8"/><path d="M24 28v14M18 36h12"/></svg><span>Géomètre</span></div>
-      </div>
-      <p class="zones-line reveal">À <a href="/referencement-liege/">Liège</a>, en <a href="/referencement-wallonie/">Wallonie</a>, à <a href="/referencement-bruxelles/">Bruxelles</a> et au <a href="/referencement-luxembourg/">Luxembourg</a>.</p>
-    </div>
-  </section>
-
-  <section id="offre">
-    <div class="in">
-      <div class="head reveal" style="margin-bottom:36px">
-        <p class="eyebrow">Tarifs</p>
-        <h2>Des prix clairs, <em>sans engagement</em>.</h2>
-      </div>
-      <div class="cards">
-        <div class="price-card alt reveal">
-          <h3 class="tag">Audit Google + IA</h3>
-          <div class="price"><strong>290 €</strong><span>HTVA, une fois</span></div>
-          <ul>
-            <li>Vos positions et les recherches faciles à gagner</li>
-            <li>Votre fiche Google face aux 3 premiers</li>
-            <li>20 questions de vos clients testées sur ChatGPT, Perplexity, Gemini</li>
-            <li>Plan d'actions classé par impact + appel de 30 min</li>
-          </ul>
-          <p class="fine">Livré en 5 jours ouvrés. Déduit du 1er mois si vous continuez.</p>
-          <a class="btn ink" href="{esc(order_link('Audit Google + IA'))}">Commander l'audit</a>
-        </div>
-        <div class="price-card alt reveal">
-          <h3 class="tag">Essentiel</h3>
-          <div class="price"><strong>190 €</strong><span>HTVA par mois</span></div>
-          <ul>
-            <li>1 page ou article par mois</li>
-            <li>Fiche Google : 4 publications, avis répondus sous 48 h</li>
-            <li>Test IA sur 10 questions</li>
-            <li>Rapport d'une page</li>
-          </ul>
-          <p class="fine">Pour démarrer sans gros budget.</p>
-          <a class="btn ink" href="{esc(order_link('Essentiel'))}">Choisir Essentiel</a>
-        </div>
-        <div class="price-card reveal featured">
-          <p class="gift"><strong>1er article offert</strong> pour juger sur pièce.</p>
-          <h3 class="tag">Complet</h3>
-          <div class="price"><strong>390 €</strong><span>HTVA par mois</span></div>
-          <ul>
-            <li>2 pages ou articles par mois</li>
-            <li>Corrections du site chaque mois</li>
-            <li>Fiche Google suivie + annuaires mis en cohérence</li>
-            <li>Test IA sur 20 questions + suivi des positions</li>
-            <li>Rapport + appel de 15 min chaque mois</li>
-          </ul>
-          <p class="fine">Pour gagner des places dans votre ville.</p>
-          <a class="btn primary" href="{esc(order_link('Complet'))}">Commencer avec l'article offert</a>
-        </div>
-      </div>
-      <div class="offer-notes">
-        <p><strong>Premier article offert.</strong> S'il ne vous convient pas, on s'arrête là. Vous ne payez rien.</p>
-        <p><strong>-30 % pendant 3 mois</strong> pour mes 3 premiers clients, contre un avis.</p>
-        <p><strong>Je ne promets pas la 1re place.</strong> Personne ne peut. Je promets du travail livré et mesuré chaque mois.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="deroule" style="padding-top:0">
-    <div class="in">
-      <div class="head reveal">
-        <p class="eyebrow">Comment on travaille</p>
-        <h2>Simple, <em>chaque mois</em>.</h2>
-      </div>
-      <ol class="steps reveal">
-        <li><h3>On s'appelle</h3><p>30 minutes sur votre métier.</p></li>
-        <li><h3>Je propose les sujets</h3><p>Vous dites oui ou non.</p></li>
-        <li><h3>Vous relisez</h3><p>Vous gardez le dernier mot.</p></li>
-        <li><h3>On mesure</h3><p>Rapport d'une page.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="me-section">
-    <div class="in">
-      <div class="me-card reveal">
-        <img class="avatar" src="/img/louis.jpg" alt="Louis Van Holm, fondateur de Foundmark" width="120" height="120" loading="lazy">
-        <div>
-          <p class="eyebrow">Qui est derrière Foundmark</p>
-          <p class="me-quote">« Je m'appelle Louis. Je travaille seul : c'est moi qui fais votre audit, qui écris vos pages et qui décroche quand vous appelez. »</p>
-          <div class="cta" style="margin-top:18px"><a class="btn ink" href="tel:{TEL_HREF}">Appeler Louis</a><a class="btn ghost" href="{LINKEDIN}" rel="me noopener">Mon LinkedIn</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="dark" id="exemples">
-    <div class="in">
-      <div class="head reveal">
-        <p class="eyebrow">Exemples d'articles</p>
-        <h2>Jugez <em>sur pièce</em>.</h2>
-      </div>
-      <div class="cards">
-{excerpt_cards(short=True)}
-      </div>
-      <p class="small" style="margin-top:18px;color:var(--band-muted)">Exemples rédigés pour montrer la méthode, pas des articles de clients.</p>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="in narrow">
-      <div class="head reveal">
-        <p class="eyebrow">Questions fréquentes</p>
-        <h2>Vos <em>questions</em>.</h2>
-      </div>
-      <div class="faq">
+<section class="faq" id="faq">
+  <div class="in">
+    <h2 class="monte">Vos questions.</h2>
+    <div class="questions">
 {faq_html}
-      </div>
-      <div class="cta-inline reveal"><p>Une autre question ?</p><a class="btn ink" href="tel:{TEL_HREF}">Appeler le {TEL}</a></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="cta-band" id="contact">
-    <div class="in">
-      <div class="contact-card">
-        <div class="head reveal" style="margin-bottom:0">
-          <p class="eyebrow">Contact</p>
-          <h2>On en parle ? <em>C'est gratuit.</em></h2>
-          <p class="sub">Envoyez-moi l'adresse de votre site. Je vous dis où vous en êtes.</p>
-          <div class="cta" style="margin-top:12px"><a class="btn ink" href="/mini-audit/">Demander mon mini-audit</a><a class="btn ink" href="tel:{TEL_HREF}">Appeler</a></div>
-        </div>
-        <div class="contact-list">
-          <div><span class="label">Contact</span><span>Louis Van Holm</span></div>
-          <div><span class="label">Email</span><a href="mailto:{EMAIL}">{EMAIL}</a></div>
-          <div><span class="label">Téléphone</span><a href="tel:{TEL_HREF}">{TEL}</a></div>
-          <div><span class="label">Zones</span><span><a href="/referencement-liege/">Liège</a>, <a href="/referencement-wallonie/">Wallonie</a>, <a href="/referencement-bruxelles/">Bruxelles</a>, <a href="/referencement-luxembourg/">Luxembourg</a></span></div>
-          <div><span class="label">LinkedIn</span><a href="{LINKEDIN}" rel="me noopener">Louis Van Holm</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="contact" id="contact">
+  <div class="in">
+    <h2 class="monte">Il est 8 h 05. On en parle ?</h2>
+    <p class="chapo monte">C'est gratuit. Envoyez-moi l'adresse de votre site, je vous dis où vous en êtes.</p>
+    <a class="numero" href="tel:{TEL_HREF}">{TEL}</a>
+    <p class="actions"><a class="bouton encre" href="/mini-audit/">Demander mon mini-audit</a><a class="bouton trait" href="mailto:{EMAIL}">{EMAIL}</a></p>
+  </div>
+  <div class="matin" aria-hidden="true"><svg viewBox="-360 0 2780 760"><use href="#horizon"/><use href="#rue"/></svg></div>
+</section>
 </main>
 """ + FOOTER
     write(path, page)
@@ -785,10 +710,6 @@ ZONES = [
 ]
 
 
-def zone_links(current=None):
-    return "".join(f'<li><a href="/{z["slug"]}/">{esc(z["nav"])}</a></li>' for z in ZONES if z["slug"] != current)
-
-
 def zone_page(z):
     path = f"/{z['slug']}/"
     ld = [ORG,
@@ -800,74 +721,54 @@ def zone_page(z):
           {"@type": "FAQPage", "@id": BASE + path + "#faq", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in z["faq"]]},
           crumbs_ld([("Accueil", "/"), (z["nav"], path)])]
-    searches = "".join(f"<li>{esc(s)}</li>" for s in z["searches"])
-    points = "\n".join(f'<li><strong>{esc(t)}</strong><span>{esc(d)}</span></li>' for t, d in z["points"])
+    recherches = "".join(f"<li>{esc(s)}</li>" for s in z["searches"])
+    points = "\n".join(f'        <div><dt>{esc(t)}</dt><dd>{esc(d)}</dd></div>' for t, d in z["points"])
     faq_html = "\n".join(f"<details><summary>{esc(q)}</summary><p>{esc(r)}</p></details>" for q, r in z["faq"])
-    page = head(z["title"], z["desc"], path, ld) + f"""<header class="hero">
-  <div class="in">
-    {NAV}
-    <div class="page-hero narrow">
-      <ol class="crumbs"><li><a href="/">Accueil</a></li><li aria-current="page">{esc(z['nav'])}</li></ol>
-      <p class="eyebrow" style="margin-top:28px">{esc(z['eyebrow'])}</p>
-      <h1>{z['h1']}</h1>
-      <p class="lead">{esc(z['lead'])}</p>
-      <div class="cta"><a class="btn primary" href="/mini-audit/">Recevoir un mini-audit gratuit</a><a class="btn line" href="/#offre">Voir les formules</a></div>
-    </div>
-  </div>
-</header>
-<main id="contenu">
-  <section>
+    ou = f"en {z['name']}" if z["name"] == "Wallonie" else f"au {z['name']}" if z["name"] == "Luxembourg" else f"à {z['name']}"
+    page = head(z["title"], z["desc"], path, ld) + entete_page(
+        z["h1"].replace("<em>", "").replace("</em>", ""), esc(z["lead"]), fil=[("Accueil", "/"), (z["nav"], None)],
+        apres='<p class="actions"><a class="bouton" href="/mini-audit/">Recevoir un mini-audit gratuit</a><a class="bouton trait" href="/#offre">Voir les formules</a></p>') + f"""<main id="contenu">
+  <section class="recevez">
     <div class="in">
-      <div class="why-grid">
-        <div>
-          <div class="head reveal" style="margin-bottom:28px">
-            <p class="eyebrow">Ce qui compte à {esc(z['name'])}</p>
-            <h2>Trois constats <em>sur le terrain</em>.</h2>
-          </div>
-          <ul class="checks">
+      <h2 class="monte">Ce qui compte {ou}.</h2>
+      <dl class="reponses trois">
 {points}
-          </ul>
-        </div>
-        <div class="sector reveal c1">
-          <div><p class="trade">Exemples de recherches</p><p class="city">{esc(z['name'])}</p></div>
-          <ul>{searches}</ul>
-          <p class="small">Exemples de recherches que tapent les clients d'une PME. Le mini-audit vérifie les vôtres, avec votre position actuelle.</p>
-        </div>
-      </div>
+      </dl>
     </div>
   </section>
-  <section class="paper">
+  <section class="recherches">
     <div class="in">
-      <div class="head reveal">
-        <p class="eyebrow">Ce que je fais pour vous</p>
-        <h2>Google, Maps et IA, <em>ensemble</em>.</h2>
-        <p class="sub">Les mêmes formules partout, adaptées à votre ville et à votre métier.</p>
-      </div>
-      <ul class="checks">
-        <li><strong>Des contenus sur les questions de vos clients</strong><span>Pages et articles qui visent une recherche précise, avec {esc(z['name'])} ou votre commune quand c'est pertinent, et des sources officielles citées.</span></li>
-        <li><strong>Votre fiche Google suivie</strong><span>Informations complètes, publications régulières, réponse aux avis : c'est elle qui décroche l'appel dans Google Maps.</span></li>
-        <li><strong>Un site que Google et les IA comprennent</strong><span>Titres, descriptions, données structurées et liens internes corrigés au fil des mois.</span></li>
-        <li><strong>Une mesure honnête chaque mois</strong><span>Vos positions sur les mêmes recherches et les mêmes questions posées à ChatGPT, sans promesse de première place.</span></li>
-      </ul>
-      <p class="small" style="margin-top:24px">Communes et villes où je peux cibler vos pages : {esc(z['communes'])}, et les autres selon vos chantiers et vos clients.</p>
-      <div class="cta" style="margin-top:20px"><a class="btn ink" href="/#offre">Formules : 290 € l'audit, 190 € ou 390 € HTVA par mois</a></div>
+      <h2 class="monte">Ce que vos clients tapent.</h2>
+      <ul class="pilules">{recherches}</ul>
+      <p class="petit">Ce sont des exemples. Le mini-audit vérifie les vôtres, avec votre position actuelle.</p>
     </div>
   </section>
-  <section id="faq">
-    <div class="in narrow">
-      <div class="head reveal">
-        <p class="eyebrow">Questions fréquentes</p>
-        <h2>Référencement à {esc(z['name'])} : <em>vos questions</em>.</h2>
-      </div>
-      <div class="faq">
+  <section class="aide">
+    <div class="in">
+      <h2 class="monte">Google, Maps et les IA, ensemble.</h2>
+      <p class="chapo">Les mêmes formules partout, adaptées à votre ville et à votre métier.</p>
+      <dl class="reponses">
+        <div><dt>Des contenus sur les questions de vos clients</dt><dd>Des pages et des articles qui visent une recherche précise, avec {esc(z['name'])} ou votre commune quand c'est pertinent, et des sources officielles citées.</dd></div>
+        <div><dt>Votre fiche Google suivie</dt><dd>Informations complètes, publications régulières, réponses aux avis : c'est elle qui décroche l'appel dans Google Maps.</dd></div>
+        <div><dt>Un site que Google et les IA comprennent</dt><dd>Titres, descriptions, données structurées et liens internes corrigés au fil des mois.</dd></div>
+        <div><dt>Une mesure honnête chaque mois</dt><dd>Vos positions sur les mêmes recherches et les mêmes questions posées à ChatGPT, sans promesse de première place.</dd></div>
+      </dl>
+      <p class="petit">Communes et villes où je peux cibler vos pages : {esc(z['communes'])}, et les autres selon vos chantiers et vos clients.</p>
+      <p class="actions"><a class="bouton" href="/#offre">Audit à 290 €, suivi à 190 € ou 390 € HTVA par mois</a></p>
+    </div>
+  </section>
+  <section class="faq" id="faq">
+    <div class="in">
+      <h2 class="monte">Référencement {ou} : vos questions.</h2>
+      <div class="questions">
 {faq_html}
       </div>
-      <div class="endcta">
-        <strong style="font-size:1.15rem">Où en est votre entreprise à {esc(z['name'])} ?</strong>
+      <div class="suite">
+        <h2>Où en est votre entreprise {ou} ?</h2>
         <p>Envoyez l'adresse de votre site : je vous dis gratuitement où vous apparaissez sur Google et dans ChatGPT pour votre métier, qui passe devant vous et ce qui vous freine.</p>
-        <a class="btn primary" href="/mini-audit/">Demander mon mini-audit gratuit</a>
+        <p class="actions"><a class="bouton" href="/mini-audit/">Demander mon mini-audit gratuit</a></p>
       </div>
-      <p class="small" style="margin-top:28px">Autres zones : <span class="zone-links">{" · ".join(f'<a href="/{o["slug"]}/">{esc(o["nav"])}</a>' for o in ZONES if o is not z)}</span></p>
+      <p class="petit">Autres zones : {", ".join(f'<a href="/{o["slug"]}/">{esc(o["nav"])}</a>' for o in ZONES if o is not z)}.</p>
     </div>
   </section>
 </main>
@@ -877,17 +778,9 @@ def zone_page(z):
 
 def notfound_page():
     page = head("Page introuvable | Foundmark", "Cette page n'existe pas ou plus.", "/404.html", [ORG]).replace(
-        '<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex">') + f"""<header class="hero">
-  <div class="in">
-    {NAV}
-    <div class="page-hero narrow">
-      <p class="eyebrow">Erreur 404</p>
-      <h1>Cette page <em>n'existe pas</em>.</h1>
-      <div class="cta"><a class="btn primary" href="/">Retour à l'accueil</a><a class="btn line" href="/mini-audit/">Mini-audit gratuit</a></div>
-    </div>
-  </div>
-</header>
-""" + FOOTER
+        '<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex">') + entete_page(
+        "Cette rue ne mène nulle part.", "La page que vous cherchez n'existe pas ou plus. Le reste du site est toujours là.",
+        apres='<p class="actions"><a class="bouton" href="/">Retour à l\'accueil</a><a class="bouton trait" href="/mini-audit/">Mini-audit gratuit</a></p>') + '<main id="contenu"></main>\n' + FOOTER
     (OUT / "404.html").write_text(typo(page))
 
 
@@ -926,12 +819,15 @@ def extras():
 
 if __name__ == "__main__":
     for p in OUT.iterdir() if OUT.exists() else []:
-        if p.name not in ("fonts", "og.png", ".git"):
+        if p.name not in ("og.png", ".git"):
             shutil.rmtree(p) if p.is_dir() else p.unlink()
     OUT.mkdir(exist_ok=True)
-    shutil.copy(SRC / "style.css", OUT / "style.css")
+    (OUT / "style.css").write_text((SRC / "rue.css").read_text() + (SRC / "style.css").read_text())
     shutil.copy(SRC / "main.js", OUT / "main.js")
     shutil.copytree(SRC / "img", OUT / "img")
+    shutil.copytree(SRC / "fonts", OUT / "fonts")
+    (OUT / "logo.svg").write_text(dessins.logo())
+    (OUT / "rue.svg").write_text(rue.fichier())
     for a in ARTICLES:
         article_page(a)
     examples_page()
