@@ -489,7 +489,7 @@ def home_page():
     <div class="ouverture">
       <p class="metier">Référencement Google et IA pour les PME de Wallonie, de Bruxelles et du Luxembourg.</p>
       <h1 id="titre">Vos clients vous&nbsp;cherchent. <span>Qu'ils vous trouvent.</span></h1>
-      <p class="chapo">Sur Google et sur ChatGPT, ils tombent souvent sur vos concurrents.</p>
+      <p class="chapo">Sur Google et sur ChatGPT, ils&nbsp;tombent souvent sur vos concurrents.</p>
       <p class="actions"><a class="bouton" href="/mini-audit/">Mon mini-audit gratuit</a><a class="bouton trait" href="tel:{TEL_HREF}">Appeler<span class="large">Louis</span></a></p>
     </div>
     <div class="requete" aria-hidden="true">{LOUPE}<span class="tape">votre métier à votre ville</span><i></i></div>
