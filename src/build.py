@@ -807,7 +807,7 @@ def extras():
 - [Accueil, offre et questions fréquentes]({BASE}/): présentation, formules et tarifs, déroulé, FAQ
 - [Mini-audit gratuit]({BASE}/mini-audit/): ce que contient le mini-audit et comment le demander
 - [Exemples d'articles]({BASE}/exemples/): trois articles d'exemple rédigés par Foundmark
-""" + "\n".join(f"- [{z['title'].split(' | ')[0]}]({BASE}/{z['slug']}/): {z['desc']}" for z in ZONES) + """
+""" + "\n".join(f"- [{z['title'].split(' | ')[0]}]({BASE}/{z['slug']}/): {z['desc']}" for z in ZONES) + f"""
 - [Profil LinkedIn du fondateur]({LINKEDIN})
 
 ## Exemples d'articles
