@@ -13,7 +13,7 @@ Pour apparaître dans Google, comptez de quelques jours à quelques semaines. Po
 | Une nouvelle fiche Google entre dans le classement de Maps | Jusqu'à un mois | Google |
 | Une nouvelle page arrive dans les dix premiers résultats | Moins de 2 % y arrivent en un an | Ahrefs, 2025 |
 
-Le dernier chiffre fait peur, alors voici le détail. Ahrefs, un éditeur d'outils de référencement, a suivi un million de pages prises au hasard : 1,74 % ont atteint le top 10 en un an. En gardant seulement les pages en anglais qui avaient un vrai contenu, on monte à 6,11 %. L'étude couvre le monde entier et tous les sujets. Une page sur « réparation chaudière Arlon » a moins de concurrents qu'une page sur « assurance auto », mais je n'ai pas de statistique belge à vous donner.
+Le dernier chiffre fait peur, alors voici le détail. Ahrefs, un éditeur d'outils de référencement, a suivi un million de pages prises au hasard : 1,74 % ont atteint le top 10 en un an. Sur un autre échantillon, limité aux pages en anglais avec un vrai contenu, on monte à 6,11 %. L'étude couvre le monde entier et tous les sujets. Une page sur « réparation chaudière Arlon » a moins de concurrents qu'une page sur « assurance auto », mais je n'ai pas de statistique belge à vous donner.
 
 Autre résultat utile : parmi les pages qui ont réussi, quatre sur dix y sont arrivées dès le premier mois. Et au bout de six mois sans résultat, l'étude conseille de retravailler la page au lieu d'attendre.
 
