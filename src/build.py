@@ -73,6 +73,32 @@ ARTICLES = [
     },
 ]
 
+CONSEILS_DATE = "2026-12-23"
+CONSEILS_VERIFIE = "23 décembre 2026"
+CONSEILS = [
+    {
+        "slug": "entreprise-absente-google-maps",
+        "sector": "Fiche Google",
+        "short": "Entreprise absente de Google Maps",
+        "seo": "Mon entreprise n'apparaît pas sur Google Maps : que faire ?",
+        "teaser": "Un test de deux minutes pour savoir si votre fiche est bloquée ou seulement mal classée, et quoi corriger dans chaque cas.",
+    },
+    {
+        "slug": "fiche-google-sans-adresse",
+        "sector": "Fiche Google",
+        "short": "Fiche Google sans adresse",
+        "seo": "Fiche Google sans adresse : le guide des indépendants",
+        "teaser": "Vous travaillez chez vos clients ? Vous pouvez masquer votre adresse privée. Les étapes, le choix des communes et la vidéo de validation.",
+    },
+    {
+        "slug": "combien-de-temps-referencement-google",
+        "sector": "Référencement",
+        "short": "Combien de temps pour être référencé",
+        "seo": "Combien de temps pour être référencé sur Google ?",
+        "teaser": "Les délais annoncés par Google, ce qu'une grande étude a mesuré, et comment voir si votre site progresse avant l'arrivée des premiers clients.",
+    },
+]
+
 POLICE_PRELOAD = '<link rel="preload" href="/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>'
 
 
@@ -138,6 +164,7 @@ FOOTER = f"""<footer class="pied">
       <ul>
         <li><a href="/#offre">Offre et tarifs</a></li>
         <li><a href="/exemples/">Exemples d'articles</a></li>
+        <li><a href="/conseils/">Conseils</a></li>
         <li><a href="/mini-audit/">Mini-audit gratuit</a></li>
       </ul>
     </div>
@@ -268,11 +295,11 @@ def article_page(a):
 
 
 # ---------- Liste des exemples ----------
-def feuilles(niveau="h3", longues=False):
-    """Les articles d'exemple, présentés comme des feuilles imprimées."""
+def feuilles(niveau="h3", longues=False, articles=ARTICLES, dossier="exemples"):
+    """Les articles, présentés comme des feuilles imprimées."""
     out = []
-    for i, a in enumerate(ARTICLES, 1):
-        out.append(f"""      <a class="feuille n{i}" href="/exemples/{a['slug']}/">
+    for i, a in enumerate(articles, 1):
+        out.append(f"""      <a class="feuille n{i}" href="/{dossier}/{a['slug']}/">
         <span class="rubrique">{esc(a['sector'])}</span>
         <{niveau}>{esc(a['title'])}</{niveau}>
         <p>{esc(a['teaser'])}</p>
@@ -299,6 +326,64 @@ def examples_page():
 {feuilles("h2", True)}
       </div>
       <p class="petit">Ces articles n'ont été publiés chez aucun client. Ils sont à jour au 3 décembre 2026 ; les règles qu'ils décrivent peuvent évoluer.</p>
+      <p class="actions"><a class="bouton" href="/mini-audit/">Recevoir mon mini-audit gratuit</a></p>
+    </div>
+  </section>
+</main>
+""" + FOOTER
+    write(path, page)
+
+
+# ---------- Conseils ----------
+def conseil_page(a):
+    title, meta, bh, sh, words = parse_article(a)
+    a["title"] = title
+    path = f"/conseils/{a['slug']}/"
+    ld = [ORG, {"@type": "Article", "@id": BASE + path + "#article", "headline": title, "description": meta,
+                "inLanguage": "fr", "datePublished": CONSEILS_DATE, "dateModified": CONSEILS_DATE, "wordCount": words,
+                "author": {"@type": "Person", "@id": f"{BASE}/#louis", "name": "Louis Van Holm", "worksFor": {"@id": f"{BASE}/#org"}},
+                "publisher": {"@id": f"{BASE}/#org"}, "mainEntityOfPage": BASE + path, "image": f"{BASE}/og.png"},
+          crumbs_ld([("Accueil", "/"), ("Conseils", "/conseils/"), (a["short"], path)])]
+    autres = ", ".join(f'<a href="/conseils/{o["slug"]}/">{esc(o["short"])}</a>' for o in CONSEILS if o is not a)
+    page = head(f"{a['seo']} | Foundmark", meta, path, ld, "article", "page article-page") + entete_page(
+        esc(title), fil=[("Accueil", "/"), ("Conseils", "/conseils/"), (a["short"], None)],
+        apres=f'<p class="signature">Par Louis Van Holm, Foundmark. Informations vérifiées le {CONSEILS_VERIFIE}.</p>') + f"""<main id="contenu">
+  <div class="in">
+    <article class="article">
+{bh}
+      <div class="sources">
+{sh}
+      </div>
+    </article>
+    <div class="suite">
+      <h2>Vous préférez que je regarde pour vous ?</h2>
+      <p>Envoyez-moi le nom de votre entreprise et votre commune. Je vérifie gratuitement où vous apparaissez sur Google et dans Maps, et je vous dis quoi corriger d'abord.</p>
+      <p class="actions"><a class="bouton" href="/mini-audit/">Demander mon mini-audit gratuit</a></p>
+      <p class="petit">À lire aussi : {autres}.</p>
+    </div>
+  </div>
+</main>
+""" + FOOTER
+    write(path, page)
+
+
+def conseils_page():
+    path = "/conseils/"
+    desc = "Fiche Google, Google Maps, délais de référencement : des réponses claires aux questions des indépendants et des PME, avec les sources officielles."
+    ld = [ORG, {"@type": "CollectionPage", "@id": BASE + path, "name": "Conseils", "description": desc,
+                "isPartOf": {"@id": f"{BASE}/#site"},
+                "hasPart": [{"@id": f"{BASE}/conseils/{a['slug']}/#article"} for a in CONSEILS]},
+          crumbs_ld([("Accueil", "/"), ("Conseils", path)])]
+    page = head("Conseils Google pour indépendants et PME | Foundmark", desc, path, ld) + entete_page(
+        "Vos questions sur Google.",
+        "Je réponds ici aux questions que se posent les indépendants et les PME. Vous pouvez tout faire vous-même.",
+        fil=[("Accueil", "/"), ("Conseils", None)]) + f"""<main id="contenu">
+  <section class="exemples">
+    <div class="in">
+      <div class="feuilles">
+{feuilles("h2", articles=CONSEILS, dossier="conseils")}
+      </div>
+      <p class="petit">Chaque page cite ses sources officielles et la date de vérification. Une question manque ? Écrivez-moi à {EMAIL}.</p>
       <p class="actions"><a class="bouton" href="/mini-audit/">Recevoir mon mini-audit gratuit</a></p>
     </div>
   </section>
@@ -790,6 +875,7 @@ def extras():
     pages = ["/"] + [f"/{z['slug']}/" for z in ZONES] + ["/mini-audit/", "/exemples/"] + [f"/exemples/{a['slug']}/" for a in ARTICLES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in pages]
+    sm += [f"  <url><loc>{BASE}{p}</loc><lastmod>{CONSEILS_DATE}</lastmod></url>" for p in ["/conseils/"] + [f"/conseils/{a['slug']}/" for a in CONSEILS]]
     sm.append("</urlset>")
     (OUT / "sitemap.xml").write_text("\n".join(sm) + "\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
@@ -814,7 +900,11 @@ def extras():
 
 ## Exemples d'articles
 
-""" + "\n".join(f"- [{a['title']}]({BASE}/exemples/{a['slug']}/): {a['teaser']}" for a in ARTICLES) + "\n"
+""" + "\n".join(f"- [{a['title']}]({BASE}/exemples/{a['slug']}/): {a['teaser']}" for a in ARTICLES) + """
+
+## Conseils
+
+""" + "\n".join(f"- [{a['title']}]({BASE}/conseils/{a['slug']}/): {a['teaser']}" for a in CONSEILS) + "\n"
     (OUT / "llms.txt").write_text(llms)
     (OUT / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e2230"/><text x="32" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="40" font-style="italic" fill="#c9974a">F</text></svg>\n')
 
@@ -833,6 +923,9 @@ if __name__ == "__main__":
     for a in ARTICLES:
         article_page(a)
     examples_page()
+    for a in CONSEILS:
+        conseil_page(a)
+    conseils_page()
     audit_page()
     for z in ZONES:
         zone_page(z)
